@@ -1,0 +1,42 @@
+{
+  "id": "VLW-20261215-152002-d82cb4",
+  "title": "Chốt phạm vi web PC và mobile, loại ESP32-P4 khỏi kế hoạch game",
+  "scope": "Cập nhật hồ sơ kỹ thuật, bảng việc và hướng dẫn client. Giữ ý tưởng chơi từ xa ở phạm vi riêng.",
+  "accept": "PC và mobile có cùng chức năng. Không còn yêu cầu triển khai hoặc đo P4 trong dự án hiện tại. Bảo toàn lịch sử và các luật game.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Chốt phạm vi web PC và mobile, loại ESP32-P4 khỏi kế hoạch game",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Ghi quyết định thay thế phần thiết bị, đối chiếu các điểm tiếp quản và kiểm tra liên kết.",
+      "reason": "",
+      "changes": {},
+      "seq": 10,
+      "at": "2026-12-15T15:20:02+07:00",
+      "agent": "Codex"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "project/decisions/0003-web-pc-mobile.md": "43e708c78ab77ce16679a97657ba7cb0d60b2d6b6e80e5ac92b8ef36f541ca84",
+        "project/decisions/0002-cong-nghe-web-server-p4.md": "06d6540ba32ac4cd3548a4ee2f6a27073405507f069327a575d4deee325e51c6",
+        "project/decisions/README.md": "b58526018ee5b4f00e305144e7f47f793b94c596a2c275f0b8a24f68aea9dcb8",
+        "project/BACKLOG.md": "c4c0b4eac523afca203f71e3f0ae0e338e3e0a3b2d5359f61fee62933dd6f6d2",
+        "project/STATUS.md": "19eacf7be45d6f1711327248fc2ecc83980207eef4cdd751fc52225feed5010f",
+        "apps/client/README.md": "ec82693429496236cfd1c581e70ed8de448b018fa56181cc8e4b9befd7e3ecc9",
+        "README.md": "33f8111adde5346f4ce9220588f98ae125cfbbedbad2ea7a3ec85f2337a350af"
+      },
+      "reason": "",
+      "summary": "Áp dụng quyết định 0003 theo yêu cầu của chủ dự án. Chỉ phát triển web đầy đủ cho PC và mobile cùng máy chủ tại chỗ. Loại ESP32-P4, giữ ý tưởng chơi từ xa đủ chức năng cho dự án hoặc tính năng riêng về sau. Đã cập nhật hướng dẫn và bảng việc.",
+      "test": "Kiểm tra 225 liên kết nội bộ. Phép quét ban đầu khớp tên tệp lịch sử 0002 trong URL. Tách kiểm tra liên kết và nội dung hiển thị, 4 điểm hướng dẫn đều dẫn đúng 0003 và không còn yêu cầu về mạch. Dựng HTML tạm từ 14 tài liệu, giống bản gốc từng byte.",
+      "risk": "Chỉ cập nhật tài liệu kỹ thuật. Game chưa được triển khai, chưa thử thao tác PC, cảm ứng hoặc giải pháp chơi từ xa. Công nghệ P01 vẫn chờ đo.",
+      "rollback": "Nếu phạm vi thay đổi, tạo quyết định thay 0003 và đồng bộ hướng dẫn cùng bảng việc. Không cần hoàn tác dịch vụ.",
+      "next": "Khi thực hiện P01, đo bản web trên PC và mobile, máy chủ thử tách khỏi dịch vụ cũ. P06 kiểm tra đối chiếu tính năng chuột, bàn phím và cảm ứng.",
+      "seq": 11,
+      "at": "2026-12-15T15:20:57+07:00",
+      "agent": "Codex"
+    }
+  ]
+}

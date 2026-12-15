@@ -1,0 +1,25 @@
+# Dữ liệu cục bộ, môi trường riêng, bản dựng và bộ nhớ đệm
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+private/
+runtime/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+target/
+dist/
+build/
+.godot/
+*.log
+.vlw-*

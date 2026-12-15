@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VuLivingWorld · Sổ tay thiết kế</title>
+<style>
+:root{--ink:#213734;--jade:#116455;--muted:#586b62;--line:#d9dfd5;--paper:#fffef9;--side:308px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.72 system-ui,sans-serif}
+a{color:var(--jade);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:hover{background:#d6e6da}
+:focus-visible{outline:3px solid #cf862c}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#f1f3ea;border-right:1px solid var(--line);z-index:4;display:flex;flex-direction:column;font-size:14px}
+header{padding:25px 18px 16px}
+.brand{font:bold 26px Georgia,serif;text-decoration:none;color:#134b3f}
+.label,small{display:block;color:#86571c;font:700 11px/1.5 system-ui;letter-spacing:.16em}
+small{margin:5px 0 17px}
+input{padding:10px;width:100%;border:1px solid #b4c7b8;border-radius:6px;background:#fffefb}
+nav,#results{overflow:auto;overscroll-behavior:contain;padding:0 12px 16px;flex:1}
+nav a,#results a{display:block;padding:9px;color:inherit;text-decoration:none;border-radius:6px;line-height:1.45}
+nav a:hover,#results a:hover,.active>.major{color:#124839;background:#dce9de}
+.entry{display:grid;grid-template-columns:1fr 34px;align-items:start;margin:3px 0}
+.major{font-weight:600}
+.entry button{height:37px;font-size:18px;border-radius:5px}
+.sub{grid-column:1/-1;margin:2px 0 10px 13px;padding-left:5px;border-left:1px solid #a4b6aa;font-size:13px}
+.sub a{padding:6px}
+#results b{display:block;color:var(--jade);margin-bottom:4px}
+footer{padding:10px 16px;border-top:1px solid var(--line)}
+#bar,#close{display:none}
+main{margin-left:var(--side);padding:0 clamp(22px,5vw,88px)}
+article{max-width:930px;margin:auto;padding:64px 0 52px;border-bottom:1px solid #9caf9e;overflow-wrap:anywhere}
+article:first-child{padding-top:48px}
+h1,h2{color:#154c41;line-height:1.26;font-family:Georgia,serif;text-wrap:balance}
+h1{font-size:clamp(31px,4vw,50px);margin:10px 0 25px}
+h2{font-size:clamp(25px,2.6vw,32px);margin:1.9em 0 .7em;padding-top:.5em;border-top:1px solid var(--line)}
+h3{line-height:1.4;margin-top:2em}
+p,li{max-width:78ch}
+li{margin:.4em 0}
+ol,ul{padding-left:1.4em}
+article p:first-of-type{font-size:14px;color:var(--muted)}
+#trang-dau p:nth-of-type(2){font:clamp(19px,2vw,23px)/1.65 Georgia,serif}
+.scroll,pre{overflow:auto;max-width:100%;margin:20px 0;border-radius:7px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.56}
+td,th{text-align:left;vertical-align:top;padding:11px 13px;min-width:105px;overflow-wrap:normal}
+th{color:white;background:#195346}
+td{border-top:1px solid var(--line)}
+.scroll:has(th:nth-child(3)):not(:has(th:nth-child(4))) :is(td,th):first-child{min-width:3.8em}
+td:first-child{font-weight:600;color:#174d41}
+tr:nth-child(even){background:#f3f6ee}
+blockquote{background:#f8f1dc;margin:20px 0;border-left:4px solid #a97731;padding:1px 21px}
+article blockquote p:first-of-type{font-size:inherit;color:inherit}
+pre{padding:18px;background:#eaf1e9;line-height:1.48;font-size:14px}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:.94em}
+:target{scroll-margin-top:16px}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{from{background-color:#ffe7a4}}
+@media(max-width:940px){
+aside{display:none;width:min(94vw,360px);box-shadow:0 0 0 100vw #10281f70}
+body.open aside{display:flex}
+#bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:10px;background:#f1f3ea;border-bottom:1px solid var(--line);font-size:15px}
+#close{display:block;float:right;font-size:20px}
+main{margin:0;padding:0 18px}
+article,article:first-child{padding:30px 0}
+body{font-size:16px}
+:target{scroll-margin-top:60px}
+table{font-size:14px}
+td,th{min-width:125px;padding:9px}
+}
+@media print{
+#trang-dau-m1 + .scroll :is(td,th){padding:3px 5px;line-height:1.28}
+#trang-dau p:nth-of-type(2){font-size:13pt;line-height:1.45}
+#trang-dau-m1{margin-top:.6em}
+#chuong-07 pre{break-inside:avoid}
+
+@page{size:A4;margin:16mm 15mm 18mm;
+ @bottom-left{content:"VuLivingWorld   /   Sổ tay thiết kế";font:9pt system-ui;color:#416257}
+ @bottom-right{content:counter(page) "   /   " counter(pages);font:9pt system-ui;color:#416257}
+}
+aside,#bar,body.open aside{display:none}
+body{font-size:10.5pt;line-height:1.43;background:white}
+main{margin:0;padding:0}
+article,article:first-child{padding:0;break-before:page;border:0}
+article:first-child{break-before:auto}
+h1{font-size:25pt}h2{font-size:17pt;margin-top:1.1em}
+h1,h2,h3,.label{break-after:avoid}
+a{color:inherit;text-decoration:none}
+tr,blockquote{break-inside:avoid}
+table{font-size:9pt;line-height:1.35}
+th,td{min-width:3.5em;padding:5px;overflow-wrap:normal}
+th:first-child,td:first-child{min-width:4em}
+th:nth-child(2),td:nth-child(2){min-width:4em}
+#chuong-08-m4 + .scroll td:nth-child(2){white-space:nowrap}
+#trang-dau-m1 + .scroll td:first-child{white-space:nowrap}
+#trang-dau-m2,#chuong-04-m7,#chuong-05-m7,#chuong-06-m6,#bach-khoa-m25{break-before:page;border-top:0}
+article p:first-of-type{font-size:9.6pt}
+article li{break-inside:avoid}
+h2{break-after:avoid}
+th{color:#134b3f;background:white;border-bottom:2px solid #154c41}
+.scroll,pre{overflow:visible;border:0;margin:10px 0}
+pre{font-size:8pt;white-space:pre-wrap;padding:5px}
+}
+</style>
+</head>
+<body>
+<div id="bar"><button id="menu">☰ Mục lục và tìm kiếm</button><a href="#trang-dau">VuLivingWorld</a></div>
+<aside>
+<header><button id="close" aria-label="Đóng">×</button>
+<a class="brand" href="#trang-dau">VuLivingWorld</a><small>SỔ TAY THIẾT KẾ</small>
+<input type="search" id="search" aria-label="Tìm trong tài liệu" placeholder="Tìm kiếm · có dấu hoặc không dấu">
+</header>
+<nav aria-label="Mục lục"><!--NAV--></nav>
+<div id="results" hidden aria-live="polite"></div>
+<footer><button onclick="window.print()">In hoặc lưu PDF</button></footer>
+</aside>
+<main><!--BOOK--></main>
+<script>
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const nav=one('nav'), q=one('#search'), results=one('#results');
+const hide=()=>document.body.classList.remove('open');
+one('#menu').onclick=()=>{document.body.classList.add('open');q.focus()};
+one('#close').onclick=hide;
+one('main').addEventListener('click',hide);
+one('aside').addEventListener('click',e=>{if(e.target.closest('a'))hide()});
+all('.entry button').forEach(b=>b.onclick=()=>{
+ const sub=b.nextElementSibling;sub.hidden=!sub.hidden;
+ b.textContent=sub.hidden?'+':'−';b.setAttribute('aria-expanded',String(!sub.hidden));
+});
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/\s+/g,' ');
+const docs=all('article'), entries=all('.entry'), index=[];
+for(const [i,doc] of docs.entries()){
+ let topic=entries[i].querySelector('a').textContent;
+ for(const el of doc.querySelectorAll('h1,h2,h3,p,li,tr,pre')){
+   if(el.matches('h2,h3'))topic=el.textContent;
+   const text=el.textContent.replace(/\s+/g,' ').trim();
+   el.id ||= 'v'+index.length;
+   index.push({el,topic,text,key:norm(text)});
+ }
+}
+function find(){
+ const value=norm(q.value.trim());nav.hidden=!!value;results.hidden=!value;
+ results.replaceChildren();if(!value)return;
+ const hits=index.filter(item=>item.key.includes(value));
+ const count=document.createElement('div');
+ count.textContent=hits.length+' kết quả';results.append(count);
+ for(const item of hits){
+  const a=document.createElement('a'), b=document.createElement('b');
+  b.textContent=item.topic;a.href='#'+item.el.id;a.append(b);
+  const pos=Math.max(item.key.indexOf(value)-40,0);
+  a.append((pos?'…':'')+item.text.slice(pos,pos+150)+(item.text.length>pos+150?'…':''));
+  a.onclick=()=>{item.el.classList.remove('flash');requestAnimationFrame(()=>{
+   item.el.scrollIntoView({block:'center',inline:'nearest'});item.el.classList.add('flash');
+  })};
+  results.append(a);
+ }
+}
+q.oninput=find;
+q.onkeydown=e=>{if(e.key==='Enter')results.querySelector('a')?.click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';find();hide()}});
+let last=-1;
+function update(){
+ let i=0;for(const [n,d] of docs.entries())if(d.getBoundingClientRect().top<=100)i=n;
+ if(i!==last){if(last>=0)entries[last].classList.remove('active');entries[i].classList.add('active');last=i}
+}
+window.addEventListener('scroll',update,{passive:true});update();
+</script>
+</body></html>

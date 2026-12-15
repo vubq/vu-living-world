@@ -1,0 +1,55 @@
+{
+  "id": "VLW-20261215-152300-dc8e53",
+  "title": "Tư vấn phong cách pixel art và minh họa Bến Lau",
+  "scope": "Tạo tranh ý tưởng minh họa các hướng đồ họa cho web PC và mobile, ghi nhận nguồn và đánh giá. Không chốt phong cách, không triển khai game.",
+  "accept": "Có hình mẫu quan sát được, so sánh được, chỉ rõ hướng đề xuất và cách kiểm chứng trong game.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tư vấn phong cách pixel art và minh họa Bến Lau",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Tạo các mẫu Bến Lau từ cùng bối cảnh, kiểm tra và lưu nguồn minh họa.",
+      "reason": "",
+      "changes": {},
+      "seq": 12,
+      "at": "2026-12-15T15:23:00+07:00",
+      "agent": "Codex"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "assets/source/ben-lau-pixel-v1/a-retro.png": "91efbabe7ed1350b27c6876a090758d08609e69aef6f0c001860c71c231b7de0",
+        "assets/source/ben-lau-pixel-v1/b-hien-dai.png": "25faae6f0bec5dc7ffa35e8080261208b452aa76d1235b14c9db2cd28ade9e03",
+        "assets/source/ben-lau-pixel-v1/c-nang-chieu.png": "b5e9359c361dd651c5c42d955091aef495f08deb48a88ede8276e2fdea69985c",
+        "assets/source/ben-lau-pixel-v1/prompts.txt": "f0dd923b872d2979f71b0add50b97ec81a4b494e8c8cfda792e2eb79d58c8706"
+      },
+      "reason": "",
+      "summary": "Đã tạo và xem ba ảnh ý tưởng cùng bối cảnh Bến Lau bằng imagegen, giữ ảnh nguồn và mô tả gốc trong assets/source. Mẫu B có tư thế lao động rõ và đường làng thoáng.",
+      "test": "Xem trực tiếp ba ảnh, kiểm tra file và cmp từng bản sao PNG với bản gốc. Máy có Chrome, thiếu gói Python playwright nên sẽ kiểm tra bản xem bằng Chrome có sẵn.",
+      "risk": "Tỉ lệ và số người thay đổi giữa ảnh, không dùng để đếm dân, đo đồ họa hoặc xuất sprite trực tiếp.",
+      "rollback": "Có thể bỏ bộ mẫu khỏi assets/source nếu không còn cần, chưa có ứng dụng phụ thuộc.",
+      "next": "Ghi định hướng tham khảo và kiểm tra trang xem mẫu ở các kích thước.",
+      "seq": 13,
+      "at": "2026-12-15T15:25:57+07:00",
+      "agent": "Codex"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "assets/source/ben-lau-pixel-v1/README.md": "bfd13a8dd142968a6c0783c7f53fe25349789673804ec4f4ef98001f88df0246",
+        "assets/source/ben-lau-pixel-v1/index.html": "1e4d22029c7ad206a64830741a328b9994a02718bdfdba0b2b1bd6ef3ee61a3e"
+      },
+      "reason": "",
+      "summary": "Bàn giao 3 tranh Bến Lau và trang so sánh cục bộ. Đề xuất B cho cảnh chơi gần, nét giản lược A khi thu xa, ánh chiều C theo thời điểm. Chưa chốt phong cách.",
+      "test": "Đã kiểm liên kết Markdown. Chrome dump-dom kết thúc khi chưa thu được kết quả giải mã ảnh nên kiểm tra lại qua DevTools pipe chờ giải mã xong. Chrome ở 390 và 1440 px mở đủ 3 PNG, đổi mẫu, phím số, đích ảnh đúng, không tràn ngang. Giới hạn hiển thị lần lượt 367 và 390 px.",
+      "risk": "Đây là ảnh minh họa phẳng. Chưa kiểm hiệu năng, thao tác thực trên điện thoại, độ rõ khi làng đông hoặc hình động. Không thay luật, triển khai game hay cập nhật dịch vụ.",
+      "rollback": "Nếu muốn thay mẫu, lưu phiên bản mới, giữ nguồn và nhật ký. Chưa có mã game phụ thuộc.",
+      "next": "Khi được chọn hướng, thử bộ nhân vật mang vác và làm việc bên bến ở hai mức zoom rồi kiểm tra nhận diện trong nhóm 12 người trên PC và mobile.",
+      "seq": 14,
+      "at": "2026-12-15T15:27:02+07:00",
+      "agent": "Codex"
+    }
+  ]
+}
