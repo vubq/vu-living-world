@@ -1,0 +1,46 @@
+{
+  "id": "VLW-20261216-220110-1c68bd",
+  "title": "Tối ưu tốc độ tải ảnh web demo assets bằng server Rust + WebP Lossless + thumbnail 1x + Canvas GIF + Service Worker",
+  "scope": "asset-workspace/demo-web/ (thêm rust-server/, tối ưu public/{index.html,app.js,styles.css,sw.js}), ~/.config/systemd/user/vlw-asset-demo.service (cổng 8794), asset-workspace/README.md, project/STATUS.md, tests/unit/test_demo_web.py. Không chạm vulivingworld.service (8795) hay assets/ game",
+  "accept": "Server Rust chạy ổn định trên 127.0.0.1:8794 (<20 MB RAM, tự đọc asset-manifest.json, tự phục vụ WebP Lossless 100% nguyên pixel khi trình duyệt hỗ trợ, hỗ trợ ?raw=1, /thumb/<key>, Brotli/Gzip, ETag/304, bảo mật path traversal/.py); tải trang đầu #crt004_v1 giảm từ ~2.087 KB xuống <220 KB (>9x nhẹ hơn), tab GIFs tốn 0 KB để xem động; Chrome 1440x900 & 390x844 0 lỗi, unittest đạt 100%, task.py check --strict đạt",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tối ưu tốc độ tải ảnh web demo assets bằng server Rust + WebP Lossless + thumbnail 1x + Canvas GIF + Service Worker",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc toàn bộ hợp đồng API trong server.mjs, app.js và kiểm tra toolchain Rust trên máy",
+      "reason": "",
+      "changes": {},
+      "seq": 84,
+      "at": "2026-12-16T22:01:10+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/.gitignore": "ee4989d95ba49330996e2ade750a0c26e0320603807f79a78f0850c74aff4c9b",
+        "asset-workspace/README.md": "38a311534c44152df71437183647248c9469c629f4eddcef47942266674d434d",
+        "asset-workspace/demo-web/public/app.js": "dd8c38eccf29d5f82b6250f7ef847dd306946120049f8008a00d8ced21336c38",
+        "asset-workspace/demo-web/public/index.html": "32273e43d9863b0f67c4795252bc396de46d285c7977cf5fc476058b9d5a14c3",
+        "asset-workspace/demo-web/public/styles.css": "3050e91c7e74cc680831e7271aff361687fdd4faa1647bf332b63057c26d7f2c",
+        "asset-workspace/demo-web/public/sw.js": "f3c63603c0feed393bb9449a47037b64d69a6531ae2b00b9e454cc241a842f62",
+        "asset-workspace/demo-web/rust-server/Cargo.lock": "ced8505b3d2272949fcd8a4833e883afb101466b35c51f2311b82b0c55b3d87c",
+        "asset-workspace/demo-web/rust-server/Cargo.toml": "623bed2e31f1143633c236b235beac672bfc228a59fce84ae574d2ccfdeda2c0",
+        "asset-workspace/demo-web/rust-server/src/main.rs": "3ee68fb4b99e280530bfb1b3cd3a4ae1626f7abe14c34a6e5710b0cfa08f4206",
+        "project/STATUS.md": "0ce370526d863699ce5fb048b2bdf40a50f1343f02388b4e2c6bc45aa9957ecd",
+        "tests/unit/test_demo_web.py": "41659065140df891a4c9019dbba07b4810548bfa88672e6764b4d93cfe17be95"
+      },
+      "reason": "",
+      "summary": "Đã triển khai Cách 1 tối ưu toàn diện tốc độ tải ảnh web demo assets (127.0.0.1:8794) bằng máy chủ Rust release (axum + tokio 2 worker threads + libwebp Lossless + encode_lock + DashMap RAM cache + persistent disk cache .cache/webp/) kết hợp tối ưu ảnh/client và chuyển đổi dịch vụ vlw-asset-demo.service sang bản Rust (binary 3,2 MB). (1) Server Rust tương thích 100% API server.mjs, tự động thương lượng Lossless WebP chuẩn pixel-exact (giảm 67,5% dung lượng, kèm ?raw=1 tải PNG gốc), bổ sung /thumb/<key> cắt 1 khung ~0,1-1,0 KB; (2) Client bỏ eager prefetch thừa, sidebar tải /thumb/<key>, tab Bộ GIF dựng 8 live Canvas trực tiếp từ sheet đã giải mã (0 KB mạng + giữ nút tải GIF gốc), và đăng ký Service Worker (public/sw.js) cache-first cho URL có ?v=; (3) Cập nhật ~/.config/systemd/user/vlw-asset-demo.service, asset-workspace/.gitignore, asset-workspace/README.md, project/STATUS.md và tests/unit/test_demo_web.py. Không chạm vulivingworld.service (8795), assets/ game hay commit/push.",
+      "test": "Đo trước/sau thực tế trên http://127.0.0.1:8794/#crt004_v1 (+1,2s idle): tải lần đầu giảm từ 2.087,6 KB (12 req) xuống 175,9 KB wire (10 req, nhẹ hơn 11,9x / -91,6%); crt004_sheet.png 459,3 KB PNG -> 149,1 KB Lossless WebP (-67,5%), median TTFB 0,32 ms (cũ 0,63 ms); /api/catalog warm median 0,27 ms; 4 thumb sidebar chỉ 0,1-1,0 KB; tab Bộ GIF từ +473,4 KB xuống 0,0 KB (0 req, 8 live canvas); tab Previews từ +1.643,6 KB xuống +523,8 KB (-68,1%); tab Layers từ +758,3 KB xuống +191,7 KB (-74,7%); Repeat visit (Service Worker): 8/10 req từ cache cục bộ, chỉ tốn 10,1 KB mạng; RAM RSS sau khi phục vụ đủ tất cả tab: 11.168 KB (~10,9 MB Rust) vs 79.120 KB (~77,3 MB Node, -85,9% RAM). Playwright Chrome 1440x900 & 390x844: overflow_x=false, 0 console/page/HTTP error, xác minh thị giác 3 ảnh chụp sắc nét. python3 -m unittest discover -s tests/unit -p 'test_*.py' -v: 17/17 OK (3,891s); git diff --check sạch.",
+      "risk": "Chưa đo trực tiếp qua đường truyền công cộng Tailscale Funnel (vulivingworld.tail52a635.ts.net) vì không chạy sudo publish ngoài phạm vi. Khi sửa rust-server/src/main.rs cần biên dịch lại bằng cargo build --release (đặt CARGO_HOME vào asset-workspace/demo-web/.cache/cargo nếu ~/.cargo/registry chỉ đọc) và restart vlw-asset-demo.service. Bản Node.js server.mjs vẫn được giữ nguyên làm dự phòng.",
+      "rollback": "Đổi ExecStart trong ~/.config/systemd/user/vlw-asset-demo.service về /home/quangvu/.nvm/versions/node/v26.13.0/bin/node /home/quangvu/Project/06.VuLivingWorld/asset-workspace/demo-web/server.mjs rồi chạy systemctl --user daemon-reload && systemctl --user restart vlw-asset-demo.service; hoàn nguyên 11 tệp bằng git checkout.",
+      "next": "Mở http://127.0.0.1:8794/#crt004_v1 để trải nghiệm tốc độ mới; nếu muốn xuất bản lên domain Tailscale công cộng chạy sudo bash deploy/publish-asset-demo-tailscale.sh --root (hoặc --subpath).",
+      "seq": 85,
+      "at": "2026-12-16T22:10:34+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

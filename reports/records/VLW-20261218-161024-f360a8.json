@@ -1,0 +1,108 @@
+{
+  "id": "VLW-20261218-161024-f360a8",
+  "title": "Tạo dáng người thanh và linh hoạt, tinh chỉnh mỹ thuật sa bàn sau v26",
+  "scope": "Sa bàn 3D demo 8794, trọng tâm tỉ lệ người, trang phục và cử động trong cảnh, giữ 5 chế độ mịn. Không sinh asset ảnh hay đổi mô phỏng.",
+  "accept": "Có đối chiếu cùng góc dáng người v26 và mới, thấy chân dài hơn, vai gọn, đứng tự nhiên, kiểm tra khớp khi bước và trong làng.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tạo dáng người thanh và linh hoạt, tinh chỉnh mỹ thuật sa bàn sau v26",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Sao lưu v26, xem mẫu, đổi tỉ lệ và kiểm tra góc nghiêng, góc chơi.",
+      "reason": "",
+      "changes": {},
+      "seq": 178,
+      "at": "2026-12-18T16:10:24+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/entities3d.js": "ff4e20beaa2299d52226e6b68ecd354c0c2f96de7a3875fa249be7b49eaf634b"
+      },
+      "reason": "",
+      "summary": "Đã lưu v26 trong .vlw-backup/f360a8-v26.tar.gz, mở zero-copy f360a8. Dựng chân từ hông, gối và cổ chân, đặt theo mục tiêu bàn chân và quãng đường. Tách cột sống để xoay vai, thu thân và đầu, thay cách đứng và cầm đồ.",
+      "test": "HTTP xác nhận v26 trước thay đổi, Playwright 5 góc so sánh cho thấy chân rõ, còn xuyên vạt áo. node --test tests/unit/demo-forms.mjs tests/unit/demo-motion.mjs 7 đạt 2 lỗi do ca cũ tìm đế ở cẳng chân và giả định góc đùi đối nhau tuyệt đối kể cả gập gối.",
+      "risk": "Chưa chốt dáng đi, chưa cập nhật cache. Thử chân trụ trước khi chốt.",
+      "rollback": "Đối chiếu bản sao v26 để phục hồi riêng entities3d.js.",
+      "next": "Cho vạt áo đi theo chân, kiểm tra độ trượt và tiếp đất thay vì so góc khớp cũ.",
+      "seq": 179,
+      "at": "2026-12-18T16:12:08+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/entities3d.js": "acfc71fccb571da5ea2150e5254273ff676f7f11584445d7e38d38308c122521",
+        "asset-workspace/demo-web/public/villagers.js": "ebb2a144b0ed12d50efd344d76bc00d40e69bde449ad5737534f5b0c0455a01c",
+        "tests/unit/demo-forms.mjs": "cc9bb8599b99a70cdfa168b4f074e75b1147f3a9d1a7e76e783a6e6e54788413",
+        "tests/unit/demo-motion.mjs": "ac729893edca6ff624b4fd7b78dbbaf6d868527dfffc2a4a770e126490751e81"
+      },
+      "reason": "",
+      "summary": "Tinh chỉnh tỉ lệ, vai và tay, vạt áo theo hai đùi, chuyển động hông và điểm đặt đế ủng của chr001. Đổi phép đo cũ theo cẳng chân và góc đùi vì ủng đã tách riêng và đầu gối co khi đi.",
+      "test": "node --test tests/unit/demo-{forms,motion}.mjs ban đầu vướng 2 kiểm tra theo cấu trúc cũ, sau sửa đạt 9/9. Đo chân trụ, chân bước qua 97 mẫu mỗi nghề trên đường thẳng. Đã xem thử góc nghiêng và chính diện bằng Chrome.",
+      "risk": "Chưa thử hết dốc và góc quay. Còn đối chiếu người giản lược, tải lại demo và bộ nhớ đệm.",
+      "rollback": "Đối chiếu rồi phục hồi riêng tệp liên quan từ .vlw-backup/f360a8-v26.tar.gz.",
+      "next": "Căn lại người giản lược, hoàn thiện chi tiết và quay minh chứng v27.",
+      "seq": 180,
+      "at": "2026-12-18T16:14:49+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "04c931f86e99b861b927aeb912ddfc9386349acb304c7d8f352e89ab8329d8b5",
+        "asset-workspace/demo-web/public/crowd.js": "e15b6f68386dcf44402d4942b717e9b0ccb599478d905fbefba005cd46bb2fcb",
+        "asset-workspace/demo-web/public/entities3d.js": "ccbf42bc9dc1e2952a79faf6a1fd464d63eb12c5a4e5440684f1b0b607af4223",
+        "asset-workspace/demo-web/public/index.html": "42dd100db7da4105927f3e8089e5119a6250254c0461c246148aaee26e164d7f",
+        "asset-workspace/demo-web/public/sw.js": "9cee32795699b6c8f7cdd15ed0971f4e4dc128ebea642046e254a889ec441e90",
+        "asset-workspace/demo-web/public/villagers.js": "e195376acb03fe0e85f82fe24416b3c3b80f495b5743b26f1e73309deb5701c3",
+        "asset-workspace/demo-web/public/world3d.js": "ff5f810383445a2eed5d87d54d150c06a6c980b9a058391ec5c26f408bcc77b8"
+      },
+      "reason": "",
+      "summary": "Chỉnh độ dài và góc giáo, vị trí khăn, đường chéo của dây đeo, vạt áo và cổ. Đồng bộ mốc vai, chiều dài chân, khuôn mặt và nhịp chân của mẫu giản lược. Đổi chuỗi module và bộ nhớ đệm sa bàn sang v27 tại 8794.",
+      "test": "Chrome chụp 5 góc của cả hai bản trên sân thử, ghi 288 khung hình WebGL và xem 10 khung đại diện. node --test tests/unit/demo-*.mjs đạt 12/12 trước chỉnh biên tay áo của mẫu giản lược.",
+      "risk": "Cần kiểm tra lại trang thật sau tải lại, chế độ đông người và ảnh đối chiếu. Chưa triển khai game.",
+      "rollback": "Đối chiếu với .vlw-backup/f360a8-v26.tar.gz, phục hồi đồng bộ 7 tệp demo liên quan và hai bài kiểm tra.",
+      "next": "Kiểm thử Chrome, lưu ảnh và clip so sánh, kiểm tra hồi quy và sổ bàn giao.",
+      "seq": 181,
+      "at": "2026-12-18T16:16:39+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "project/STATUS.md": "81cdaf9eee9bdf4549a3425aa64fc316b9421f71501c4d292530329616323eff",
+        "reports/evidence/VLW-20261218-161024-f360a8/compare.html": "1b6bcda996a2c1e9e54db9c5ab6e6821d1c1b8c5d7b31e46f140db1f2bc357dc",
+        "reports/evidence/VLW-20261218-161024-f360a8/house-base.png": "f66bc28a12d471446ca2765e63a5ebc5f6258716dbdfb5248bdace2e211531a0",
+        "reports/evidence/VLW-20261218-161024-f360a8/house-new.png": "496754aaf4464b4f70bde0afe94df2bda777232a3f1230c76544c6c4944c3ac1",
+        "reports/evidence/VLW-20261218-161024-f360a8/models.mp4": "b3d535dd0f1c3de5e066a6d7977585ee3421dffac4b23a6cd2fed6e976466f0f",
+        "reports/evidence/VLW-20261218-161024-f360a8/new-above.png": "cb0f76907093cfd0756c5d6c60d54e7f1ec90645c1502d7ef7d50afb50a58392",
+        "reports/evidence/VLW-20261218-161024-f360a8/new-back.png": "14e5ed96a1cdfa38e579f679e8c18bfdcf35c9b12967b58e00e80b71b794e6d8",
+        "reports/evidence/VLW-20261218-161024-f360a8/new-people.png": "7a6e2d074420a9b2996df7a4b50d22c4eafdb5bc3a3f55979b5e708dd0aff04f",
+        "reports/evidence/VLW-20261218-161024-f360a8/new-side.png": "53fe3dcddc94616108c88e5b528433c27b4443bc1e5510c347679dfbf0d66789",
+        "reports/evidence/VLW-20261218-161024-f360a8/new-step.png": "4432b3ba620b8c2d991642d92f62dd4216d366411604587d6f66e089c17deb28",
+        "reports/evidence/VLW-20261218-161024-f360a8/old-above.png": "c5c6663de5edb52370a5d4d0042279280da82e5990a9cd67b09248ace8da5c39",
+        "reports/evidence/VLW-20261218-161024-f360a8/old-back.png": "cfc224addc33c77c39665c265a18ba563deb2db329506a4e3121f3eda46f96b5",
+        "reports/evidence/VLW-20261218-161024-f360a8/old-people.png": "b5f90bb198fc39b426bfe23fec03a898d34d973859551d416f60bfb3becc81b5",
+        "reports/evidence/VLW-20261218-161024-f360a8/old-side.png": "88ec9053bd90d657352b632231ade103efbf334c3c32eaeb696db0bdea3f6f82",
+        "reports/evidence/VLW-20261218-161024-f360a8/old-step.png": "d59d67a5c6d98b6aab6f24798919b34da07076b30b13452a9cf5e572d22645d5",
+        "reports/evidence/VLW-20261218-161024-f360a8/people-base.png": "5c33d39467104414307490123561a6069b94ad8af853a18dbcee72310fb949ca",
+        "reports/evidence/VLW-20261218-161024-f360a8/people-new.png": "ac4398e69c00aa6bbf95f2f9543615fe4b9210c596052cc40e3f084bccb66163",
+        "reports/evidence/VLW-20261218-161024-f360a8/village-base.png": "4e43cc3a39d5b8e3d1bae7ebe95dc631f739fd260ed56faaab30d021f83a0020",
+        "reports/evidence/VLW-20261218-161024-f360a8/village-new.png": "cdc426db1c0d2012de2504babbfd5036b1c984fa7d23a645a72a7ba5b86fab2c"
+      },
+      "reason": "",
+      "summary": "Hoàn thành sa bàn v27 tại 8794/#world. Tạo dáng cư dân gọn và linh hoạt hơn, chỉnh chân trụ, vạt áo, phụ kiện và tỉ lệ khi nhìn xa. Cập nhật project/STATUS.md. Lưu 8 cặp ảnh WebGL v26/v27 cùng camera, trang kéo so sánh và video quay mẫu trong reports/evidence/VLW-20261218-161024-f360a8. Giữ 5 chế độ mịn, mô phỏng và asset gốc. Không push, không khởi động lại dịch vụ, không triển khai game.",
+      "test": "node --check cho 6 JS, node --test tests/unit/demo-*.mjs đạt 12/12. python3 -m unittest discover -s tests/unit -p test_*.py đạt 17/17. git diff --check sạch. curl và cmp khớp 7 tệp qua 8794. Chrome tải lại app và cache v27, 4 mùa, 5 lựa chọn giờ, 3 kích thước, 5 mức pixel, mẫu giản lược xa/gần, 2D/3D và bám theo, không lỗi console hoặc WebGL. Đã xem 8 cặp ảnh, thử trang so sánh ở 1440 và 390 px, ffprobe H.264 1088×500, 288 khung hình 9,6 giây. Đã dọn prepare.py --clean f360a8 và làm mới inventory máy.",
+      "risk": "Đo đế ủng của mẫu chi tiết trên đường thẳng bằng phẳng. Chưa kiểm từng dốc, thao tác hoặc góc đổi hướng gấp. Mẫu số đông giản lược dáng và phụ kiện. Chưa đánh giá trên GPU khác.",
+      "rollback": "Đối chiếu .vlw-backup/f360a8-v26.tar.gz trước khi phục hồi riêng 7 tệp public cùng 2 tệp test. Đồng bộ trạng thái và bộ nhớ đệm. Giữ lịch sử, không chạm tệp ngoài việc.",
+      "next": "Đã đủ tiêu chí bản thử. Duyệt hình thể trong reports/evidence/VLW-20261218-161024-f360a8/compare.html và dáng đi trong models.mp4. Nếu tiếp tục làm địa hình dốc, đo riêng điểm tiếp xúc từng bàn chân theo độ cao mặt đường.",
+      "seq": 182,
+      "at": "2026-12-18T16:17:40+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

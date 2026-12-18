@@ -40,7 +40,7 @@ Không gán một phản ứng duy nhất cho mọi người. Để tránh cảm
 
 Cá thể biết người từng gặp, nơi từng tới, kỹ năng đã học và tin đã nghe. Một bản tin cần người phát, đường truyền, thời điểm và độ tin cậy. Dữ liệu có thể được đối chiếu, quên, giấu, bán hoặc cố tình bóp méo.
 
-**Mỏ linh thạch ở đèo Bắc.** Người phát hiện có thể báo trưởng làng, giữ cho gia đình, bán tin cho lái buôn, tự khai thác, tìm đến tông môn hoặc tung một vị trí giả. Cách chọn phụ thuộc lòng tin, lợi ích và quyền sở hữu đất. Nếu người đó chưa báo, quốc gia chưa được dùng mỏ để lập kế hoạch. Nếu tin đã bán, người mua có thể đến trước. Một lời đồn sai vẫn có hậu quả thật khi thương đoàn đi nhầm đường.
+**Mỏ linh thạch trên một con đèo.** Người phát hiện có thể báo trưởng làng, giữ cho gia đình, bán tin cho lái buôn, tự khai thác, tìm đến tông môn hoặc tung một vị trí giả. Cách chọn phụ thuộc lòng tin, lợi ích và quyền sở hữu đất. Nếu người đó chưa báo, quốc gia chưa được dùng mỏ để lập kế hoạch. Nếu tin đã bán, người mua có thể đến trước. Một lời đồn sai vẫn có hậu quả thật khi thương đoàn đi nhầm đường.
 
 ## 4. Lời hứa, lời thề, khế ước và ân tình
 
@@ -56,11 +56,11 @@ Ví dụ tu sĩ từng được nông dân cứu, 500 năm sau gặp một gia �
 
 ## 5. Di vật có tiểu sử
 
-**Nhẫn Ngọc Thanh Hà**
+**Ví dụ một chiếc nhẫn di vật**
 
 | Năm | Dấu vết |
 |---|---|
-| 128 | Nghệ nhân Lâm An chế tác, gia tộc Thanh Hà dùng làm tín vật. |
+| 128 | Một nghệ nhân chế tác, gia tộc đầu tiên dùng làm tín vật. |
 | 204 | Thất lạc khi cả nhà di cư. Khoảng thời gian không rõ chủ được để trống. |
 | 418 | Một thương nhân tìm thấy, ghi nguồn gốc theo điều mình tin. |
 | 632 | Hậu duệ dùng chiếc nhẫn cùng gia phả và văn tự để xác minh thân thế. |
@@ -109,10 +109,10 @@ Ví dụ các thợ cùng nuôi một lớp học. Phường nghề thu hội ph
 
 Bách khoa trong game được dựng từ dữ liệu từng thế giới. Có biên niên sử, tiểu sử, gia phả, lịch sử quốc gia, nguồn gốc các nhánh chủng loài, tôn giáo, phát minh, nền văn minh đã mất, địa điểm không còn, di vật, người sống lâu, nhân vật ảnh hưởng lớn và bí ẩn chưa giải đáp.
 
-Ví dụ mở sự kiện **Đế quốc Thanh Hà sụp đổ**:
+Ví dụ mở sự kiện **Một đế quốc sụp đổ**:
 
 ```text
-Đế quốc Thanh Hà sụp đổ
+Một đế quốc sụp đổ
 ├─ Chính quyền mất lòng tin
 │  ├─ Thuế tăng cao
 │  └─ Cứu trợ thất bại
@@ -128,9 +128,9 @@ Mỗi dòng mở được sự kiện nguồn, người liên quan, địa đi�
 
 ## 11. Những câu chuyện đáng được tự động giới thiệu
 
-**Thiên tài Thanh Khê.** Một bé gái tám tuổi tự cảm nhận linh khí trong làng chưa có người tu luyện. Thông báo có thể đến qua người chăm sóc hoặc một người thầy. Cho ghim hồ sơ, tìm thầy hay để gia đình tự quyết.
+**Trẻ có tư chất hiếm.** Một bé gái tám tuổi tự cảm nhận linh khí trong làng chưa có người tu luyện. Thông báo có thể đến qua người chăm sóc hoặc một người thầy. Cho ghim hồ sơ, tìm thầy hay để gia đình tự quyết.
 
-**Người cuối cùng đọc được cổ tự.** Arven 187 tuổi là người duy nhất còn được biết có thể đọc văn tự của đế quốc đã mất 120 năm trước. Gợi ý xin học, lưu bản dịch, tìm đồng môn. Chỉ khẳng định “duy nhất” trong phạm vi tri thức đang có.
+**Người cuối cùng đọc được cổ tự.** Một học giả 187 tuổi là người duy nhất còn được biết có thể đọc văn tự của đế quốc đã mất 120 năm trước. Gợi ý xin học, lưu bản dịch, tìm đồng môn. Chỉ khẳng định “duy nhất” trong phạm vi tri thức đang có.
 
 **Người thợ rèn trở thành thần hộ mệnh.** Chuỗi sau là một ví dụ kiểm chứng sự liên tục danh tính, không phải nhiệm vụ viết sẵn.
 

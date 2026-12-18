@@ -1,0 +1,162 @@
+{
+  "id": "VLW-20261218-155423-dd906c",
+  "title": "Nâng chất mỹ thuật sa bàn 3D pixel, tạo hình riêng cho cư dân và chiều sâu cảnh",
+  "scope": "Chỉ thiết kế demo 8794. Hình thể, gương mặt, trang phục, chất liệu, ánh sáng và khối cảnh vật, giữ 5 mức pixel và bố cục. Không tạo asset ảnh.",
+  "accept": "Đối chiếu trực tiếp với v25.1 cùng góc, soi các nghề và làng. Kiểm tra khớp, chuyển động, chế độ mịn, ngày đêm.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Nâng chất mỹ thuật sa bàn 3D pixel, tạo hình riêng cho cư dân và chiều sâu cảnh",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Lưu đối chứng rồi kiểm tra hình thể, bóng đổ, bảng màu khi chơi.",
+      "reason": "",
+      "changes": {},
+      "seq": 170,
+      "at": "2026-12-18T15:54:23+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/world3d.js": "3f44b2b152ed5afdf357cadc4ee5122cc3f80917b2a830a4241b0e76420e1f2c"
+      },
+      "reason": "",
+      "summary": "Chủ dự án xác nhận nâng đồng bộ mọi nhóm, kể cả cây và rồng. Dựng cây phân nhánh, tán sồi, thông tầng, rễ, quả, đá, cỏ và lúa. Bản v25.1 đã lưu .vlw-backup/dd906c-v25.1.tar.gz, zero-copy dd906c.",
+      "test": "Playwright chụp 6 góc v25.1 và chụp thử bản mới, seed 202617, độ mịn 1×. So rừng thấy thông rõ tầng, cần chỉnh tiếp đất và cụm cỏ lặp.",
+      "risk": "Chưa thử các mùa, chưa cập nhật cache, chưa triển khai.",
+      "rollback": "So và khôi phục world3d.js từ bản sao cùng phiên.",
+      "next": "Chỉnh tiếp đất, ánh sáng và nước rồi đến người, hai loài rồng, kiến trúc và thuyền.",
+      "seq": 171,
+      "at": "2026-12-18T15:55:58+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/world3d.js": "8829b45085f8bf44888c42d708ac7a2992f2c5bfd255853831bdb3018db29c75"
+      },
+      "reason": "",
+      "summary": "Sửa cao độ gốc, co cụm cỏ. Thêm bóng tiếp xúc từ chênh lệch độ sâu đối xứng, bóng PCF, phân dải nước và sóng đứt, sắc mát ở vùng tối.",
+      "test": "Kịch bản chỉnh tạm bị lỗi ngoặc hai lần và GLSL từ khóa patch làm mất địa hình. Sửa kịch bản và đổi biến groundNoise, chụp lại 6 ảnh không lỗi, nhìn lại rừng và làng thấy đủ địa hình. Còn vệt lưới hạt sáng và rìa đáy biển.",
+      "risk": "Chưa kiểm tra đổi tỉ lệ liên tiếp. Không triển khai.",
+      "rollback": "Dùng bản v25.1 đã lưu để phục hồi world3d.js.",
+      "next": "Khử lưới, làm bến thuyền, vật liệu nhà và dáng sinh vật.",
+      "seq": 172,
+      "at": "2026-12-18T15:57:09+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/world3d.js": "84910476d3a2f0185738a498a7f4b38d8dfa37c48ed00f1d40691681b723fd32"
+      },
+      "reason": "",
+      "summary": "Chỉnh hạt đất, độ sâu nước, cửa áp mái, giàn leo, thành, sạp, giếng, cối xay, bến gỗ và tàu buồm có sống cong.",
+      "test": "Playwright world.py new, so lại góc làng 1× hết vệt lưới đều và đường mép đáy, thấy mạch cánh cối xay và bến. Chưa thấy thuyền ở góc này.",
+      "risk": "Cần kiểm tra thêm thuyền, ngày đêm và UI. Không triển khai.",
+      "rollback": "Dùng bản sao đầu phiên dd906c.",
+      "next": "Nâng tạo hình rồng và cư dân, soi ảnh so sánh.",
+      "seq": 173,
+      "at": "2026-12-18T15:58:07+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/entities3d.js": "c52be823f21f83b57712b28f52462a8685e0a33fbdefbacaabd9ce9449735495"
+      },
+      "reason": "",
+      "summary": "Thanh Long có giáp vảy vòng hai bên, mào, nanh, râu cằm và đuôi rẽ. Rồng Lửa có sừng má, giáp sườn, gai sống lưng, cánh phân dải lửa và lửa thuôn. Long Tộc có giáp vai, khóa cổ và gân viền cánh.",
+      "test": "Playwright xem 2 góc rồng và 2 góc nhóm cư dân với Long Tộc. node --test tests/unit/demo-forms.mjs 3/3, kiểm tra trục cánh khi bay và gầm.",
+      "risk": "Chưa kiểm tra toàn bộ màu tộc và mọi góc. Chưa triển khai.",
+      "rollback": "Đối chiếu riêng entities3d.js v25.1 đã lưu.",
+      "next": "Tách tạo hình nghề nghiệp, kiểm tra chuyển động, xem thực tế trong làng.",
+      "seq": 174,
+      "at": "2026-12-18T15:59:13+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/villagers.js": "df4fe626b6447ba777b3baa124c9a45fc85a58f5d74073be3649fb24fe6babda",
+        "asset-workspace/demo-web/public/entities3d.js": "3cc7d89b0c660055974d8bbbc5a90254fc6ba60ec1babc26726e0fa9e5137ee4",
+        "asset-workspace/demo-web/public/world3d.js": "bfdc11aa9fa6f267a674622be1be7b11848e846dbd137d2c89ae72e35dc9a426"
+      },
+      "reason": "",
+      "summary": "Thêm villagers.js cho mũ, giáp, yếm, tóc, mắt và trang phục từng nghề. Chỉnh tỉ lệ người, chớp mắt, nhịp thở, cách giữ giáo. Giảm xuyên tóc dưới vành mũ. Thay khói hộp bằng cụm khói trôi, làm ánh cửa theo khuôn, thêm dương xỉ và nấm.",
+      "test": "Chrome Playwright xem chính diện và nghiêng, làng đêm, thuyền, rừng đông. node --test tests/unit/demo-motion.mjs tests/unit/demo-forms.mjs 8/8. Thuyền có dây chằng lơ lửng, vệt sóng sáng vuông.",
+      "risk": "Chưa kiểm tra đổi mùa thực qua nút. Cần thử tải module mới từ cache. Chưa triển khai.",
+      "rollback": "So 2 tệp gốc với sao lưu và gỡ villagers.js nếu quay lại đồng bộ.",
+      "next": "Sửa dây buồm, vệt nước, hoàn thiện bộ so sánh và kiểm thử.",
+      "seq": 175,
+      "at": "2026-12-18T16:01:37+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "567cd32cf3915371aec09b755e205c9c95df99de5d084bf6bb52f0c64dfe7e71",
+        "asset-workspace/demo-web/public/index.html": "b20c966dc0af44606f63cee57c56979f7258bf8724e94730c4fbc09d0594032c",
+        "asset-workspace/demo-web/public/sw.js": "07f334b167b3dd58597244a5267da94e161aeeceaf59d533725f1b05df0eab93",
+        "asset-workspace/demo-web/public/villagers.js": "2ec076bafd3b16aab1c6a1f8bb252590d97e07b87ff27694fe59d63c18509fe0",
+        "asset-workspace/demo-web/public/world3d.js": "47eecc7eddb01784843c64606f54c4659e905b7fd207afb303d2719dbc103130",
+        "tests/unit/demo-forms.mjs": "d07f4a07077ce8b50e0a8ce172d30a6ccbdbdf1f2c9749ed9f347d94fbc2e6bb",
+        "reports/evidence/VLW-20261218-155423-dd906c/autumn-base.png": "d970a42b17313bb3b4c038b6b8f673381fa5089702cd7f759b83eb615e556828",
+        "reports/evidence/VLW-20261218-155423-dd906c/autumn-new.png": "fb6ef1ac95ca326f565ebc688a686840b8c2ea53e6e566b463559675cba29652",
+        "reports/evidence/VLW-20261218-155423-dd906c/compare.html": "98ec25514eef60b212e537d89537981ebb465b60b701b689355018615ac8e18d",
+        "reports/evidence/VLW-20261218-155423-dd906c/forest-base.png": "63a715c7f4894203cef3ef8d963807c6ea67afde777becb91f42a5dd741265c5",
+        "reports/evidence/VLW-20261218-155423-dd906c/forest-new.png": "9c2df768d90dcd39ccdc4c7f92601d2cf10dea99aad5f36e86bbea7091e604f3",
+        "reports/evidence/VLW-20261218-155423-dd906c/house-base.png": "8694046076a067669530cbd505c907f1b467f63323ca200f1bf5260b7b47ddfc",
+        "reports/evidence/VLW-20261218-155423-dd906c/house-new.png": "9e19a8cd3a766c44cf8f72d0f94a28d23528dbcc5c42e66121e6c447fd55fb71",
+        "reports/evidence/VLW-20261218-155423-dd906c/models.mp4": "98fcd48f2aa3a65c12b4a7933394018e3e4e7a8df7333f1fc9f59e87f7d4871e",
+        "reports/evidence/VLW-20261218-155423-dd906c/moon-base.png": "a9569411786393b247a18c63e61e013ae67baee9273adf9ae42fda9adaaa63b7",
+        "reports/evidence/VLW-20261218-155423-dd906c/moon-new.png": "cd43d9346f642418f20b2ed57a3f2ed8b2d83d4fdcef1b4e7a823706485d1330",
+        "reports/evidence/VLW-20261218-155423-dd906c/new-fire.png": "3a34515e6e3d725ea118230158ac4b8cf03c459d3a3df21609ee2de863b39eed",
+        "reports/evidence/VLW-20261218-155423-dd906c/new-jade.png": "87466680b4d0ec7d18a49ffcaccc0e6f925e87ec0c82eac9cf6c38e27a11bd8a",
+        "reports/evidence/VLW-20261218-155423-dd906c/new-people.png": "ff3a43c771c4226e09178217fbafe53a6586cf089738b909f433316c7b2b30e2",
+        "reports/evidence/VLW-20261218-155423-dd906c/new-side.png": "5a4c3cb29ef02f5c86b0e95b0eeed43ab5695c116166998af9dbc8485f4db516",
+        "reports/evidence/VLW-20261218-155423-dd906c/old-fire.png": "eb64709398f6a3851cb6227ece0c2d1f86f722c8a29d97fd6677430a0bd127ef",
+        "reports/evidence/VLW-20261218-155423-dd906c/old-jade.png": "d5db7bd9f9c1bfe81743cb37f6f12f7169947abf0f1f0ef4962ec655276a3853",
+        "reports/evidence/VLW-20261218-155423-dd906c/old-people.png": "9ead7c30e5146b50a6594d26862e3cb3f178796de1831d82060ad661558fa1fe",
+        "reports/evidence/VLW-20261218-155423-dd906c/old-side.png": "3f7640b09d66a4d805e1e681ad19883d2095382f60b5a12bc0420d6b6bb65b52",
+        "reports/evidence/VLW-20261218-155423-dd906c/ship-base.png": "91b652e450886dbb00b833c5c28b456ab7527c672923d9dcb5c8030635047f19",
+        "reports/evidence/VLW-20261218-155423-dd906c/ship-new.png": "55746c2753c786e453af963e88c0b291f66ba53d834508198565be97b18cfe9b",
+        "reports/evidence/VLW-20261218-155423-dd906c/spring-base.png": "053a146c330d1cb44b06b07b8c77fa9d18bc00bafa8f89c1f12e9eeef5cb3b5e",
+        "reports/evidence/VLW-20261218-155423-dd906c/spring-new.png": "8739a82619adfa89aaf6c6b0d656ac5f5774100b9707446da9e42f84471395e9",
+        "reports/evidence/VLW-20261218-155423-dd906c/sunset-base.png": "9b89eec862b652a72d4cdeccfc9cbd91843f18c1b5cbba7ca8c700e312edbf5f",
+        "reports/evidence/VLW-20261218-155423-dd906c/sunset-new.png": "66e2798ef00ab2274fd0e4d8af0642a45a2ece880e50f25dfede5f150e1a928b",
+        "reports/evidence/VLW-20261218-155423-dd906c/tour.mp4": "45fa36b07e094d5ee03c106a6977d5c6312320a75f281cd17f554fb243bccb8c",
+        "reports/evidence/VLW-20261218-155423-dd906c/village-base.png": "2218a746eb39a7cb11e3e2b662c5a3b6bd1e4e88c1700c346074e6e436781dd3",
+        "reports/evidence/VLW-20261218-155423-dd906c/village-new.png": "4e43cc3a39d5b8e3d1bae7ebe95dc631f739fd260ed56faaab30d021f83a0020",
+        "reports/evidence/VLW-20261218-155423-dd906c/winter-base.png": "6584d28614dec267c4346a42dd7c42fedc9364200b73579651e9e3d61bf26713",
+        "reports/evidence/VLW-20261218-155423-dd906c/winter-new.png": "abf599a87661ed1f1eff7913c17d3a9b1e5e606486b35d8c2ecfe6fc6ebac90b"
+      },
+      "reason": "",
+      "summary": "Chốt URL v26, sửa tóc còn cắt vành và dây buồm, hạ kích thước đốm sóng. Thêm kiểm tra 6 bộ người, 4 hệ Long Tộc và 2 rồng trong 5 tư thế. Lưu 13 cặp ảnh so qua thanh trượt và hai phim 14/15 giây trong reports/evidence/VLW-20261218-155423-dd906c.",
+      "test": "Lần đầu bài mới báo root chưa khai báo, sửa thành model.root. node --test tests/unit/demo-forms.mjs tests/unit/demo-motion.mjs 9/9 và unittest 17/17. Chrome thử lại sau reload, thấy cache v26. 4 mùa, 5 lựa chọn giờ, 3 cỡ, 5 mức pixel, 2D/3D, theo dõi đều qua, không lỗi WebGL, console. Trang compare 1440/390 px đủ 13 cặp, kéo và bấm thanh được. ffprobe 336 và 450 khung, soi bảng ảnh phim. HTTP 6 tệp khớp, node --check và git diff --check đạt.",
+      "risk": "Chưa thử GPU điện thoại thật, không đo tải theo chỉ dẫn chủ dự án. Không triển khai.",
+      "rollback": "Đối chiếu bản sao dd906c-v25.1, gỡ riêng module mới và ca thử bổ sung, giữ lịch sử.",
+      "next": "Cập nhật hồ sơ STATUS và kiểm tra sổ bàn giao.",
+      "seq": 176,
+      "at": "2026-12-18T16:03:14+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "project/STATUS.md": "588ff76592b5cc33be64290b71ef20f373f0821ba40dcbfc17e95ce10dcc197c"
+      },
+      "reason": "",
+      "summary": "Hoàn thành đồng bộ tạo hình, vật liệu và ánh sáng sa bàn demo v26 tại 8794/#world, cập nhật project/STATUS.md với liên kết so sánh và hai video. Master cd6637d. Giữ 5 điều khiển độ mịn, bố cục và mô phỏng. Không tạo ảnh asset, không push, khởi động lại hay triển khai dịch vụ.",
+      "test": "Mốc 7 ghi 9 kiểm thử Node và 17 Python, Playwright Chrome và kiểm tra 13 cặp, hai video 336/450 khung. Dọn zero-copy dd906c. git diff --check đạt. Chênh lệch còn lại trước mốc cuối chỉ có STATUS.",
+      "risk": "Hướng mỹ thuật do AI chọn dựa trên yêu cầu 3D pixel. Mô hình chi tiết và hiệu ứng tăng chi phí GPU, chưa đo hiệu năng hay thử máy di động thật. Mẫu giản lược hiển thị xa vẫn giữ nguyên. Chưa duyệt thủ công mọi hạt giống và tư thế.",
+      "rollback": "Đối chiếu 5 tệp có sẵn đã sửa với .vlw-backup/dd906c-v25.1.tar.gz, bỏ riêng villagers.js và ca kiểm thử mới, khôi phục đoạn STATUS, giữ lịch sử bằng chứng.",
+      "next": "Đủ tiêu chí demo. Xem compare.html và 2 clip trong reports/evidence/VLW-20261218-155423-dd906c để duyệt mỹ thuật.",
+      "seq": 177,
+      "at": "2026-12-18T16:03:27+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

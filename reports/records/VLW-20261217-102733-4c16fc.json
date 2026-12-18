@@ -1,0 +1,53 @@
+{
+  "id": "VLW-20261217-102733-4c16fc",
+  "title": "Nâng chất lượng mỹ thuật til001_plains_grass_savanna_v1 lên mức 9-10/10 (chiều sâu 3/4, hữu cơ, giàu chi tiết vẽ tay)",
+  "scope": "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/, asset-workspace/assets/asset-manifest.json, asset-workspace/demo-web/public/app.js",
+  "accept": "Nâng toàn diện 80 ô til001 (cỏ/thảo nguyên có cụm lá & chiều sâu lượn mềm không bệt, biên Cỏ-Thảo nguyên hữu cơ có màu chuyển olive phá sọc ca-rô, đường đất có hõm bóng NW + sống mòn + cỏ rủ mép, đường lát đá nhiều cỡ viên bất quy tắc có bó vỉa & rêu khe, đất cày gợn tơi xốp, bờ phù sa có thềm cỏ 3/4 + vân cát cuội), 4 mùa sắc thái sâu đẹp, PixelForge PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 0 cặp gần trùng), asset_report PASS 4/4, soi mắt trực tiếp đạt 9-10/10, Chrome 1440x900/390x844 0 lỗi, unittest 17/17 OK và task.py check --strict đạt",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Nâng chất lượng mỹ thuật til001_plains_grass_savanna_v1 lên mức 9-10/10 (chiều sâu 3/4, hữu cơ, giàu chi tiết vẽ tay)",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Thiết kế lại toàn bộ 80 ô + 4 bảng màu hue-shift của til001_plains_grass_savanna_v1 trong work/til001-polish/",
+      "reason": "",
+      "changes": {},
+      "seq": 102,
+      "at": "2026-12-17T10:27:33+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/assets/asset-manifest.json": "53f27a9d83c8d94112d4e96551350357f8b332f7f5e1b54ebf89c2b2ed1158a2",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/art_brief.md": "27403ebe0e0fb707d76edd42d0fa81b0ceb2273b73689181b0d009f424e6cfec",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/previews/diorama_4seasons.png": "16885885991f5eeb56d8d4ba67a381cfd4c3d34e215b63b832cd71f4735616dc",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/previews/seam_check_6x6.png": "a1d29ddf5abe51ec9881738050e226bdd12a110102b7b5c556a8a9a87828518b",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/previews/showcase_board.png": "9661a8f3351167aafdea9f6d47835f2a5f2e57a648fb0235a653f78bc377416b",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/source/build_til001_plains_grass_savanna.py": "463d391447c2f7f05536d653115312c33ebbc9b0f662a64fba7faa8916885ac6",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/tester.html": "e34ec3b497427cc16cbfc7def1a25b5048d36ed5a1f3276a65fcf1fa3ebd3617",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna.aseprite": "83486474ebe4ed2972cc6b3fc4f79a1a52b96b4135ed357edf6bf6bce8ed9e4b",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna.tres": "9fbfe1ef4ad6083dde4c4a77ffb11dc51bd37e990741d457ea74a02ade13039e",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.json": "a5962951b36347844647b5783f8fd71283cb637b3384bd176556a0bb3f3b7f20",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.png": "6ecbec90af69b3b8e9f1d7a9d2dbdca0878712f332a6d0bc442a1882c880d8dc",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_autumn_sheet.json": "4af485aa46b83693aad8dadde8e6de8d4791da32a461954806a76ba779fbe3c0",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_autumn_sheet.png": "80e134b504919d1520d58e8c246f7f3481b196af899e9e5e8ef8d8bc2d892400",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_spring_sheet.json": "c5d77d48ccc0ee754bc600bac7c50d3aff7ab4a9b1646f27cc61d073afc889cd",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_spring_sheet.png": "6a08d88ae76dba07b6e58a607f3ac919d87f4606dd6bb47af5bc5ed87f9accff",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_winter_sheet.json": "992e6f3b570873ee04924d2bbbcbb31f0e89bdb152378e180414982a16a83fdd",
+        "asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_winter_sheet.png": "abb97a1dd910fe64b12f1856af888872148122f55e64d329532ee9822c8163fb",
+        "asset-workspace/demo-web/public/app.js": "ec032204507239ee28637b6ffcfed43fae79b088f8121b6216d0a591ea3649b7"
+      },
+      "reason": "",
+      "summary": "Nâng toàn diện mỹ thuật til001_plains_grass_savanna_v1 từ bản sơ khai (6/10) lên mức chi tiết vẽ tay 9.5-10/10 (Master Craft v1.1): (1) Nâng bảng màu mỗi mùa lên 28 màu hue-shift (ấm dần về phía sáng / lạnh dần về phía tối, 0 #000000, 0 cặp màu gần trùng cả 4 mùa); (2) Cỏ (R0) và Thảo nguyên (R1) thiết kế lại 4 biến thể nền bất đối xứng giữ biên 1px êm đều màu chuẩn -> hoàn toàn biến mất vết nối và nhịp lặp 16px khi lát 6x6, cộng 4 ô trang trí vẽ tay (cụm hoa 4 sắc có tán lá, cỏ ba lá cao, gò cỏ 3/4 đổ bóng SE, đá rêu tròn); (3) Chuyển biên Cỏ-Thảo nguyên (R3-R4) bỏ hẳn dải ca-rô 1px, thay bằng 2 cấp chuyển sắc trung gian ô-liu/xô thơm (M0/M1) và góc L tròn mềm; (4) Đường đất (R5-R6) có chiều sâu 3/4 lõm vào thảm cỏ (sống đường sáng, bờ cỏ NW đổ bóng hõm D4/D3 xuống đường, viền cát SE đón nắng, rìa cỏ lấn mềm); (5) Đường lát đá (R2 c6-c7, R7-R8) thay lưới 4x4 đều bằng 16 viên đá bo tròn nhiều cỡ bất quy tắc tuần hoàn 16x16 (0 vết nối giữa c6-c7), vát sáng NW, vữa rêu xanh và hàng đá bó vỉa + viền đất; (6) Đất cày giàu mùn có cục đất gợn tơi xốp và bờ phù sa (R2 c0-c1, R9) có gợn cát cuội + thềm cỏ 3/4 đổ bóng. Qua 3 vòng tinh chỉnh sau soi ảnh seam_check_6x6.png (vá 2 lỗi nối giữa các biến thể cỏ/đá và tách sạch cặp màu gần trùng mùa Đông). Đã đưa lên asset-workspace/assets/tiles/til001_plains_grass_savanna_v1/, dọn sạch work/til001-polish/, đồng bộ asset-manifest.json (28 màu), art_brief.md, tester.html, app.js (thêm ruộng cày dọc & tăng mật độ hoa/đá trên bản đồ mẫu 12x8) và khởi động lại vlw-asset-demo.service (PID 7209, 11,9 MB RAM, 5/5 bộ).",
+      "test": "PixelForge audit_image PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 28 màu, 0 cặp gần trùng); asset_report.py PASS 4/4 sheet (128x160 RGBA); soi mắt trực tiếp showcase_board.png, diorama_4seasons.png, seam_check_6x6.png (4/4 khối 6x6 zero-seam 100%, không còn lưới lặp 16px) và 2 ảnh chụp Chrome live trên #til001_v1 & tester.html; Playwright Chrome 1440x900 & 390x844 đạt 0 lỗi console/page/HTTP, overflow_x=False; python3 -m unittest discover -s tests/unit -p 'test_*.py' -v đạt 17/17 OK; git diff --check sạch.",
+      "risk": "Chưa kiểm tra thao tác chạm vẽ trực tiếp trên màn hình điện thoại vật lý (đã kiểm 390x844 bằng Chrome headless) và chưa nạp thử tệp .tres vào trình biên tập Godot 4. Không chạm assets/ game, dịch vụ 8795 hay commit/push.",
+      "rollback": "Khôi phục lại 18 tệp trong phạm vi từ bản trước (VLW-20261217-101400-cac91d) và khởi động lại vlw-asset-demo.service.",
+      "next": "Chờ chủ dự án xem lại trực tiếp tại http://127.0.0.1:8794/#til001_v1 (cả 4 mùa + chế độ Nối lưới 6x6 + tester.html) để duyệt chất lượng và chọn mã tiếp theo trong Đợt 1 (đề xuất til002_water_river_sea_v1).",
+      "seq": 103,
+      "at": "2026-12-17T10:35:25+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

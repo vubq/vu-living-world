@@ -1,0 +1,51 @@
+{
+  "id": "VLW-20261216-214548-abb955",
+  "title": "Chốt kiến trúc đồ họa HD-2D Nhẹ + tài nguyên pixel toàn diện (kể cả font, UI, hiệu ứng công trình/mùa/thời tiết) và nâng cấp đồng bộ bộ tài liệu",
+  "scope": "project/decisions/ (ADR 0004 + README), project/STATUS.md, project/BACKLOG.md, apps/client/README.md, docs/ (chương liên quan giao diện, thế giới, lộ trình), asset-workspace/docs/ (01, 04, 06, README), asset-workspace/AGENTS.md, và đồng bộ bản xuất VuLivingWorld.html / VuLivingWorld.pdf nếu docs/ thay đổi. Không sửa mã game, assets/ hay dịch vụ",
+  "accept": "Quyết định ADR 0004 chốt rõ Phương án A (HD-2D Nhẹ WebGL2 góc 3/4 cố định, giữ 1px=30cm + 4 bộ asset hiện có, toàn bộ tài nguyên từ thế giới đến font tiếng Việt & khung UI đều là pixel art, cùng các hiệu ứng công trình/ngày-đêm/mùa tuyết/mưa/bloom/X-Ray/nước động); đồng bộ đầy đủ tài liệu thiết kế & mỹ thuật, bản xuất HTML/PDF (nếu sửa docs/), 100% liên kết Markdown, unit test 17/17 và task.py check --strict",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Chốt kiến trúc đồ họa HD-2D Nhẹ + tài nguyên pixel toàn diện (kể cả font, UI, hiệu ứng công trình/mùa/thời tiết) và nâng cấp đồng bộ bộ tài liệu",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc project/decisions/, docs/, apps/client/README.md và asset-workspace/docs/01 để xác định chính xác các mục cần nâng cấp",
+      "reason": "",
+      "changes": {},
+      "seq": 80,
+      "at": "2026-12-16T21:45:48+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "README.md": "1a220adc01a400575b7a603f28ca0a1ff090256ce3fa7a90d7d7f3bef64cb816",
+        "VuLivingWorld.html": "9391eaee19157a55c31f1dc41df01cd753c5fba1870e5c646f5d83a8800d349a",
+        "VuLivingWorld.pdf": "da39b77d5084ecb0ccf6e01fab5548a46774360891238caa5a916c077aae698a",
+        "apps/client/README.md": "65614373f3de0fde3e536c4921f413b3e31b53ab86d3e5107123436b9ebbd109",
+        "asset-workspace/AGENTS.md": "5c11defae04e12eb529d249639fe5627ca4bc634d9199a316f50ee9fe5c90102",
+        "asset-workspace/docs/01_ART_DIRECTION_AND_STYLE_BIBLE.md": "f8569d160441a908f181c2f75a4040626034febe7e91cc02fb7eff48d309579d",
+        "asset-workspace/docs/04_ANIMATION_RIG_AND_ENGINE_SPECS.md": "b607aa3317b9cc293e97b9158f8cf8379b4ee18000006067418d55ad54452241",
+        "asset-workspace/docs/06_ASSET_NAMING_AND_DOCS_SPEC.md": "37a5ae59d0ec2e28f05dc30c556390e6fe25558863d1fa2b5c680deefe16f4ec",
+        "asset-workspace/docs/README.md": "644dcbdff6545b3b361bfa88dc37ae376f5432881e70684816aafc764f0b5e05",
+        "docs/02-dieu-khien.md": "4180280c0a4e82153416656420d5a1c1ec431b89e76418c248ea05589811cfe1",
+        "docs/07-kien-truc-va-luu.md": "a8b4cc50663d4c52319e4e9d9445c5c20276ea94a0667be37de3370730f6b4ea",
+        "docs/12-thoi-gian-va-may-chu.md": "c633c58b2a7cdcf731f1bf6bea577e2fd237f4cb9b6b8d60eb5bfefd60705bd9",
+        "project/BACKLOG.md": "9bb2bef573fc268a7ad3ea1407396989f028c45a161ff4163e2d58620847c1b5",
+        "project/STATUS.md": "90f2e4eb78e1cad4b0531c7fcd16f13fc64afa24d95c4b0040e2e46f78740316",
+        "project/decisions/0004-do-hoa-hd2d-nhe-va-tai-nguyen-pixel-toan-dien.md": "d86045039d07f19eb8cfb61d3664025a4f0273e1a26927ae73df5b297eb4fc1d",
+        "project/decisions/README.md": "6f56fbd8b25769b54da3edbf3281a896e66abfbb95cf20819afca0e2ae6043e3"
+      },
+      "reason": "",
+      "summary": "Đã chốt và nâng cấp đồng bộ toàn bộ 16 tệp tài liệu kỹ thuật, quy chuẩn mỹ thuật, thiết kế và bản xuất theo Phương án A (HD-2D Nhẹ trên WebGL2 góc 3/4 cố định + 100% tài nguyên pixel art toàn diện): (1) Tạo mới quyết định kiến trúc project/decisions/0004-do-hoa-hd2d-nhe-va-tai-nguyen-pixel-toan-dien.md và cập nhật project/decisions/README.md, giữ chuẩn tỷ lệ 1px=30cm & 4 bộ asset hiện có (chr001..crt004), khóa luật 100% pixel art cho mọi tài nguyên kể cả font chữ pixel tiếng Việt (16px/12px đủ 6 thanh điệu không dính dấu), khung bảng điều khiển 9-slice, nút/icon/con trỏ tách lớp responsive cho PC 1440x900 và mobile dọc 390x844, cùng hệ hiệu ứng HD-2D Nhẹ (lưới pixel nguyên + foot snapping, ngày/đêm 4 phút + bóng động, Bloom đèn/lửa, công trình mọc dần built 0..1 + giàn giáo/khói/cháy, chuyển sắc 4 mùa + phủ tuyết mùa Đông uSnow, mưa/tuyết/sấm sét khóa lưới pixel, nước sóng động, sương mù tầm nhìn và X-Ray caro khi khuất sau nhà/cây); (2) Nâng cấp asset-workspace/docs/{01_ART_DIRECTION_AND_STYLE_BIBLE,04_ANIMATION_RIG_AND_ENGINE_SPECS,06_ASSET_NAMING_AND_DOCS_SPEC,README}.md và asset-workspace/AGENTS.md bổ sung mục chuẩn UI 9-slice + font pixel tiếng Việt, đặc tả render WebGL2 và hợp đồng mask phụ trợ (_emissive_mask, _snow_mask, _team_mask); (3) Đồng bộ README.md, apps/client/README.md, docs/{02-dieu-khien,07-kien-truc-va-luu,12-thoi-gian-va-may-chu}.md, project/STATUS.md, project/BACKLOG.md và xuất lại VuLivingWorld.html (14 texts, 149 anchors) cùng VuLivingWorld.pdf (71 trang A4). Không thay đổi luật L01-L12, mã game, assets/ hay dịch vụ.",
+      "test": "python3 tools/build_handbook.py (14 texts, 149 anchors, 144 linked targets); 110/110 liên kết Markdown trong 14 tệp đã sửa đạt 0 lỗi; Chrome headless 1440x900 & 390x844 trên VuLivingWorld.html đạt 0 pageerror, overflow_x=False, chứa đủ nội dung mới; xuất VuLivingWorld.pdf (71 trang A4, 566.362 byte) và xác minh pdftotext chứa 'HD-2D Nhẹ' & '9-slice'; python3 -m unittest discover -s tests/unit -p 'test_*.py' -v (17/17 OK); git diff --check (0 lỗi)",
+      "risk": "Hiện là đặc tả kỹ thuật & mỹ thuật đã chốt; hiệu năng thực tế của các lớp Post-FX (Bloom, bóng động, thời tiết pixel) trên điện thoại thật cần được đo kiểm trực tiếp ở nguyên mẫu P01 (Vertical Slice).",
+      "rollback": "Xóa project/decisions/0004-do-hoa-hd2d-nhe-va-tai-nguyen-pixel-toan-dien.md, khôi phục 13 tệp Markdown từ git rồi chạy lại build_handbook.py và xuất PDF.",
+      "next": "Bắt đầu P01 khi chủ dự án yêu cầu: dựng nguyên mẫu Vertical Slice WebGL2 với chr001..crt004 + nhà/cây mẫu có mask emissive/snow/built + ngày/đêm, tuyết/mưa pixel, nước động, Bloom, X-Ray và khung UI/font pixel tiếng Việt để đo FPS/RAM trên PC và mobile.",
+      "seq": 81,
+      "at": "2026-12-16T21:50:25+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

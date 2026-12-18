@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lưu, phục hồi và chuyển lượt"
+  short_description: "Lưu, phục hồi và chuyển lượt trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-save-recovery để hỗ trợ công việc sau trong VuLivingWorld."

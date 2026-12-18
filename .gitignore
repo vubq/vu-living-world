@@ -9,6 +9,7 @@ secrets/
 credentials/
 private/
 runtime/
+!/skills/*/references/runtime/
 .cache/
 .venv/
 __pycache__/

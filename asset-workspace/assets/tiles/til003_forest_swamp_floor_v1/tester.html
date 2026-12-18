@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23335630'/%3E%3Crect x='3' y='10' width='10' height='3' fill='%236b4f38'/%3E%3C/svg%3E" />
+  <title>til003 v2.0 Dual-Grid · Nền Rừng, Nhiệt đới & Đầm lầy</title>
+  <style>
+    :root { --bg:#121815; --panel:#1a241f; --ink:#e9efe6; --muted:#97aa9e; --acc:#486f34; --border:#2d3e34; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; min-height:100vh; }
+    header { padding:12px 18px; border-bottom:1px solid var(--border); background:var(--panel); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    header h1 { margin:0; font-size:15px; }
+    header p { margin:2px 0 0; font-size:12px; color:var(--muted); }
+    main { flex:1; display:grid; grid-template-columns:1fr 300px; gap:14px; padding:14px; max-width:1280px; width:100%; margin:0 auto; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+    .stage { background:#0e1411; border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; overflow:auto; }
+    canvas { image-rendering:pixelated; cursor:crosshair; touch-action:none; border-radius:6px; max-width:100%; height:auto; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:12px; }
+    .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; font-weight:700; }
+    .row { display:flex; flex-wrap:wrap; gap:6px; }
+    button { background:#233129; color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+    button.active { background:var(--acc); color:#f3f8ee; border-color:#7aa556; font-weight:700; }
+    .hud { margin-top:8px; font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>til003_forest_swamp_floor_v1 · Dual-Grid v2.0 (96 ô · 16×16)</h1>
+      <p>Dual-Grid 4 góc nền trong suốt ghép tự do mọi cặp Cỏ/Rừng/Nhiệt đới/Bùn/Đầm lầy + Cầu ván & Đường phủ α</p>
+    </div>
+    <div class="row" id="modeBtns"></div>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="cv" width="672" height="384"></canvas>
+      <div class="hud" id="hud">Đang nạp...</div>
+    </div>
+    <aside class="panel">
+      <div><div class="lbl">Mùa (4 biến thể · Thu lá rụng · Đông sương giá)</div><div class="row" id="seasonBtns"></div></div>
+      <div><div class="lbl">Cọ vẽ đa lớp (Nền Dual-Grid + Phủ α)</div><div class="row" id="brushBtns"></div></div>
+      <div><div class="lbl">Tùy chọn</div>
+        <div class="row">
+          <button id="gridBtn" type="button">Lưới 16px</button>
+          <button id="resetBtn" type="button">↺ Đặt lại bản đồ</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+<script>
+const TILE = 16, COLS = 8, MW = 14, MH = 8;
+const SEASONS = {
+  summer: { label: "Hạ (Mặc định)", f: "./til003_forest_swamp_floor_sheet.png", l: "../til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.png" },
+  spring: { label: "Xuân", f: "./variants/til003_forest_swamp_floor_var_spring_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_spring_sheet.png" },
+  autumn: { label: "Thu (Lá rụng)", f: "./variants/til003_forest_swamp_floor_var_autumn_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_autumn_sheet.png" },
+  winter: { label: "Đông", f: "./variants/til003_forest_swamp_floor_var_winter_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_winter_sheet.png" },
+};
+const DEF_BASE = [
+  "GGGGFFFFFFFFJJ","GGGGFFFFFFFJJJ","GGGGFFFFFFJJJJ","GGGGGGFFFFJJJJ",
+  "GGGGFFFUUUJJJJ","GGUUFFUUBBUUJJ","GGBBUFUBBBUUFF","GGBBUUUBBBUUFF",
+];
+const DEF_OVER = [
+  ".D............",".D............",".DDDDDDD......",".......D......",
+  ".......DK.....","........KKKK..","........K.....","..............",
+];
+const PRIO = { B: 0, U: 1, G: 2, F: 3, J: 4 };
+const BRUSHES = [
+  ["F","Rừng ôn đới"],["J","Nhiệt đới"],["U","Bùn ướt"],["B","Đầm lầy"],["G","Cỏ đồng"],
+  ["D","+ Đường đất"],["C","+ Đường đá"],["K","+ Cầu ván"],["X","✕ Xóa phủ"],
+];
+let season = "summer", mode = "map", brush = "F", showGrid = false, painting = false;
+let baseGrid, overGrid;
+const imgs = {};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function reset() {
+  baseGrid = DEF_BASE.map(r => r.split(""));
+  overGrid = DEF_OVER.map(r => r.split("").map(c => c === "." ? "" : c));
+}
+reset();
+
+function hhash(x, y) {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + 1442695041) >>> 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+  return (n ^ (n >>> 16)) >>> 0;
+}
+const bAt = (x, y) => baseGrid[Math.max(0, Math.min(MH - 1, y))][Math.max(0, Math.min(MW - 1, x))];
+const oAt = (x, y) => (y < 0 || y >= MH || x < 0 || x >= MW) ? "" : overGrid[y][x];
+function loadImg(url) {
+  if (imgs[url]) { render(); return; }
+  const im = new Image(); im.onload = () => { imgs[url] = im; render(); }; im.src = url;
+}
+function loadSeason(k) { loadImg(SEASONS[k].f); loadImg(SEASONS[k].l); }
+
+function render() {
+  const fImg = imgs[SEASONS[season].f], lImg = imgs[SEASONS[season].l];
+  if (!fImg) return;
+  if (mode === "atlas") {
+    cv.width = fImg.width * 3; cv.height = fImg.height * 3;
+    ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(fImg, 0, 0, fImg.width, fImg.height, 0, 0, cv.width, cv.height);
+    document.getElementById("hud").textContent = `Atlas Rừng & Đầm lầy Dual-Grid 8×12 (96 ô α) · mùa: ${season}`;
+    return;
+  }
+  const S = 3;
+  cv.width = MW * TILE * S; cv.height = MH * TILE * S;
+  ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height);
+  const dt = (im, tid, tx, ty) => im && ctx.drawImage(im, (tid%COLS)*TILE, Math.floor(tid/COLS)*TILE, TILE, TILE, tx*TILE*S, ty*TILE*S, TILE*S, TILE*S);
+  const dd = (im, tid, gx, gy) => im && ctx.drawImage(im, (tid%COLS)*TILE, Math.floor(tid/COLS)*TILE, TILE, TILE, (gx*TILE-8)*S, (gy*TILE-8)*S, TILE*S, TILE*S);
+
+  for (let y=0;y<MH;y++) for (let x=0;x<MW;x++) { const h=hhash(x,y); dt(fImg, (x+y)%3===0?20+h%2:18+h%2, x, y); }
+  for (const [code, pr, im, dual, solidFn] of [
+    ["U", 1, fImg, 56, (x,y)=>16+hhash(x,y)%2],
+    ["G", 2, lImg, 24, (x,y)=>{const h=hhash(x,y);return h%6===0?4+h%4:h%4;}],
+    ["F", 3, fImg, 24, (x,y)=>{const h=hhash(x,y);return (h%5===0||h%5===2)?4+h%4:h%4;}],
+    ["J", 4, fImg, 40, (x,y)=>{const h=hhash(x,y);return 8+(h%4===0?4+h%4:h%4);}],
+  ]) {
+    if (!im) continue;
+    for (let gy=0;gy<=MH;gy++) for (let gx=0;gx<=MW;gx++) {
+      const cs=[bAt(gx-1,gy-1),bAt(gx,gy-1),bAt(gx,gy),bAt(gx-1,gy)];
+      if (!cs.includes(code)) continue;
+      let m=0; cs.forEach((c,i)=>{ if (PRIO[c]>=pr) m|=(1<<i); });
+      if (m) dd(im, m===15?solidFn(gx,gy):dual+m, gx, gy);
+    }
+  }
+  const isW = (x, y) => "DCK".includes(oAt(x, y)) && oAt(x, y) !== "";
+  for (let y=0;y<MH;y++) for (let x=0;x<MW;x++) {
+    const ov = oAt(x, y);
+    if ((ov === "D" || ov === "C") && lImg) {
+      let m = 0; if (isW(x,y-1)) m|=1; if (isW(x+1,y)) m|=2; if (isW(x,y+1)) m|=4; if (isW(x-1,y)) m|=8;
+      dt(lImg, (ov === "D" ? 88 : 104) + m, x, y);
+    } else if (ov === "K") {
+      const kn=isW(x,y-1), ke=isW(x+1,y), ks=isW(x,y+1), kw=isW(x-1,y);
+      const cnt = Number(kn)+Number(ke)+Number(ks)+Number(kw);
+      let tid = 95;
+      if (cnt>=3) tid=90; else if (kn&&ke) tid=91; else if (ks&&ke) tid=92; else if (ks&&kw) tid=93; else if (kn&&kw) tid=94; else if (kn||ks) tid=89; else if (ke||kw) tid=88;
+      dt(fImg, tid, x, y);
+    }
+  }
+  if (showGrid) {
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    for (let x=0;x<=MW;x++) { ctx.beginPath(); ctx.moveTo(x*TILE*S+0.5,0); ctx.lineTo(x*TILE*S+0.5,cv.height); ctx.stroke(); }
+    for (let y=0;y<=MH;y++) { ctx.beginPath(); ctx.moveTo(0,y*TILE*S+0.5); ctx.lineTo(cv.width,y*TILE*S+0.5); ctx.stroke(); }
+  }
+  document.getElementById("hud").textContent = `Rừng & Đầm lầy Dual-Grid 14×8 · cọ: ${brush} · mùa: ${season}`;
+}
+function paint(ev) {
+  if (mode !== "map") return;
+  const r = cv.getBoundingClientRect();
+  const tx = Math.floor(((ev.clientX - r.left) / r.width) * MW);
+  const ty = Math.floor(((ev.clientY - r.top) / r.height) * MH);
+  if (tx < 0 || tx >= MW || ty < 0 || ty >= MH) return;
+  if (brush === "X") overGrid[ty][tx] = "";
+  else if ("DCK".includes(brush)) { if (brush === "K" || baseGrid[ty][tx] !== "B") overGrid[ty][tx] = brush; }
+  else { baseGrid[ty][tx] = brush; if (brush === "B" && overGrid[ty][tx] !== "K") overGrid[ty][tx] = ""; }
+  render();
+}
+cv.addEventListener("pointerdown", e => { painting = true; cv.setPointerCapture(e.pointerId); paint(e); });
+cv.addEventListener("pointermove", e => { if (painting) paint(e); });
+cv.addEventListener("pointerup", () => { painting = false; });
+
+function ui() {
+  const mb = document.getElementById("modeBtns"); mb.innerHTML = "";
+  [["map","Rừng & Đầm lầy Dual-Grid"],["atlas","Atlas 96 ô α"]].forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (mode===k) b.className="active";
+    b.onclick = () => { mode = k; ui(); render(); }; mb.appendChild(b);
+  });
+  const sb = document.getElementById("seasonBtns"); sb.innerHTML = "";
+  Object.entries(SEASONS).forEach(([k,v]) => {
+    const b = document.createElement("button"); b.textContent = v.label; if (season===k) b.className="active";
+    b.onclick = () => { season = k; ui(); loadSeason(k); }; sb.appendChild(b);
+  });
+  const bb = document.getElementById("brushBtns"); bb.innerHTML = "";
+  BRUSHES.forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (brush===k) b.className="active";
+    b.onclick = () => { brush = k; mode = "map"; ui(); render(); }; bb.appendChild(b);
+  });
+  document.getElementById("gridBtn").className = showGrid ? "active" : "";
+}
+document.getElementById("gridBtn").onclick = () => { showGrid = !showGrid; ui(); render(); };
+document.getElementById("resetBtn").onclick = () => { reset(); render(); };
+ui(); loadSeason("summer");
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thao tác web trên PC và cảm ứng"
+  short_description: "Thao tác web trên PC và cảm ứng trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-web-controls để hỗ trợ công việc sau trong VuLivingWorld."

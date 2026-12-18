@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23507544'/%3E%3Crect x='3' y='10' width='10' height='3' fill='%23d1ba8b'/%3E%3C/svg%3E" />
+  <title>til001 v2.0 Dual-Grid · Đồng bằng, Thảo nguyên & Đường phủ α</title>
+  <style>
+    :root { --bg:#141920; --panel:#1d242e; --ink:#ece7d5; --muted:#9aa8b8; --acc:#7aa556; --border:#313d4d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; min-height:100vh; }
+    header { padding:12px 18px; border-bottom:1px solid var(--border); background:var(--panel); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    header h1 { margin:0; font-size:15px; }
+    header p { margin:2px 0 0; font-size:12px; color:var(--muted); }
+    main { flex:1; display:grid; grid-template-columns:1fr 300px; gap:14px; padding:14px; max-width:1280px; width:100%; margin:0 auto; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+    .stage { background:#10151b; border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; overflow:auto; }
+    canvas { image-rendering:pixelated; cursor:crosshair; touch-action:none; border-radius:6px; max-width:100%; height:auto; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:12px; }
+    .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; font-weight:700; }
+    .row { display:flex; flex-wrap:wrap; gap:6px; }
+    button { background:#273140; color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+    button.active { background:var(--acc); color:#101910; border-color:#98c972; font-weight:700; }
+    .hud { margin-top:8px; font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>til001_plains_grass_savanna_v1 · Dual-Grid v2.0 (120 ô · 16×16)</h1>
+      <p>Dual-Grid 4 góc nền trong suốt + Đường đất / Đường đá / Đất cày phủ tự do trên mọi biome · 4 mùa</p>
+    </div>
+    <div class="row" id="modeBtns"></div>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="cv" width="576" height="384"></canvas>
+      <div class="hud" id="hud">Đang nạp...</div>
+    </div>
+    <aside class="panel">
+      <div><div class="lbl">Mùa (4 bảng màu 28 màu)</div><div class="row" id="seasonBtns"></div></div>
+      <div><div class="lbl">Cọ vẽ đa lớp (Nền Dual-Grid + Phủ α)</div><div class="row" id="brushBtns"></div></div>
+      <div><div class="lbl">Tùy chọn</div>
+        <div class="row">
+          <button id="gridBtn" type="button">Lưới 16px</button>
+          <button id="resetBtn" type="button">↺ Đặt lại bản đồ</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+<script>
+const TILE = 16, COLS = 8, MW = 12, MH = 8;
+const SEASONS = {
+  summer: { label: "Hạ (Mặc định)", url: "./til001_plains_grass_savanna_sheet.png" },
+  spring: { label: "Xuân", url: "./variants/til001_plains_grass_savanna_var_spring_sheet.png" },
+  autumn: { label: "Thu", url: "./variants/til001_plains_grass_savanna_var_autumn_sheet.png" },
+  winter: { label: "Đông", url: "./variants/til001_plains_grass_savanna_var_winter_sheet.png" },
+};
+const DEF_BASE = [
+  "GGGGGGGGSSSS","GGGGGGGSSSSS","GGGGGGSSSSSS","GGGGGGSSSSSS",
+  "GGGGGGGSSSSS","GGGGGGGGSSSS","AAAGGGGGGGSS","AAAAGGGGSSSS",
+];
+const DEF_OVER = [
+  "...D........","...D........","...D........","...DCCCCCCC.",
+  "...D..C..D..",".PP.DDCDDD..",".PP.DD..PP..","........PP..",
+];
+const PRIO = { A: 0, S: 1, G: 2 };
+const BRUSHES = [
+  ["G","Cỏ nền"],["S","Thảo nguyên"],["A","Phù sa/Cát"],
+  ["P","+ Đất cày"],["D","+ Đường đất"],["C","+ Đường đá"],["X","✕ Xóa phủ"],
+];
+let season = "summer", mode = "map", brush = "D", showGrid = false, painting = false;
+let baseGrid, overGrid;
+const imgs = {};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function reset() {
+  baseGrid = DEF_BASE.map(r => r.split(""));
+  overGrid = DEF_OVER.map(r => r.split("").map(c => c === "." ? "" : c));
+}
+reset();
+
+function hhash(x, y) {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + 1442695041) >>> 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+  return (n ^ (n >>> 16)) >>> 0;
+}
+const bAt = (x, y) => baseGrid[Math.max(0, Math.min(MH - 1, y))][Math.max(0, Math.min(MW - 1, x))];
+const oAt = (x, y) => (y < 0 || y >= MH || x < 0 || x >= MW) ? "" : overGrid[y][x];
+
+function loadSeason(k) {
+  if (imgs[k]) { render(); return; }
+  const im = new Image();
+  im.onload = () => { imgs[k] = im; render(); };
+  im.src = SEASONS[k].url;
+}
+
+function render() {
+  const im = imgs[season];
+  if (!im) return;
+  if (mode === "atlas") {
+    cv.width = im.width * 3; cv.height = im.height * 3;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(im, 0, 0, im.width, im.height, 0, 0, cv.width, cv.height);
+    document.getElementById("hud").textContent = `Atlas Dual-Grid 8×15 (120 ô α) · mùa: ${season}`;
+    return;
+  }
+  const S = 3;
+  cv.width = MW * TILE * S; cv.height = MH * TILE * S;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const dt = (tid, tx, ty) => ctx.drawImage(im, (tid % COLS) * TILE, Math.floor(tid / COLS) * TILE, TILE, TILE, tx * TILE * S, ty * TILE * S, TILE * S, TILE * S);
+  const dd = (tid, gx, gy) => ctx.drawImage(im, (tid % COLS) * TILE, Math.floor(tid / COLS) * TILE, TILE, TILE, (gx * TILE - 8) * S, (gy * TILE - 8) * S, TILE * S, TILE * S);
+
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) dt(16 + (hhash(x, y) % 2), x, y);
+  for (const [code, pr, dual, solidFn] of [
+    ["S", 1, 40, (x, y) => { const h = hhash(x, y); return 8 + (h % 5 === 0 ? 4 + h % 4 : h % 4); }],
+    ["G", 2, 24, (x, y) => { const h = hhash(x, y); return (h % 7 === 0 || h % 7 === 3) ? 4 + h % 4 : h % 4; }],
+  ]) {
+    for (let gy = 0; gy <= MH; gy++) for (let gx = 0; gx <= MW; gx++) {
+      const cs = [bAt(gx-1,gy-1), bAt(gx,gy-1), bAt(gx,gy), bAt(gx-1,gy)];
+      if (!cs.includes(code)) continue;
+      let m = 0;
+      cs.forEach((c, i) => { if (PRIO[c] >= pr) m |= (1 << i); });
+      if (m) dd(m === 15 ? solidFn(gx, gy) : dual + m, gx, gy);
+    }
+  }
+  for (let gy = 0; gy <= MH; gy++) for (let gx = 0; gx <= MW; gx++) {
+    let pm = 0;
+    if (oAt(gx-1,gy-1)==="P") pm|=1; if (oAt(gx,gy-1)==="P") pm|=2;
+    if (oAt(gx,gy)==="P") pm|=4; if (oAt(gx-1,gy)==="P") pm|=8;
+    if (pm) dd(pm === 15 ? 18 : 72 + pm, gx, gy);
+  }
+  const isRd = (x, y) => oAt(x, y) === "D" || oAt(x, y) === "C";
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const ov = oAt(x, y);
+    if (ov === "D" || ov === "C") {
+      let m = 0;
+      if (isRd(x,y-1)) m|=1; if (isRd(x+1,y)) m|=2; if (isRd(x,y+1)) m|=4; if (isRd(x-1,y)) m|=8;
+      dt((ov === "D" ? 88 : 104) + m, x, y);
+      const fid = (ov === "D" ? 20 : 22) + (hhash(x, y) % 2);
+      const sx = (fid % COLS) * TILE, sy = Math.floor(fid / COLS) * TILE;
+      const sq = (qx, qy) => ctx.drawImage(im, sx+qx, sy+qy, 8, 8, (x*TILE+qx)*S, (y*TILE+qy)*S, 8*S, 8*S);
+      if (oAt(x+1,y)===ov && oAt(x,y+1)===ov && oAt(x+1,y+1)===ov) sq(8,8);
+      if (oAt(x-1,y)===ov && oAt(x,y+1)===ov && oAt(x-1,y+1)===ov) sq(0,8);
+      if (oAt(x+1,y)===ov && oAt(x,y-1)===ov && oAt(x+1,y-1)===ov) sq(8,0);
+      if (oAt(x-1,y)===ov && oAt(x,y-1)===ov && oAt(x-1,y-1)===ov) sq(0,0);
+    }
+  }
+  if (showGrid) {
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    for (let x = 0; x <= MW; x++) { ctx.beginPath(); ctx.moveTo(x*TILE*S+0.5,0); ctx.lineTo(x*TILE*S+0.5,cv.height); ctx.stroke(); }
+    for (let y = 0; y <= MH; y++) { ctx.beginPath(); ctx.moveTo(0,y*TILE*S+0.5); ctx.lineTo(cv.width,y*TILE*S+0.5); ctx.stroke(); }
+  }
+  document.getElementById("hud").textContent = `Dual-Grid 12×8 · cọ: ${brush} · mùa: ${season}`;
+}
+
+function paint(ev) {
+  if (mode !== "map") return;
+  const r = cv.getBoundingClientRect();
+  const tx = Math.floor(((ev.clientX - r.left) / r.width) * MW);
+  const ty = Math.floor(((ev.clientY - r.top) / r.height) * MH);
+  if (tx < 0 || tx >= MW || ty < 0 || ty >= MH) return;
+  if (brush === "X") overGrid[ty][tx] = "";
+  else if ("PDC".includes(brush)) overGrid[ty][tx] = brush;
+  else baseGrid[ty][tx] = brush;
+  render();
+}
+cv.addEventListener("pointerdown", e => { painting = true; cv.setPointerCapture(e.pointerId); paint(e); });
+cv.addEventListener("pointermove", e => { if (painting) paint(e); });
+cv.addEventListener("pointerup", () => { painting = false; });
+
+function ui() {
+  const mb = document.getElementById("modeBtns"); mb.innerHTML = "";
+  [["map","Bản đồ Dual-Grid"],["atlas","Atlas 120 ô α"]].forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (mode===k) b.className="active";
+    b.onclick = () => { mode = k; ui(); render(); }; mb.appendChild(b);
+  });
+  const sb = document.getElementById("seasonBtns"); sb.innerHTML = "";
+  Object.entries(SEASONS).forEach(([k,v]) => {
+    const b = document.createElement("button"); b.textContent = v.label; if (season===k) b.className="active";
+    b.onclick = () => { season = k; ui(); loadSeason(k); }; sb.appendChild(b);
+  });
+  const bb = document.getElementById("brushBtns"); bb.innerHTML = "";
+  BRUSHES.forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (brush===k) b.className="active";
+    b.onclick = () => { brush = k; mode = "map"; ui(); render(); }; bb.appendChild(b);
+  });
+  document.getElementById("gridBtn").className = showGrid ? "active" : "";
+}
+document.getElementById("gridBtn").onclick = () => { showGrid = !showGrid; ui(); render(); };
+document.getElementById("resetBtn").onclick = () => { reset(); render(); };
+ui(); loadSeason("summer");
+</script>
+</body>
+</html>

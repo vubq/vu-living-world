@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261218-143117-f71e12",
+  "title": "Phân tích chi tiết video mẫu FDown 093b để thiết kế phương án dựng bản đồ tương đương cho VuLivingWorld",
+  "scope": "Khảo sát chỉ đọc video mẫu và đề xuất kiến trúc/quy trình kỹ thuật dựng bản đồ cho VuLivingWorld",
+  "accept": "Trích xuất và phân tích trực quan đủ khung hình chính từ video mẫu, trả lời rõ tính khả thi, bóc tách đầy đủ mỹ thuật/kỹ thuật/luật bản quyền và lộ trình triển khai chi tiết",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Phân tích chi tiết video mẫu FDown 093b để thiết kế phương án dựng bản đồ tương đương cho VuLivingWorld",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Tìm tệp video mẫu và trích xuất các khung hình chính bằng ffmpeg để phân tích",
+      "reason": "",
+      "changes": {},
+      "seq": 142,
+      "at": "2026-12-18T14:31:17+07:00",
+      "agent": "Antigravity (Gemini)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Hoàn tất khảo sát chỉ đọc và phân tích kỹ thuật/mỹ thuật chi tiết video mẫu /home/quangvu/Downloads/FDown.vn_Tai_video_Facebook_1080p_093b.mp4 (Hearth & Harbor Big Update 45 · 34.03s · 1920x1080 @ 30fps): trích xuất và soi trực quan 12 khung hình chính + đo kích thước khối pixel ảo và bảng màu thực tế. Xác định rõ bí quyết cốt lõi: KHÔNG phải tilemap 2D hình thoi truyền thống mà là kiến trúc Hybrid 3D-Pixelized (Camera Orthographic 3D xoay tự do 360 độ render vào bộ đệm pixel thấp ~640x360..960x540 phóng Nearest-Neighbor + địa hình liên tục splatmap không đường lưới ô + shader nước theo độ sâu có sóng bọt bờ động và vệt rẽ nước + cây/công trình 3D voxel/low-poly đổ bóng thời gian thực không viền đen + nhân vật 2D pixel billboard có viền tối sắc nét). Khẳng định hoàn toàn khả thi 100% trên Web PC & Mobile (Three.js / WebGL2) tương thích kiến trúc mô phỏng độc lập máy chủ của VuLivingWorld, kèm phân tích so sánh 2 phương án, lộ trình 5 giai đoạn và lưu ý nguyên tác bản quyền.",
+      "test": "ffprobe xác nhận 1920x1080 H.264 30fps 34.03s; ffmpeg trích 12 khung hình vào thư mục scratch; soi mắt trực tiếp toàn bộ 12 khung (frame_00..frame_11) và đo bước pixel (2px/3px/6px/9-12px theo mức zoom) + mẫu hex thực tế (cỏ #809e45/#779046/#5d7832, cát #fadf96, nước cạn #58aa98, biển sâu #1d5a78) bằng PIL. Không chỉnh sửa mã hay tệp theo dõi nào trong dự án.",
+      "risk": "Nếu chuyển sang kiến trúc Hybrid 3D-Pixelized (WebGL2/Three.js), cần cập nhật quyết định ADR 0005 (hiện ghi 2D Isometric 2:1) và cần kiểm tra hiệu năng WebGL2 + shadow map trên thiết bị mobile cấu hình thấp (cần nguyên mẫu P01 đo FPS/RAM trước khi sản xuất đại trà). Tuyệt đối không sao chép nguyên mẫu tài sản của Hearth & Harbor mà chỉ học kiến trúc dựng hình.",
+      "rollback": "Nhiệm vụ chỉ đọc, không thay đổi tệp theo dõi trong repo.",
+      "next": "Chờ chủ dự án chốt chọn phương án (A: làm nguyên mẫu Hybrid 3D-Pixelized WebGL2/Three.js giống hệt kỹ thuật video mẫu, hay B: giữ 2D thuần nâng cấp bảng màu/shader), sau đó lập kế hoạch dựng bản thử nghiệm đầu tiên.",
+      "seq": 143,
+      "at": "2026-12-18T14:33:36+07:00",
+      "agent": "Antigravity (Gemini)"
+    }
+  ]
+}

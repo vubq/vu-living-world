@@ -1,0 +1,351 @@
+{
+  "project": "VuLivingWorld",
+  "style_anchor": "micro-pixel-borderless-30cm",
+  "naming_spec": "docs/06_ASSET_NAMING_AND_DOCS_SPEC.md",
+  "assets": [
+    {
+      "code": "chr001",
+      "slug": "human_male",
+      "version": "v1",
+      "folder": "characters/chr001_human_male_v1",
+      "prefix": "chr001_human_male",
+      "id": "char_male_micro",
+      "category": "character",
+      "description": "4x6 borderless micro-pixel ordinary male character (8x8 engine cells), 1px=30cm scale matching reference video, 8 directions (down, down_left, left, up_left, up, up_right, right, down_right) x 3 actions (idle, walk, action) = 96 frames, 6 paper-doll layers, 4 multiplayer palette variants",
+      "native_size": "4x6",
+      "cell_size": "8x8",
+      "directions": 8,
+      "frame_count": 96,
+      "palette_colors": 11,
+      "source_type": "hand-authored-pixel-grid-and-sprite-text",
+      "skills_applied": [
+        "junyu-pixel-art",
+        "pixelforge",
+        "pixel-art-sprites",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "characters/chr001_human_male_v1/chr001_human_male_sheet.png",
+        "master_sheet_shadow": "characters/chr001_human_male_v1/chr001_human_male_with_shadow_sheet.png",
+        "master_json": "characters/chr001_human_male_v1/chr001_human_male_sheet.json",
+        "walk_8dir_clean": "characters/chr001_human_male_v1/chr001_human_male_walk_8dir.png",
+        "walk_8dir_shadow": "characters/chr001_human_male_v1/chr001_human_male_walk_8dir_shadow.png",
+        "walk_4dir_clean": "characters/chr001_human_male_v1/chr001_human_male_walk_4dir.png",
+        "walk_4dir_shadow": "characters/chr001_human_male_v1/chr001_human_male_walk_4dir_shadow.png",
+        "rpgmaker_3x4": "characters/chr001_human_male_v1/chr001_human_male_rpgmaker_3x4.png",
+        "turnaround_8dir_4x6": "characters/chr001_human_male_v1/chr001_human_male_4x6_turnaround_8dir.png",
+        "campfire_prop_sheet": "characters/chr001_human_male_v1/chr001_human_male_campfire_9x8_sheet.png",
+        "aseprite": "characters/chr001_human_male_v1/chr001_human_male.aseprite",
+        "godot4_spriteframes": "characters/chr001_human_male_v1/chr001_human_male.tres",
+        "layers_manifest": "characters/chr001_human_male_v1/layers/layers_manifest.json",
+        "variants_dir": "characters/chr001_human_male_v1/variants/",
+        "playable_tester": "characters/chr001_human_male_v1/tester.html",
+        "art_brief": "characters/chr001_human_male_v1/art_brief.md",
+        "usage_doc": "characters/chr001_human_male_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "junyu_grid_render": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "chr002",
+      "slug": "dragonkin",
+      "version": "v1",
+      "folder": "characters/chr002_dragonkin_v1",
+      "prefix": "chr002_dragonkin",
+      "id": "char_dragonkin_micro",
+      "category": "character",
+      "description": "Borderless micro-pixel Long Toc / Dragonkin (16x16 cell, 4x6 humanoid core matching 1px=30cm scale + temple-curved ivory dragon horns, asymmetric 3/4 tucked->unfurled dragon wings, sweeping tail), 8 directions (down, down_left, left, up_left, up, up_right, right, down_right) x 4 actions (idle, walk, fly, flame_cast) = 128 frames, 11 layers, 4 Dragon Clan bloodlines",
+      "native_size": "4x6_core_10x9_idle",
+      "cell_size": "16x16",
+      "directions": 8,
+      "frame_count": 128,
+      "palette_colors": 16,
+      "source_type": "hand-authored-pixel-grid-and-sprite-text",
+      "skills_applied": [
+        "junyu-pixel-art",
+        "pixelforge",
+        "pixel-art-sprites",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "characters/chr002_dragonkin_v1/chr002_dragonkin_sheet.png",
+        "master_sheet_shadow": "characters/chr002_dragonkin_v1/chr002_dragonkin_with_shadow_sheet.png",
+        "master_json": "characters/chr002_dragonkin_v1/chr002_dragonkin_sheet.json",
+        "walk_8dir_clean": "characters/chr002_dragonkin_v1/chr002_dragonkin_walk_8dir.png",
+        "walk_8dir_shadow": "characters/chr002_dragonkin_v1/chr002_dragonkin_walk_8dir_shadow.png",
+        "walk_4dir_clean": "characters/chr002_dragonkin_v1/chr002_dragonkin_walk_4dir.png",
+        "walk_4dir_shadow": "characters/chr002_dragonkin_v1/chr002_dragonkin_walk_4dir_shadow.png",
+        "rpgmaker_3x4": "characters/chr002_dragonkin_v1/chr002_dragonkin_rpgmaker_3x4.png",
+        "aseprite": "characters/chr002_dragonkin_v1/chr002_dragonkin.aseprite",
+        "godot4_spriteframes": "characters/chr002_dragonkin_v1/chr002_dragonkin.tres",
+        "layers_manifest": "characters/chr002_dragonkin_v1/layers/layers_manifest.json",
+        "variants_dir": "characters/chr002_dragonkin_v1/variants/",
+        "playable_tester": "characters/chr002_dragonkin_v1/tester.html",
+        "art_brief": "characters/chr002_dragonkin_v1/art_brief.md",
+        "usage_doc": "characters/chr002_dragonkin_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "junyu_grid_render": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "crt003",
+      "slug": "eastern_dragon",
+      "version": "v1",
+      "folder": "creatures/crt003_eastern_dragon_v1",
+      "prefix": "crt003_eastern_dragon",
+      "id": "creature_eastern_dragon_micro",
+      "category": "creature",
+      "description": "Borderless Eastern Dragon / Thanh Long (64x64 cell, ~30-40x36-41 native) at 1px=30cm real-world scale, wingless serpentine body with ivory antlers, golden whiskers, vermilion mane & tail plume, exact 9x9-grid true 1x recovery from 5-angle concept art locked to 18-color palette, full 8 directions x 5 smooth 12-frame actions (idle, walk, fly, roar_flare, fire_breath) = 480 frames rendered with ball-and-socket overlap and 3x3 sub-pixel majority-vote warping, 7 semantic layers, plus Imperial Gold & Crimson Cloud 480-frame variants",
+      "native_size": "30x38_to_40x38",
+      "cell_size": "64x64",
+      "directions": 8,
+      "frame_count": 480,
+      "palette_colors": 18,
+      "source_type": "concept-image-recovered-to-true-1x-pixel-grid",
+      "skills_applied": [
+        "junyu-pixel-art",
+        "sprite-forge",
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "hero_native_1x": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_40x38_1x.png",
+        "turnaround_8dir_1x": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_turnaround_8dir_1x.png",
+        "master_sheet_clean": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_sheet.png",
+        "master_sheet_shadow": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_with_shadow_sheet.png",
+        "master_json": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_sheet.json",
+        "walk_8dir_clean": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_walk_8dir.png",
+        "walk_8dir_shadow": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_walk_8dir_shadow.png",
+        "fly_8dir_clean": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_fly_8dir.png",
+        "fly_8dir_shadow": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon_fly_8dir_shadow.png",
+        "aseprite": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon.aseprite",
+        "godot4_spriteframes": "creatures/crt003_eastern_dragon_v1/crt003_eastern_dragon.tres",
+        "layers_manifest": "creatures/crt003_eastern_dragon_v1/layers/layers_manifest.json",
+        "variants_dir": "creatures/crt003_eastern_dragon_v1/variants/",
+        "playable_tester": "creatures/crt003_eastern_dragon_v1/tester.html",
+        "art_brief": "creatures/crt003_eastern_dragon_v1/art_brief.md",
+        "usage_doc": "creatures/crt003_eastern_dragon_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "junyu_grid_render": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "crt004",
+      "slug": "western_fire_dragon",
+      "version": "v1",
+      "folder": "creatures/crt004_western_fire_dragon_v1",
+      "prefix": "crt004_western_fire_dragon",
+      "id": "creature_western_fire_dragon_micro",
+      "category": "creature",
+      "description": "Borderless Western Fire Dragon (80x80 cell, ~57-61x50-57 native) at 1px=30cm real-world scale, majestic adult winged quadruped dragon with broad bat wings (ochre-gold inner membranes, volcanic crimson outer backs), backward-curved ivory horns, glowing golden eyes and spiked tail, exact 192x128-grid true 1x recovery from user-generated Gemini 5-angle concept locked to 18-color volcanic palette, full 8 directions x 5 smooth 12-frame actions (idle, walk, fly, roar_flare, fire_breath) = 480 frames rendered with 9-part ball-and-socket overlap and 3x3 sub-pixel majority-vote warping, 9 semantic layers, plus Obsidian Volcanic & Imperial Gold 480-frame variants",
+      "native_size": "57x52_to_61x57",
+      "cell_size": "80x80",
+      "directions": 8,
+      "frame_count": 480,
+      "palette_colors": 18,
+      "source_type": "user-gemini-concept-recovered-to-true-1x-pixel-grid",
+      "skills_applied": [
+        "junyu-pixel-art",
+        "sprite-forge",
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "hero_native_1x": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_60x51_1x.png",
+        "turnaround_8dir_1x": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_turnaround_8dir_1x.png",
+        "master_sheet_clean": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_sheet.png",
+        "master_sheet_shadow": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_with_shadow_sheet.png",
+        "master_json": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_sheet.json",
+        "walk_8dir_clean": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_walk_8dir.png",
+        "walk_8dir_shadow": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_walk_8dir_shadow.png",
+        "fly_8dir_clean": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_fly_8dir.png",
+        "fly_8dir_shadow": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon_fly_8dir_shadow.png",
+        "aseprite": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon.aseprite",
+        "godot4_spriteframes": "creatures/crt004_western_fire_dragon_v1/crt004_western_fire_dragon.tres",
+        "layers_manifest": "creatures/crt004_western_fire_dragon_v1/layers/layers_manifest.json",
+        "variants_dir": "creatures/crt004_western_fire_dragon_v1/variants/",
+        "playable_tester": "creatures/crt004_western_fire_dragon_v1/tester.html",
+        "art_brief": "creatures/crt004_western_fire_dragon_v1/art_brief.md",
+        "usage_doc": "creatures/crt004_western_fire_dragon_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "junyu_grid_render": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "til001",
+      "slug": "plains_grass_savanna",
+      "version": "v1",
+      "folder": "tiles/til001_plains_grass_savanna_v1",
+      "prefix": "til001_plains_grass_savanna",
+      "id": "tile_plains_grass_savanna_micro",
+      "category": "tile",
+      "description": "Master-craft Dual-Grid v2.0 borderless micro-pixel Plains Grass & Savanna terrain tileset (16x16 tiles = 4.8m x 4.8m at 1px=30cm, 128x240 atlas = 120 tiles), featuring seamless meadow (#507544), savanna (#ada353), alluvial silt, plowed farmland, worn dirt & irregular cobble bases, 4 full 16-tile transparent Dual-Grid layers (grass, savanna, alluvial, plowed) for zero-square cross-biome transitions, plus 2 full 16-tile transparent multi-biome overlays (dirt_path_overlay & cobble_road_overlay) that sit cleanly over ANY biome across 4 seasonal palettes (28 locked colors each)",
+      "native_size": "16x16",
+      "cell_size": "16x16",
+      "directions": 0,
+      "frame_count": 120,
+      "palette_colors": 28,
+      "source_type": "hand-authored-pixel-grid-dual-grid-and-transparent-overlays",
+      "skills_applied": [
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.png",
+        "master_json": "tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.json",
+        "aseprite": "tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna.aseprite",
+        "godot4_tileset": "tiles/til001_plains_grass_savanna_v1/til001_plains_grass_savanna.tres",
+        "variants_dir": "tiles/til001_plains_grass_savanna_v1/variants/",
+        "playable_tester": "tiles/til001_plains_grass_savanna_v1/tester.html",
+        "art_brief": "tiles/til001_plains_grass_savanna_v1/art_brief.md",
+        "usage_doc": "tiles/til001_plains_grass_savanna_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0,
+        "near_duplicate_pairs": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "til002",
+      "slug": "water_river_sea",
+      "version": "v1",
+      "folder": "tiles/til002_water_river_sea_v1",
+      "prefix": "til002_water_river_sea",
+      "id": "tile_water_river_sea_micro",
+      "category": "tile",
+      "description": "Animated Dual-Grid v2.0 borderless micro-pixel Water, River, Lake & Deep Sea terrain tileset (16x16 tiles = 4.8m x 4.8m at 1px=30cm, 512x128 atlas = 64 unique tiles x 4 seamless wave frames = 256 tile-frames), including shallow turquoise, calm lake, deep ocean, transparent floating lily pads & river stones, 4-direction flowing rivers (4px/frame), rapids, bend eddy, ocean whitecap, plus 3 full 16-tile transparent animated Dual-Grid layers (shallow_dual bathymetry, universal shore_foam_dual hugging ANY land biome, lake_dual / winter glacial ice) across 4 seasons",
+      "native_size": "16x16",
+      "cell_size": "16x16",
+      "directions": 0,
+      "frame_count": 256,
+      "palette_colors": 19,
+      "source_type": "hand-authored-pixel-grid-animated-dual-grid",
+      "skills_applied": [
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "tiles/til002_water_river_sea_v1/til002_water_river_sea_sheet.png",
+        "master_json": "tiles/til002_water_river_sea_v1/til002_water_river_sea_sheet.json",
+        "aseprite": "tiles/til002_water_river_sea_v1/til002_water_river_sea.aseprite",
+        "godot4_tileset": "tiles/til002_water_river_sea_v1/til002_water_river_sea.tres",
+        "variants_dir": "tiles/til002_water_river_sea_v1/variants/",
+        "playable_tester": "tiles/til002_water_river_sea_v1/tester.html",
+        "art_brief": "tiles/til002_water_river_sea_v1/art_brief.md",
+        "usage_doc": "tiles/til002_water_river_sea_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0,
+        "near_duplicate_pairs": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "til003",
+      "slug": "forest_swamp_floor",
+      "version": "v1",
+      "folder": "tiles/til003_forest_swamp_floor_v1",
+      "prefix": "til003_forest_swamp_floor",
+      "id": "tile_forest_swamp_floor_micro",
+      "category": "tile",
+      "description": "Dual-Grid v2.0 borderless micro-pixel Temperate Forest, Tropical Jungle & Swamp Bog terrain tileset (16x16 tiles = 4.8m x 4.8m at 1px=30cm, 128x192 atlas = 96 tiles), including mossy temperate woodland, deep emerald tropical jungle, glossy wet peat mud & murky swamp bog bases, 4 full 16-tile transparent Dual-Grid layers (temperate_forest_dual, tropical_jungle_dual, swamp_mud_dual, swamp_bog_dual) for zero-square transitions across ANY biome pair, plus 8-tile transparent wooden boardwalk & mossy stepping stones overlay across 4 seasons (25-26 locked colors)",
+      "native_size": "16x16",
+      "cell_size": "16x16",
+      "directions": 0,
+      "frame_count": 96,
+      "palette_colors": 26,
+      "source_type": "hand-authored-pixel-grid-dual-grid-and-transparent-overlays",
+      "skills_applied": [
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor_sheet.png",
+        "master_json": "tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor_sheet.json",
+        "aseprite": "tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor.aseprite",
+        "godot4_tileset": "tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor.tres",
+        "variants_dir": "tiles/til003_forest_swamp_floor_v1/variants/",
+        "playable_tester": "tiles/til003_forest_swamp_floor_v1/tester.html",
+        "art_brief": "tiles/til003_forest_swamp_floor_v1/art_brief.md",
+        "usage_doc": "tiles/til003_forest_swamp_floor_v1/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0,
+        "near_duplicate_pairs": 0
+      },
+      "license": "project-original"
+    },
+    {
+      "code": "til001",
+      "slug": "iso_plains",
+      "version": "v2",
+      "folder": "tiles/til001_iso_plains_v2",
+      "prefix": "til001_iso_plains_v2",
+      "id": "tile_iso_plains_v2",
+      "category": "tile",
+      "description": "ADR 0005 Main Isometric 2:1 high-detail living-world terrain tileset v2.1 (64x32 exact zero-gap top diamond + 12px 2.5D skirt in 64x48 cell, 512x576 atlas = 96 tiles across 4 seasons): painterly seamless grass & wildflowers, golden savanna, fine coastal sand, mossy forest, damp mud bank, plowed/sprouting/ripe-wheat farmland, rocky stone plateau, mossy swamp bog, village stone plaza & timber deck, 8-frame smooth airy daylight shallow & deep water (soft pastel aqua/cerulean, seamless periodic ripples, zero harsh zebra bands), 4-edge automatic shoreline foam/sand-bank overlays, lily pads, reeds, wooden piers, 16-tile soft dirt & mossy cobblestone roads, bridges, fences, stone well, campfire, crates/barrels, ore rock, fruit tree, pine/oak trees and street lantern (34 locked colors per season, 0 #000000, 0 orphan, 0 near-duplicates)",
+      "native_size": "64x32",
+      "cell_size": "64x48",
+      "directions": 0,
+      "frame_count": 96,
+      "palette_colors": 34,
+      "source_type": "hand-authored-isometric-2to1-pixel-grid",
+      "skills_applied": [
+        "pixelforge",
+        "create-game-assets"
+      ],
+      "files": {
+        "master_sheet_clean": "tiles/til001_iso_plains_v2/til001_iso_plains_v2_sheet.png",
+        "master_json": "tiles/til001_iso_plains_v2/til001_iso_plains_v2_sheet.json",
+        "aseprite": "tiles/til001_iso_plains_v2/til001_iso_plains_v2.aseprite",
+        "godot4_tileset": "tiles/til001_iso_plains_v2/til001_iso_plains_v2.tres",
+        "variants_dir": "tiles/til001_iso_plains_v2/variants/",
+        "playable_tester": "tiles/til001_iso_plains_v2/tester.html",
+        "art_brief": "tiles/til001_iso_plains_v2/art_brief.md",
+        "usage_doc": "tiles/til001_iso_plains_v2/USAGE.md"
+      },
+      "qa": {
+        "pixelforge_audit": "pass",
+        "create_game_assets_report": "pass",
+        "semi_transparent_pixels": 0,
+        "orphan_pixels": 0,
+        "near_duplicate_pairs": 0
+      },
+      "license": "project-original"
+    }
+  ]
+}

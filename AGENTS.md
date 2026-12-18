@@ -10,6 +10,10 @@
 4. Với việc mới, tạo báo cáo bằng `python3 tools/task.py start` trước khi sửa. Ghi mục tiêu, phạm vi, tiêu chí đạt, bước đầu. [Hướng dẫn và lệnh mẫu](reports/README.md). [Bảng việc](project/BACKLOG.md) chỉ định hướng nếu người dùng yêu cầu tiếp tục phát triển.
 5. Chỉ đọc các chương và hồ sơ cần thiết theo [sơ đồ dự án](project/STRUCTURE.md). Tài liệu thiết kế mô tả mục tiêu. Để khẳng định tính năng đã có, đối chiếu mã, dữ liệu và kết quả chạy.
 
+## Skill dùng chung cho toàn dự án
+
+Mọi AI và model chọn skill theo công việc tại [SKILLS.md](SKILLS.md) (toàn bộ 25 skill nằm chung một kho nguồn `skills/`). Nếu ứng dụng không tự nhận skill, chạy `python3 tools/skills.py` để liệt kê hoặc `python3 tools/skills.py TÊN_SKILL` để đọc. Riêng khi xử lý đồ họa/tài nguyên, đọc bắt buộc [asset-workspace/AGENTS.md](asset-workspace/AGENTS.md) và dùng `prepare.py` ở chế độ zero-copy; không tự sao chép toàn bộ `asset-workspace/assets/`. **Luật bắt buộc về sinh ảnh asset:** AI **KHÔNG tự tạo ảnh** (không tự gọi `image-generator`, `imagegen`, `generate2dmedia` hay bất kỳ API/CLI sinh ảnh nào). Với mọi asset cần sinh ảnh, AI bắt buộc **hỏi xác nhận (confirm) các lựa chọn cần thiết** trước, sau đó **cung cấp prompt chuẩn** (và ảnh tham chiếu nếu cần) để chủ dự án tự sinh ảnh bằng Gemini rồi gửi lại cho AI hậu kỳ. Chỉ đưa phiên bản chủ dự án đã duyệt vào `assets/` của game.
+
 ## Quy tắc báo cáo
 
 - Mỗi yêu cầu độc lập có một mã, kể cả khảo sát chỉ đọc, sửa nhỏ, thí nghiệm thất bại, đổi cấu hình, cập nhật tài liệu, bị chặn hoặc bị hủy. Gộp các thao tác nhỏ cùng mục tiêu. Ghi mọi thay đổi có ý nghĩa bằng `log` ngay khi xong bước đó, trước khi chuyển AI, trước thao tác khó hoàn tác và trước khi kết thúc. Với việc dài, ghi mốc sau từng kết quả kiểm chứng được và trước khi mất ngữ cảnh.

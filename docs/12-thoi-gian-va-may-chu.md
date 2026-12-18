@@ -52,7 +52,7 @@ Khi đăng nhập đúng một giờ cố định mỗi ngày, người chơi th
 
 Nếu thiết bị chơi cũng chính là máy chủ, tắt nguồn thiết bị sẽ dừng cả mô phỏng. Muốn tắt máy chơi mà thế giới vẫn tiến, máy chủ phải chạy trên thiết bị còn hoạt động. Đây là game một người chơi. Máy chủ riêng có thể chỉ phục vụ chủ thế giới.
 
-## 4. Một đêm ở Bến Lau
+## 4. Một đêm vắng mặt tại khu định cư khởi đầu
 
 Bạn đăng xuất vào 22 giờ thực, đúng lúc trời sáng ngày 1 tháng 2 năm 137 trong game. Bạn đã đặt mục tiêu giữ giống, dành lương cho đoàn và giao phần việc còn lại cho trưởng làng. Nếu máy chủ chạy liên tục, 6 giờ sáng hôm sau bạn trở về đúng giờ đó ngày 1 tháng 6 năm 137.
 
@@ -70,7 +70,7 @@ Nếu người cuối cùng chết sau 2 giờ thực kể từ lúc rời đi, 
 
 ## 6. Tác động tới cân bằng
 
-Tại Bến Lau, sáu ngày lương chỉ tương đương 24 phút thực nếu mọi nguồn bổ sung ngừng lại. Mục tiêu của AI là duy trì sinh kế, dự báo mùa vụ và tìm cách thích ứng ngay từ đầu. Không nên buộc người chơi phải đăng nhập mỗi 24 phút chỉ để phát lệnh kiếm ăn.
+Ở giai đoạn khởi đầu, sáu ngày lương chỉ tương đương 24 phút thực nếu mọi nguồn bổ sung ngừng lại. Mục tiêu của AI là duy trì sinh kế, dự báo mùa vụ và tìm cách thích ứng ngay từ đầu. Không nên buộc người chơi phải đăng nhập mỗi 24 phút chỉ để phát lệnh kiếm ăn.
 
 Thử một đêm vắng mặt trong cả điều kiện thuận lợi và mất mùa. Phân biệt thất bại có nguyên nhân trong thế giới với lỗi như chờ duyệt vô hạn, dừng sản xuất vì không có camera hoặc ngừng tìm việc khi đóng giao diện. Không cấp miễn phí lương thực, bất tử hay bảo hộ đặc biệt cho phe người chơi.
 
@@ -86,4 +86,4 @@ Thử một đêm vắng mặt trong cả điều kiện thuận lợi và mất
 | Quốc gia | Địa phương, tuyến đường, đoàn và quan hệ đối ngoại |
 | Thế giới | Lục địa, biển, khí hậu, nền văn minh và biến chuyển đã biết |
 
-Đề xuất 2D pixel art nhìn từ trên xuống nghiêng nhẹ, camera thu phóng liên tục. Vẽ đơn giản khi ở xa và dùng sprite chi tiết khi ở gần. Có thể thử ô địa hình 32 × 32 px, vùng 32 hoặc 64 ô mỗi chiều, nhân vật thường 32 × 32 hoặc 32 × 48 px, tám hướng và 4–8 khung mỗi hành động. Tách thân, tóc, trang phục, sừng, cánh và hiệu ứng thành lớp. Thử nghiệm này thuộc phần hiển thị. Máy chủ vẫn tính cùng thế giới khi không có màn hình nào mở.
+Định hướng hiển thị đã chốt là **HD-2D Nhẹ · 100% Pixel Art** ở góc nhìn 3/4 cố định, phóng theo các bậc lưới pixel nguyên (`2×`, `3×`, `4×`, `6×`) với chuẩn tỷ lệ **`1 pixel = 30 cm`** (người thường `4×6 px` trong ô `8×8`, Long Tộc `16×16`, sinh vật lớn `64×64`–`80×80`, tám hướng, tách lớp thân/cánh/bóng/hiệu ứng; toàn bộ khung bảng điều khiển, biểu tượng và font tiếng Việt cũng là pixel art). Nhịp **4 phút một ngày** và **6 giờ một mùa** điều khiển trực tiếp hiệu ứng thị giác phía client: ánh sáng ngày/đêm và bóng đổ xoay theo mặt trời, cửa sổ làng và lửa trại phát sáng Bloom ban đêm, công trình mọc dần từ đất lên kèm giàn giáo khi đang xây, chuyển sắc 4 mùa, phủ tuyết tự động lên mái nhà/cây cối vào mùa đông, mưa/tuyết/sấm sét khóa lưới pixel và sóng nước động. Toàn bộ phần hiển thị độc lập với mô phỏng; máy chủ vẫn tính cùng thế giới khi không có màn hình nào mở.

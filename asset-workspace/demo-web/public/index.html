@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VuLivingWorld · Kho Demo Asset</title>
+  <meta name="description" content="Trình xem và kiểm duyệt tài nguyên pixel-art 1px=30cm của VuLivingWorld" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316191d'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%234db89c'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23e6a94e'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23e6a94e'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%234db89c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1 class="brand-title">VuLivingWorld · Kho Asset</h1>
+        <p class="brand-sub">Chuẩn micro-pixel không viền · 1px = 30cm · ánh sáng Tây Bắc</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="worldModeBtn" class="btn btn-primary" type="button" title="Mở sa bàn Thế giới Tự sinh Hybrid 3D-Pixelized (xoay 360°, bóng đổ & nước thật)">Thế giới 3D-Pixel</button>
+      <label class="search-box" aria-label="Tìm nhanh asset theo mã hoặc tên">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Lọc mã hoặc tên (chr001, dragon, eastern...)" autocomplete="off" />
+        <kbd>/</kbd>
+      </label>
+      <span id="catalogSummary" class="pill-count">Đang nạp...</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="world-shell" id="worldView" hidden aria-label="Bản đồ Thế giới Tự sinh ngẫu nhiên">
+      <div class="world-stage-col">
+        <div class="world-topbar-strip">
+          <div class="world-title-group">
+            <span class="code-badge">3D-PIXEL</span>
+            <h2 class="world-heading">Thế giới Tự sinh · Sa bàn 3D-Pixelized</h2>
+            <span id="worldSeedBadge" class="meta-chip">Seed #---</span>
+          </div>
+          <div class="toolbar-group">
+            <button id="worldRollBtn" class="btn btn-primary btn-sm" type="button">Sinh bản đồ mới</button>
+            <button id="worldCenterBtn" class="btn btn-ghost btn-sm" type="button">Về thành phố</button>
+            <button id="worldBackBtn" class="btn btn-ghost btn-sm" type="button">← Kho Asset</button>
+          </div>
+        </div>
+
+        <div class="world-viewport" id="worldViewport">
+          <canvas id="worldCanvas" width="960" height="560"></canvas>
+          <canvas id="worldMinimap" class="world-minimap" width="176" height="112" title="Bấm để nhảy nhanh camera trên bản đồ"></canvas>
+          <div class="world-hud-top">
+            <span id="worldFollowHud" class="mono-hud" hidden>Đang theo dõi: ---</span>
+            <button id="worldUnfollowBtn" class="btn btn-sm btn-ghost" type="button" hidden>Bỏ theo dõi</button>
+          </div>
+          <div class="stage-hud-bottom">
+            <span id="worldCursorHud" class="mono-hud">Kéo trái: di chuyển · Kéo phải / Q-E: xoay 360° · Cuộn: phóng to/nhỏ · Bấm sinh thể theo dõi</span>
+            <span id="worldFpsHud" class="mono-hud">60 fps</span>
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <div class="play-controls">
+            <button id="worldPlayBtn" class="btn btn-sm" type="button">Tạm dừng</button>
+            <button id="worldZoomOutBtn" class="btn btn-sm btn-ghost" type="button" aria-label="Thu nhỏ">−</button>
+            <span id="worldZoomVal" class="mono-hud">1.0×</span>
+            <button id="worldZoomInBtn" class="btn btn-sm btn-ghost" type="button" aria-label="Phóng to">+</button>
+            <button id="worldRotLeftBtn" class="btn btn-sm btn-ghost" type="button" title="Xoay camera sang trái (Q)">⟲ 45°</button>
+            <button id="worldRotRightBtn" class="btn btn-sm btn-ghost" type="button" title="Xoay camera sang phải (E)">⟳ 45°</button>
+          </div>
+          <div class="toolbar-group">
+            <label class="toggle-chip"><input id="worldShowHumans" type="checkbox" checked /><span>Cư dân &amp; Long Tộc</span></label>
+            <label class="toggle-chip"><input id="worldShowDragons" type="checkbox" checked /><span>2 loài Rồng</span></label>
+            <label class="toggle-chip"><input id="worldShowMinimap" type="checkbox" checked /><span>Minimap</span></label>
+            <label class="toggle-chip"><input id="worldShowGrid" type="checkbox" /><span>Lưới thế giới</span></label>
+          </div>
+          <label class="slider-ctrl">
+            <span>Tốc độ</span>
+            <select id="worldSpeedSelect">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <aside class="world-side-col">
+        <div class="ctrl-block">
+          <div class="ctrl-label">Hạt giống (Seed) &amp; Kiểu địa lý</div>
+          <div class="seed-input-row">
+            <input id="worldSeedInput" type="number" min="1" max="999999" value="202617" aria-label="Nhập số seed" />
+            <button id="worldApplySeedBtn" class="btn btn-sm" type="button">Áp dụng</button>
+          </div>
+          <div id="worldArchetypePills" class="pill-wrap" style="margin-top:8px"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Kích thước thế giới</div>
+          <div id="worldSizePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Biến thể 4 mùa đồng bộ</div>
+          <div id="worldSeasonPills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Ánh sáng Ngày / Đêm (4 phút · L11)</div>
+          <div id="worldTimePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Độ mịn Pixel Sa bàn</div>
+          <div id="worldPixelPills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Kiểu hiển thị Người &amp; Rồng</div>
+          <div id="worldEntityModePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Thử tải cư dân</div>
+          <div id="worldPopulationPills" class="pill-wrap"></div>
+          <small id="worldPopulationStats" hidden></small>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Sinh thái &amp; Dân số thực tế</div>
+          <div id="worldStatsGrid" class="world-stats-grid"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Sinh thể nổi bật (bấm để theo dõi)</div>
+          <div id="worldEntityShortcuts" class="pill-wrap"></div>
+        </div>
+      </aside>
+    </section>
+
+    <aside class="sidebar" aria-label="Danh mục asset">
+      <div class="filter-bar" id="categoryFilters" role="tablist" aria-label="Lọc theo nhóm"></div>
+      <div class="asset-list" id="assetList" role="listbox" aria-label="Danh sách bộ asset"></div>
+    </aside>
+
+    <main class="main-pane" id="mainPane">
+      <section class="stage-shell" aria-label="Khu vực trình diễn hoạt ảnh 60fps">
+        <div class="asset-head">
+          <div class="asset-title-wrap">
+            <div class="asset-code-row">
+              <span id="activeCode" class="code-badge">---</span>
+              <span id="activeVersion" class="meta-chip">v1</span>
+              <span id="activeScale" class="meta-chip">---</span>
+              <span id="activeFrames" class="meta-chip">---</span>
+              <span id="activeColors" class="meta-chip">---</span>
+            </div>
+            <h2 id="activeTitle" class="asset-name">Đang tải kho tài nguyên...</h2>
+            <p id="activeFolder" class="asset-folder"></p>
+          </div>
+
+          <div class="head-links">
+            <a id="openTesterBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Mở Tester tương tác</a>
+            <button id="copyPrefixBtn" class="btn btn-ghost" type="button" title="Sao chép đường dẫn spritesheet chính">Chép đường dẫn</button>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-canvas-panel">
+            <div class="stage-toolbar">
+              <div class="toolbar-group" aria-label="Nền kiểm tra">
+                <button class="chip-btn active" data-bg="meadow" type="button">Cỏ thế giới</button>
+                <button class="chip-btn" data-bg="slate" type="button">Đá đêm</button>
+                <button class="chip-btn" data-bg="parchment" type="button">Giấy sáng</button>
+                <button class="chip-btn" data-bg="checker" type="button">Ô caro</button>
+              </div>
+              <div class="toolbar-group">
+                <label class="toggle-chip">
+                  <input id="toggleShadow" type="checkbox" />
+                  <span>Bóng SE</span>
+                </label>
+                <label class="toggle-chip">
+                  <input id="toggleHumanRef" type="checkbox" checked />
+                  <span>So người 4×6</span>
+                </label>
+                <label class="toggle-chip">
+                  <input id="toggleGrid" type="checkbox" />
+                  <span>Lưới ô</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="canvas-viewport bg-meadow" id="canvasViewport">
+              <canvas id="heroCanvas" width="560" height="340"></canvas>
+              <div class="stage-hud-bottom">
+                <span id="frameHud" class="mono-hud">frame 0/0</span>
+                <span id="fpsHud" class="mono-hud">60 fps</span>
+              </div>
+            </div>
+
+            <div class="playback-bar">
+              <div class="play-controls">
+                <button id="playPauseBtn" class="btn btn-sm" type="button" aria-label="Phát hoặc tạm dừng">Tạm dừng</button>
+                <button id="prevFrameBtn" class="btn btn-sm btn-ghost" type="button" title="Khung trước ([)">◀</button>
+                <button id="nextFrameBtn" class="btn btn-sm btn-ghost" type="button" title="Khung sau (])">▶</button>
+              </div>
+
+              <label class="slider-ctrl">
+                <span>Phóng <strong id="zoomVal">5×</strong></span>
+                <input id="zoomRange" type="range" min="1" max="12" step="1" value="5" />
+              </label>
+
+              <label class="slider-ctrl">
+                <span>Tốc độ</span>
+                <select id="speedSelect">
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="stage-controls-panel">
+            <div class="ctrl-block">
+              <div class="ctrl-label" id="actionCtrlLabel">Hành động <span class="hint-key">phím 1–5</span></div>
+              <div id="actionPills" class="pill-wrap"></div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-label" id="dirCtrlLabel">Hướng nhìn 8 chiều <span class="hint-key">WASD / mũi tên</span></div>
+              <div id="dirCompass" class="compass-grid" role="group" aria-label="Chọn hướng nhìn"></div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-label" id="variantCtrlLabel">Biến thể màu cùng khung</div>
+              <div id="variantPills" class="pill-wrap"></div>
+            </div>
+
+            <div class="ctrl-block qa-strip" id="qaStrip"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tabs-shell" aria-label="Chi tiết tài nguyên">
+        <nav class="tab-nav" id="tabNav" role="tablist">
+          <button class="tab-btn active" id="tabEightDirBtn" data-tab="eightdir" role="tab" aria-selected="true" type="button">8 hướng trực tiếp</button>
+          <button class="tab-btn" data-tab="gifs" role="tab" aria-selected="false" type="button">Bộ GIF <span id="gifCountBadge" class="tab-badge">0</span></button>
+          <button class="tab-btn" data-tab="previews" role="tab" aria-selected="false" type="button">Bảng ảnh &amp; Tệp</button>
+          <button class="tab-btn" data-tab="layers" role="tab" aria-selected="false" type="button">Tách lớp <span id="layerCountBadge" class="tab-badge">0</span></button>
+          <button class="tab-btn" data-tab="parade" role="tab" aria-selected="false" type="button">So tỷ lệ 1:1</button>
+          <button class="tab-btn" data-tab="docs" role="tab" aria-selected="false" type="button">Tài liệu USAGE.md</button>
+        </nav>
+
+        <div class="tab-panel active" id="panel-eightdir" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-gifs" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-previews" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-layers" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-parade" role="tabpanel"></div>
+        <div class="tab-panel" id="panel-docs" role="tabpanel"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Xem ảnh phóng lớn">
+    <div class="lightbox-bar">
+      <span id="lightboxTitle" class="lightbox-title"></span>
+      <div class="lightbox-actions">
+        <a id="lightboxDownload" class="btn btn-sm btn-ghost" href="#" download>Tải tệp</a>
+        <button id="lightboxClose" class="btn btn-sm" type="button">Đóng (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" alt="" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js?v=27"></script>
+</body>
+</html>

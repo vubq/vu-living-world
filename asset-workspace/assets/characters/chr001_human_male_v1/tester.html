@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="icon" href="data:," />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VuLivingWorld — 4×6 Borderless Micro-Pixel Male (8-Direction Tester)</title>
+<style>
+  :root {
+    --bg: #0b190d;
+    --panel: #18291b;
+    --border: #4d553f;
+    --text: #e5e8c8;
+    --muted: #869482;
+    --accent: #f4d642;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  h1 { margin: 0; font-size: 18px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 12px; margin-top: -8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 980px; width: 100%; }
+  .card { background: var(--panel); border: 2px solid var(--border); padding: 12px; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; border: 1px solid var(--border); display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 12px; }
+  .compass { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+  button { background: #102013; color: var(--text); border: 1px solid var(--border); padding: 5px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+  button.active, button:hover { border-color: var(--accent); color: var(--accent); }
+  .hud { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>VuLivingWorld — Micro-Pixel Male · 8 Hướng (4×6 Borderless · 1px = 30cm)</h1>
+  <div class="sub">WASD / Mũi tên (nhấn tổ hợp W+A, W+D, S+A, S+D đi chéo 8 hướng) · Space: Tương tác</div>
+
+  <div class="row">
+    <div class="card">
+      <canvas id="world" width="512" height="352"></canvas>
+      <div class="controls">
+        <span>Biome:</span>
+        <button data-biome="savanna" class="active">Savanna</button>
+        <button data-biome="grass">Cỏ dịu</button>
+        <button data-biome="night">Tuyết đêm</button>
+        <span>Zoom:</span>
+        <button data-scale="4">4×</button>
+        <button data-scale="8" class="active">8×</button>
+        <button data-scale="12">12×</button>
+        <button id="toggleShadow" class="active">Bóng đổ SE: BẬT</button>
+      </div>
+      <div class="controls">
+        <span>Biến thể:</span>
+        <button data-var="default_green" class="active">Áo xanh lá</button>
+        <button data-var="blue_shirt">Áo xanh dương</button>
+        <button data-var="cyan_dark">Áo cyan (Da ngăm)</button>
+        <button data-var="silver_hair">Tóc bạc</button>
+      </div>
+      <div class="hud" id="hud">State: idle_down</div>
+    </div>
+
+    <div class="card" style="width: 244px;">
+      <canvas id="insp" width="216" height="216"></canvas>
+      <div class="controls">
+        <button data-act="idle" class="active">Idle</button>
+        <button data-act="walk">Walk</button>
+        <button data-act="action">Action</button>
+      </div>
+      <div class="compass">
+        <button data-dir="up_left">↖</button>
+        <button data-dir="up">↑</button>
+        <button data-dir="up_right">↗</button>
+        <button data-dir="left">←</button>
+        <button id="spinBtn">360°</button>
+        <button data-dir="right">→</button>
+        <button data-dir="down_left">↙</button>
+        <button data-dir="down" class="active">↓</button>
+        <button data-dir="down_right">↘</button>
+      </div>
+      <div class="hud">Góc trên-trái: tỷ lệ 1× &amp; 2× thật</div>
+    </div>
+  </div>
+
+<script>
+const DIRS_8 = ["down", "down_left", "left", "up_left", "up", "up_right", "right", "down_right"];
+const ACTIONS = {
+  idle:   { rowBase: 0,  durs: [320, 280, 320, 120] },
+  walk:   { rowBase: 8,  durs: [140, 140, 140, 140] },
+  action: { rowBase: 16, durs: [130, 150, 170, 130] }
+};
+
+function vecToDir8(dx, dy) {
+  if (dx === 0 && dy > 0) return "down";
+  if (dx < 0 && dy > 0) return "down_left";
+  if (dx < 0 && dy === 0) return "left";
+  if (dx < 0 && dy < 0) return "up_left";
+  if (dx === 0 && dy < 0) return "up";
+  if (dx > 0 && dy < 0) return "up_right";
+  if (dx > 0 && dy === 0) return "right";
+  if (dx > 0 && dy > 0) return "down_right";
+  return "down";
+}
+
+const SHEET_URLS = {
+  default_green: "./chr001_human_male_sheet.png",
+  blue_shirt: "./variants/chr001_human_male_var_blue_shirt_sheet.png",
+  cyan_dark: "./variants/chr001_human_male_var_cyan_dark_sheet.png",
+  silver_hair: "./variants/chr001_human_male_var_silver_hair_sheet.png"
+};
+const sheets = {};
+for (const [k, url] of Object.entries(SHEET_URLS)) {
+  const img = new Image(); img.src = url; sheets[k] = img;
+}
+const campfireImg = new Image(); campfireImg.src = "./chr001_human_male_campfire_9x8_sheet.png";
+
+const world = document.getElementById("world"), wctx = world.getContext("2d");
+const insp = document.getElementById("insp"), ictx = insp.getContext("2d");
+const hud = document.getElementById("hud");
+
+let biome = "savanna", scale = 8, showShadow = true, curVar = "default_green";
+let inspAct = "idle", inspDir = "down", inspFrame = 0, inspTimer = 0, autoSpin = false, spinTimer = 0;
+let cfFrame = 0, cfTimer = 0;
+
+const player = { x: 22, y: 18, dir: "down", act: "idle", frame: 0, timer: 0, lock: 0 };
+const firePos = { x: 35, y: 17 };
+const keys = new Set();
+
+window.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"," "].includes(k)) e.preventDefault();
+  if (k === " " && player.lock <= 0) {
+    player.act = "action"; player.frame = 0; player.timer = 0; player.lock = 580;
+  }
+  keys.add(k);
+});
+window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+
+function bindGroup(sel, cb) {
+  document.querySelectorAll(sel).forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(sel).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      cb(btn);
+    };
+  });
+}
+bindGroup("[data-biome]", b => biome = b.dataset.biome);
+bindGroup("[data-scale]", b => scale = parseInt(b.dataset.scale, 10));
+bindGroup("[data-var]", b => curVar = b.dataset.var);
+bindGroup("[data-act]", b => { inspAct = b.dataset.act; inspFrame = 0; inspTimer = 0; });
+bindGroup("[data-dir]", b => { autoSpin = false; document.getElementById("spinBtn").classList.remove("active"); inspDir = b.dataset.dir; });
+
+document.getElementById("spinBtn").onclick = () => {
+  autoSpin = !autoSpin;
+  document.getElementById("spinBtn").classList.toggle("active", autoSpin);
+};
+const shBtn = document.getElementById("toggleShadow");
+shBtn.onclick = () => {
+  showShadow = !showShadow;
+  shBtn.classList.toggle("active", showShadow);
+  shBtn.textContent = "Bóng đổ SE: " + (showShadow ? "BẬT" : "TẮT");
+};
+
+function drawGround(ctx, w, h, s) {
+  const cols = Math.ceil(w / s), rows = Math.ceil(h / s);
+  const palettes = {
+    savanna: ["#ada353", "#a79d4e", "#b4ab58", "#8d8342"],
+    grass:   ["#507544", "#4c7041", "#557a47", "#385732"],
+    night:   ["#4a5b8e", "#435383", "#506296", "#32415f"]
+  }[biome];
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const hash = ((x * 37 + y * 17) ^ (x * 13)) % 9;
+      let c = hash < 5 ? palettes[0] : (hash < 7 ? palettes[1] : palettes[2]);
+      if ((x * 19 + y * 29) % 37 === 0) c = palettes[3];
+      ctx.fillStyle = c;
+      ctx.fillRect(x * s, y * s, s, s);
+    }
+  }
+}
+
+function drawShadow(ctx, x, y, s, dir, act, fi) {
+  if (!showShadow) return;
+  ctx.fillStyle = "rgba(18, 16, 10, 0.29)";
+  const narrow = (dir === "left" || dir === "right") && !(act === "walk" && (fi === 0 || fi === 2));
+  ctx.fillRect((x + 3) * s, (y + 7) * s, (narrow ? 3 : 4) * s, s);
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(50, now - last);
+  last = now;
+
+  let dx = 0, dy = 0;
+  if (keys.has("w") || keys.has("arrowup")) dy -= 1;
+  if (keys.has("s") || keys.has("arrowdown")) dy += 1;
+  if (keys.has("a") || keys.has("arrowleft")) dx -= 1;
+  if (keys.has("d") || keys.has("arrowright")) dx += 1;
+
+  if (player.lock > 0) {
+    player.lock -= dt;
+    if (player.lock <= 0) { player.act = "idle"; player.frame = 0; player.timer = 0; }
+  } else if (dx !== 0 || dy !== 0) {
+    const len = Math.hypot(dx, dy);
+    const spd = 18 * (dt / 1000);
+    player.x += (dx / len) * spd;
+    player.y += (dy / len) * spd;
+    player.dir = vecToDir8(dx, dy);
+    if (player.act !== "walk") { player.act = "walk"; player.frame = 0; player.timer = 0; }
+  } else if (player.act !== "idle") {
+    player.act = "idle"; player.frame = 0; player.timer = 0;
+  }
+
+  const maxX = Math.floor(world.width / scale) - 8, maxY = Math.floor(world.height / scale) - 8;
+  player.x = Math.max(0, Math.min(maxX, player.x));
+  player.y = Math.max(0, Math.min(maxY, player.y));
+
+  const pDef = ACTIONS[player.act];
+  player.timer += dt;
+  if (player.timer >= pDef.durs[player.frame]) { player.timer -= pDef.durs[player.frame]; player.frame = (player.frame + 1) % 4; }
+
+  if (autoSpin) {
+    spinTimer += dt;
+    if (spinTimer >= 420) {
+      spinTimer -= 420;
+      inspDir = DIRS_8[(DIRS_8.indexOf(inspDir) + 1) % 8];
+      document.querySelectorAll("[data-dir]").forEach(b => b.classList.toggle("active", b.dataset.dir === inspDir));
+    }
+  }
+  const iDef = ACTIONS[inspAct];
+  inspTimer += dt;
+  if (inspTimer >= iDef.durs[inspFrame]) { inspTimer -= iDef.durs[inspFrame]; inspFrame = (inspFrame + 1) % 4; }
+
+  cfTimer += dt;
+  if (cfTimer >= 140) { cfTimer -= 140; cfFrame = (cfFrame + 1) % 4; }
+
+  wctx.imageSmoothingEnabled = false;
+  drawGround(wctx, world.width, world.height, scale);
+
+  if (biome === "night") {
+    const fx = (firePos.x + 4.5) * scale, fy = (firePos.y + 4.5) * scale;
+    const grad = wctx.createRadialGradient(fx, fy, scale * 2, fx, fy, scale * 20);
+    grad.addColorStop(0, "rgba(243, 177, 61, 0.38)");
+    grad.addColorStop(0.5, "rgba(239, 107, 39, 0.16)");
+    grad.addColorStop(1, "rgba(10, 16, 30, 0.42)");
+    wctx.fillStyle = grad; wctx.fillRect(0, 0, world.width, world.height);
+  }
+
+  if (campfireImg.complete && campfireImg.naturalWidth > 0) {
+    if (showShadow) { wctx.fillStyle = "rgba(18, 16, 10, 0.25)"; wctx.fillRect((firePos.x + 2) * scale, (firePos.y + 7) * scale, 7 * scale, scale); }
+    wctx.drawImage(campfireImg, cfFrame * 9, 0, 9, 8, firePos.x * scale, firePos.y * scale, 9 * scale, 8 * scale);
+  }
+
+  const sh = sheets[curVar];
+  if (sh && sh.complete && sh.naturalWidth > 0) {
+    const px = Math.round(player.x), py = Math.round(player.y);
+    const row = pDef.rowBase + DIRS_8.indexOf(player.dir);
+    drawShadow(wctx, px, py, scale, player.dir, player.act, player.frame);
+    wctx.drawImage(sh, player.frame * 8, row * 8, 8, 8, px * scale, py * scale, 8 * scale, 8 * scale);
+
+    ictx.imageSmoothingEnabled = false;
+    drawGround(ictx, insp.width, insp.height, 18);
+    const iRow = iDef.rowBase + DIRS_8.indexOf(inspDir);
+    drawShadow(ictx, 2, 2, 18, inspDir, inspAct, inspFrame);
+    ictx.drawImage(sh, inspFrame * 8, iRow * 8, 8, 8, 36, 36, 144, 144);
+    ictx.fillStyle = biome === "grass" ? "#507544" : "#ada353";
+    ictx.fillRect(6, 6, 44, 24);
+    ictx.drawImage(sh, inspFrame * 8, iRow * 8, 8, 8, 10, 14, 8, 8);
+    ictx.drawImage(sh, inspFrame * 8, iRow * 8, 8, 8, 26, 10, 16, 16);
+  }
+
+  hud.textContent = `State: ${player.act}_${player.dir} (F${player.frame + 1}) · 8-Dir · Scale: ${scale}×`;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

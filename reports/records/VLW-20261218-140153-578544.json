@@ -1,0 +1,60 @@
+{
+  "id": "VLW-20261218-140153-578544",
+  "title": "Đặt bản đồ Isometric 2:1 làm bản đồ chính, nâng cấp bộ til001_iso_plains_v2 lên 96 ô (nước dịu 8 khung tự nhiên, làm đẹp toàn bộ ô cũ & thêm ô thiết yếu)",
+  "scope": "asset-workspace/assets/tiles/til001_iso_plains_v2, asset-workspace/assets/asset-manifest.json, asset-workspace/demo-web, asset-workspace/README.md, project/STATUS.md, tests/unit",
+  "accept": "Sao lưu til001_iso_plains_v2 v2.0 vào .vlw-backup/til001_v20_before_v21.tar.gz; làm lại nước cạn & nước sâu (bảng màu dịu trong sáng hơn, bỏ sọc đậm, nâng từ 4 lên 8 khung sóng mượt liền mép tự nhiên ở ~7fps); làm đẹp toàn bộ ô địa hình hiện có (cỏ mịn không chấm tròn, thảo nguyên, cát mịn, rừng rêu, ruộng cày, đường đất/đá mềm mại, cây nhiều tầng tán); mở rộng từ 64 lên 96 ô (512x576) bổ sung các ô thiết yếu (cao nguyên đá, đầm lầy, lúa xanh & lúa chín, sân lát đá & sàn gỗ, viền bờ nước 4 hướng, lá sen, lau sậy, cầu tàu, hàng rào gỗ, giếng đá, lửa trại, thùng hàng, mỏ quặng, cây ăn quả, cột đèn); đặt map 2:1 làm bản đồ chính mặc định của Web Demo (trang chủ mặc định #til001_v2 và nâng cấp toàn bộ Thế giới Tự sinh #world sang chạy trên nền Isometric 2:1 cùng Người, Long Tộc và 2 Rồng); đạt QA 3 tầng (PixelForge PASS 4 mùa 0 alpha lỗi/orphan/near-duplicate, asset_report PASS, soi mắt trực quan diorama & Chrome live 1440x900 + 390x844 0 lỗi), unittest PASS, task.py check --strict sạch",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đặt bản đồ Isometric 2:1 làm bản đồ chính, nâng cấp bộ til001_iso_plains_v2 lên 96 ô (nước dịu 8 khung tự nhiên, làm đẹp toàn bộ ô cũ & thêm ô thiết yếu)",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Viết lại build_til001_iso_plains_v2.py (96 ô, nước dịu 8 khung mượt & toàn bộ ô bổ sung) trong workspace zero-copy và soi mắt kiểm duyệt",
+      "reason": "",
+      "changes": {},
+      "seq": 138,
+      "at": "2026-12-18T14:01:53+07:00",
+      "agent": "Antigravity (Gemini)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/README.md": "b2c3e24edb1757ac3762a4c83400ee4af7ba48d87c340ba103909a5b2d078f8d",
+        "asset-workspace/assets/asset-manifest.json": "a71a4fcbf9294ef6046c171cf5850ec7c69012f4bf17b8bb5106adfff83193d3",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/USAGE.md": "89bd41ef0d4fc5c96c8389ddb7f18ebda203833bb8bad7709caa4991b4fd0340",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/art_brief.md": "e9a51c22e18fdd932bc042572ed5c3d2e899f2a1c2c0e4135056802ed3b1c6d3",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/previews/diorama_4seasons.png": "138949c60fe8094dcb6c35127b0b505e9fe457dd1250c17c9ebfe1b1d100bcc9",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/previews/showcase_board.png": "6116695fd01394cb5d96c79cbcb51080bc56cb26aeb4895590689412068e7137",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/source/build_til001_iso_plains_v2.py": "9882ec536345f3eb5f76381ae837ba7961b626e04dbc9cf96fea67af19f8b9f5",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/tester.html": "c84fb45cf502bf8981597a10c03a10d1c23b9bae089f2a8f6cc8c66e312fd12d",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/til001_iso_plains_v2.aseprite": "f145595d78cca3416c4cf5e7b5a86401ffb050ef5c33c73948ddd90b6622a3d7",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/til001_iso_plains_v2.tres": "26ed6f6ae023d70c17e1f1afeddc9b6ca1e2efe0a955fd4ab73e36d5a9c05bcb",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/til001_iso_plains_v2_sheet.json": "3edc86d9886075e138dff614a216ba7c56e3c19e2c268050182880254af0b6be",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/til001_iso_plains_v2_sheet.png": "3528f53d1aeb94ab8ef29122bb74ee41d08f72d6e2364e02368088d3b74e32bb",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_autumn_sheet.json": "59741334971ca6dcb0d87fe0689f6c471669dd19f625bd8faf748845bf22b47a",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_autumn_sheet.png": "cd677772ce18fc38ed01238dbe7f9f29ecd57e98cef2ec13e2abba2ebaef7e79",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_spring_sheet.json": "e1921dc77d42f352c02c76d23ba934c66d50c096347f24a99dcae46eb23b6f0b",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_spring_sheet.png": "4a2a1b2a33bf970340772c70a35d6ef1c91da3c7d143c97283c613eb33856a41",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_winter_sheet.json": "5a1c671abc3391f6d277119abc83885bc0711433383820b8767072a0aafe077b",
+        "asset-workspace/assets/tiles/til001_iso_plains_v2/variants/til001_iso_plains_v2_var_winter_sheet.png": "e86aebca30d9441805c38b4c2dfc8bfd82d8a56d20c1852ca78d4c34f895830e",
+        "asset-workspace/demo-web/public/app.js": "31e19fb587687b7a6874b397b6826e8fa2a0141a3c18cffdbbc0cfb7ea052eb4",
+        "asset-workspace/demo-web/public/index.html": "513e7c337a2bf2c6e67fb3c7a3474bef812bcd7028c2284c9a5608fed8782c5e",
+        "asset-workspace/demo-web/public/sw.js": "84208a09bfe95c0f9dc105ebf45cdf73840f2cc7a540e1ca7a9f9f98c3920dbb",
+        "asset-workspace/demo-web/rust-server/src/main.rs": "b6f552d7c8298f7a0a40b3ab4808e88f1b9c74cee4967a8db4f508990dad22dd",
+        "asset-workspace/demo-web/server.mjs": "25ef161a0deca6cf173bfa28bfd9cfed8acdda69037dd9f63a86cd4cccebf881",
+        "project/STATUS.md": "8a5b28ba52f323288413033da4dc1b7317e2ba095a0c72a763e78648737e4608",
+        "tests/unit/test_demo_web.py": "e0485bda1c8e16cd5b72f5c24e8c25e3ea4c841605a752efa7dbdeceb61a4eee"
+      },
+      "reason": "",
+      "summary": "Đặt bản đồ Isometric 2:1 làm bản đồ chính toàn ứng dụng Web Demo và nâng cấp toàn diện bộ địa hình til001_iso_plains_v2 lên v2.1 (96 ô · 512x576 · 4 mùa) giải quyết triệt để lỗi nước đậm và animation cứng: (1) Sao lưu til001_iso_plains_v2 v2.0 vào .vlw-backup/til001_v20_before_v21.tar.gz; (2) Thiết kế lại hoàn toàn nước cạn & nước sâu: chuyển sang bảng màu xanh ngọc/xanh trời trong dịu (hết đậm gắt), bỏ toàn bộ sọc ngang nhân tạo, nâng từ 4 lên 8 khung sóng mảnh tuần hoàn liền mép theo hệ tọa độ (u,v) (140ms/khung ~7.1fps) kèm 4 ô viền bờ cát & bọt nước dịu tự động (NE/SE/SW/NW); (3) Làm đẹp toàn bộ ô địa hình hiện có (cỏ đồng bằng mịn bỏ chấm tròn, thảo nguyên & cát mịn bỏ sọc cứng, rừng rêu dương xỉ/nấm, bờ bùn ẩm, đường đất mềm & đường đá có rêu kẽ đá, cây sồi/thông nhiều tầng tán) và bổ sung 32 ô thiết yếu cho thế giới sống (cao nguyên đá 64-65, đầm lầy 66-67, lúa xanh 68 & lúa chín vàng 69, quảng trường đá 70, sàn gỗ 71, viền bờ nước 72-75, lá sen 76, lau sậy 77, cầu tàu gỗ 78-79, hàng rào gỗ 88-89, giếng đá mái gỗ 90, lửa trại 91, thùng hàng 92, mỏ quặng đồng/sắt 93, cây ăn quả 94, cột đèn làng 95); (4) Đặt map 2:1 làm bản đồ chính mặc định trong asset-workspace/demo-web/public/app.js: trang chủ (/) tự động mở til001_v2 (96 ô, nước 8 khung, viền bờ tự động, 20 cọ vẽ + 4 Người, 3 Long Tộc, 2 Rồng) và nâng cấp toàn bộ chế độ Thế giới Tự sinh (#world) sang dựng trực tiếp trên lưới Isometric 2:1 60fps cắt khung nhìn (viewport-culled, 0 MB offscreen thừa) có sắp xếp độ sâu đan xen giữa cây/đạo cụ làng với cư dân/Long Tộc/2 loài Rồng bay 8 hướng; (5) Đồng bộ tester.html (96 ô), USAGE.md, art_brief.md, .aseprite, Godot 4 .tres, asset-manifest.json, index.html/sw.js v17, rust-server/src/main.rs, server.mjs, README.md, STATUS.md, tests/unit/test_demo_web.py; rebuild Rust release (17.22s) & restart vlw-asset-demo.service (PID 1141639, RAM ~13.9 MB). Không chạm assets/ game hay vulivingworld.service (8795), không commit/push Git.",
+      "test": "PixelForge audit_image PASS 4/4 mùa (summer/spring/autumn/winter: 34 màu, 0 semi-transparent, 0 orphan, near_duplicate_pairs=[], 0 #000000); create-game-assets asset_report.py PASS 4/4 (512x576 RGBA, 35 màu gồm alpha); soi mắt trực quan 2 vòng trên til001_iso_plains_v2_sheet.png và diorama_4seasons.png (đã tinh chỉnh sóng mảnh và vân đá cao nguyên); Chrome headless live PASS 4/4 màn hình (trang chủ / mặc định til001_v2, #world desktop 1440x900, #world mobile 390x844, tester.html 96 ô — 0 lỗi console/page/HTTP, overflow_x=false); python3 -m unittest discover -s tests/unit -p 'test_*.py' -v PASS 17/17 (4.025s); curl /api/health ok=true (engine=rust, assetsCount=8); git diff --check sạch.",
+      "risk": "Chưa kiểm cảm ứng kéo/phóng trên điện thoại vật lý (mới kiểm viewport 390x844 trên Chrome headless) và chưa nạp trực tiếp tệp .tres (96 ô) trong Godot 4 editor thực.",
+      "rollback": "Giải nén .vlw-backup/til001_v20_before_v21.tar.gz về asset-workspace/assets/tiles/til001_iso_plains_v2, khôi phục git checkout trên demo-web/manifest/README/STATUS/tests, biên dịch lại Rust release và khởi động lại vlw-asset-demo.service.",
+      "next": "Chủ dự án mở http://127.0.0.1:8794/ (trang chủ map 2:1), http://127.0.0.1:8794/#world (Thế giới Tự sinh Isometric 2:1) và /files/tiles/til001_iso_plains_v2/tester.html để nghiệm thu nước 8 khung và 96 ô địa hình mới.",
+      "seq": 139,
+      "at": "2026-12-18T14:14:07+07:00",
+      "agent": "Antigravity (Gemini)"
+    }
+  ]
+}

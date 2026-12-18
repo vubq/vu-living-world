@@ -53,7 +53,7 @@ Phục hồi môi trường ← tái sử dụng ← tiêu dùng ← phân phố
 
 Mỗi lô có loại, lượng, chất lượng, chủ sở hữu, nơi giữ, hạn dùng nếu có, phần đã dành và nguồn gốc. Phân biệt hàng trong kho, đang đi, hứa giao và đã tiêu. Một hợp đồng không làm hàng xuất hiện tại nơi nhận.
 
-**Ví dụ Bến Lau.** Có 96 khẩu phần, 12 đã cam kết, 12 cần giữ làm giống. Còn 72 phần khả dụng. Nếu 12 người dùng một phần mỗi ngày và không có thêm nguồn, dự trữ là 6 ngày. Cử 3 người đi 4 ngày, họ mang 12 phần. 9 người ở nhà còn 60 phần, đủ khoảng 6,7 ngày. Toàn phe vẫn có 72 phần ăn trước khi tiêu dùng. Nếu đoàn về muộn, khoản 12 phần của đoàn không thể tiếp tục hiển thị trong kho làng.
+**Ví dụ một khu định cư khởi đầu.** Có 96 khẩu phần, 12 đã cam kết, 12 cần giữ làm giống. Còn 72 phần khả dụng. Nếu 12 người dùng một phần mỗi ngày và không có thêm nguồn, dự trữ là 6 ngày. Cử 3 người đi 4 ngày, họ mang 12 phần. 9 người ở nhà còn 60 phần, đủ khoảng 6,7 ngày. Toàn phe vẫn có 72 phần ăn trước khi tiêu dùng. Nếu đoàn về muộn, khoản 12 phần của đoàn không thể tiếp tục hiển thị trong kho làng.
 
 | Quy mô | Cách trao đổi có thể hình thành | Quyết định của người chơi |
 |---|---|---|

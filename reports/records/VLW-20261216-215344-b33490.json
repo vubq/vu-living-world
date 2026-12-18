@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261216-215344-b33490",
+  "title": "Đo nguyên nhân tải ảnh chậm trên web demo assets và đánh giá phương án tối ưu (Node vs Rust, định dạng ảnh, nạp tài nguyên)",
+  "scope": "Khảo sát chỉ đọc asset-workspace/demo-web/, asset-workspace/assets/ và đo thực tế trên http://127.0.0.1:8794/. Không sửa mã hay dịch vụ trước khi chủ dự án chốt phương án",
+  "accept": "Đo rõ thời gian phản hồi máy chủ (TTFB), tổng dung lượng ảnh tải xuống, số lượng request song song và nút cổ chai thật sự; đối chiếu khách quan hiệu quả chuyển Rust so với tối ưu payload/định dạng ảnh/giao thức",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đo nguyên nhân tải ảnh chậm trên web demo assets và đánh giá phương án tối ưu (Node vs Rust, định dạng ảnh, nạp tài nguyên)",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc app.js, server.mjs và chạy phép đo Chrome headless + curl trên 127.0.0.1:8794",
+      "reason": "",
+      "changes": {},
+      "seq": 82,
+      "at": "2026-12-16T21:53:44+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Đã đo trực tiếp nguyên nhân tải ảnh chậm trên web demo asset-workspace (127.0.0.1:8794) và đánh giá phương án tối ưu (Node vs Rust, định dạng ảnh, chiến lược nạp): (1) Server Node.js hiện tại phản hồi từ RAM cache cực nhanh (/api/catalog 57,4 KB trong 0,48 ms; crt004_sheet.png 459,3 KB trong 0,63 ms) nên ngôn ngữ server KHÔNG phải nút cổ chai chính (đổi sang Rust chỉ giảm dưới 0,5 ms TTFB và tiết kiệm ~30 MB RAM nghỉ); (2) Nút cổ chai thật nằm ở dung lượng truyền tải và chiến lược nạp phía client: mở #crt004_v1 tải ngay 12 request = 2.087,6 KB (kéo đồng loạt 4 sheet 453-472 KB gồm bản gốc, bản bóng, 2 biến thể và sheet crt003 213 KB cho sidebar); chuyển tab Previews kéo thêm 1.643,6 KB, Layers +758,3 KB, GIFs +473,4 KB (riêng 1 showcase GIF 3x nặng 465,6 KB); (3) Thử nén WebP Lossless (không mất 1 pixel nào) giảm trực tiếp 67,4%-68,8% dung lượng (crt004_sheet.png từ 459,3 KB xuống 143,2 KB). Máy đã có sẵn rustc/cargo tại /home/quangvu/.cargo/bin/ nếu chủ dự án muốn chuyển backend sang Rust kết hợp tối ưu ảnh/client. Không sửa mã hay dịch vụ.",
+      "test": "Đo urllib TTFB trên 127.0.0.1:8794 (0,48 ms / 0,63 ms); đo Chrome headless trên #crt004_v1 (12 reqs, 2.087,6 KB ban đầu; +473,4 KB GIFs; +1.643,6 KB Previews; +758,3 KB Layers); thử nén WebP Lossless Pillow (giảm 67,4%-68,8% trên 5 PNG lớn nhất); task.py check --strict",
+      "risk": "Chỉ khảo sát và đo trên loopback 127.0.0.1:8794; qua mạng Tailscale Funnel/4G độ trễ truyền tải 2,1 MB sẽ lớn hơn nhiều lần. Chưa thay đổi tệp nào.",
+      "rollback": "Không cần hoàn tác (khảo sát chỉ đọc).",
+      "next": "Chờ chủ dự án chọn mức triển khai tối ưu: (1) Tối ưu ngay WebP Lossless + cắt tải thừa + render GIF từ sheet trên client (nhanh gấp ~10-13x, giữ Node) hoặc (2) Kết hợp viết lại server demo-web bằng Rust + WebP Lossless.",
+      "seq": 83,
+      "at": "2026-12-16T21:55:19+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

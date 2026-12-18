@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261216-150959-292ab9",
+  "title": "Đánh giá khả năng tích hợp Sunghwan0112/spritecast vào asset-workspace",
+  "scope": "Khảo sát chỉ đọc kho GitHub Sunghwan0112/spritecast và đối chiếu với asset-workspace, bộ skill hiện có và môi trường máy Ubuntu. Không cài đặt, không sửa tệp game hay dịch vụ.",
+  "accept": "Đánh giá đầy đủ giấy phép, kiến trúc, kích thước, phụ thuộc, chi phí/API, trùng lặp với 12 skill hiện có, rủi ro và phương án tích hợp khả thi vào asset-workspace.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đánh giá khả năng tích hợp Sunghwan0112/spritecast vào asset-workspace",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc README, cấu trúc thư mục skills/, phụ thuộc và đối chiếu với asset-workspace cùng môi trường hiện tại.",
+      "reason": "",
+      "changes": {},
+      "seq": 49,
+      "at": "2026-12-16T15:09:59+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Khảo sát chỉ đọc kho GitHub Sunghwan0112/spritecast (nhánh main, MIT) và đối chiếu với asset-workspace, 24 skill hiện có cùng môi trường máy Ubuntu. Kết luận: tích hợp kỹ thuật được vào asset-workspace/ (không trùng tên skill, chạy độc lập bằng Python 3.9+ và Chrome sẵn có, chỉ cần thêm playwright và tùy chọn onnxruntime, chỉnh bỏ biến CLAUDE_SKILL_DIR), nhưng có hai đánh đổi lớn cần chủ dự án quyết định trước khi cài: (1) thư mục skills/spritecast nặng 103,86 MB chủ yếu do 33 tệp GLB mannequins/motions (toàn repo 850 MB), và (2) quy trình pixel art của SpriteCast thiết kế cho 64–96 px (32 px mặt thô) cùng luồng vẽ tự động cần OPENAI_API_KEY (và TRIPO_API_KEY cho model 3D), không phù hợp trực tiếp cho micro-pixel 8x8/16x16 borderless trong asset-workspace/docs/README.md; giá trị nổi bật nằm ở 3D-guided camera/shadow cho công trình/sinh vật lớn, manualdraw.py miễn phí và gói 253 PVFX CC0 (5,36 MB).",
+      "test": "Kiểm tra chỉ đọc API GitHub Sunghwan0112/spritecast (657 sao, MIT, 2.290 mục cây main: docs 114,75 MB, skills/spritecast 103,86 MB gồm 669 tệp, examples 94,15 MB); đọc README.md, SKILL.md, requirements.txt, scripts/doctor.py, scripts/browser.py, hooks/keys.sh; đối chiếu asset-workspace/README.md, docs/README.md, requirements.txt, setup.sh, prepare.py; kiểm tra máy có google-chrome, 300 GB trống, chưa thiết lập OPENAI_API_KEY/TRIPO_API_KEY/MESHY_API_KEY/GEMINI_API_KEY; du -sh hiện tại: .git 1,9 MB, asset-workspace/.agents 26 MB, asset-workspace/assets 18 MB, .venv 410 MB. Không cài đặt hay sửa tệp dự án.",
+      "risk": "Chưa cài thử hoặc chạy thực tế doctor.py/isoprop.py/pixelart.py trên máy vì đây là bước đánh giá chỉ đọc chờ chủ dự án chọn phương án.",
+      "rollback": "Không thay đổi tệp mã nguồn, cấu hình hay dịch vụ; chỉ ghi nhận báo cáo khảo sát.",
+      "next": "Chờ chủ dự án quyết định có tích hợp hay không và chọn phương án (cài tách ngoài Git kèm script tải, đưa vào asset-workspace/.agents/skills, chỉ lấy gói PVFX CC0 hoặc giữ nguyên bộ hiện tại).",
+      "seq": 50,
+      "at": "2026-12-16T15:11:08+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

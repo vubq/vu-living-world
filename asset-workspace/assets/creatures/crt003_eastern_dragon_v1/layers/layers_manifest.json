@@ -1,0 +1,51 @@
+{
+  "layers": [
+    {
+      "layer": "shadow",
+      "z_index": 0,
+      "sheet": "00_shadow.png",
+      "metadata": "00_shadow.json"
+    },
+    {
+      "layer": "tail",
+      "z_index": 1,
+      "sheet": "01_tail.png",
+      "metadata": "01_tail.json"
+    },
+    {
+      "layer": "legs_far",
+      "z_index": 2,
+      "sheet": "02_legs_far.png",
+      "metadata": "02_legs_far.json"
+    },
+    {
+      "layer": "body",
+      "z_index": 3,
+      "sheet": "03_body.png",
+      "metadata": "03_body.json"
+    },
+    {
+      "layer": "legs_near",
+      "z_index": 4,
+      "sheet": "04_legs_near.png",
+      "metadata": "04_legs_near.json"
+    },
+    {
+      "layer": "head",
+      "z_index": 5,
+      "sheet": "05_head.png",
+      "metadata": "05_head.json"
+    },
+    {
+      "layer": "fx_breath",
+      "z_index": 6,
+      "sheet": "06_fx_breath.png",
+      "metadata": "06_fx_breath.json"
+    }
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "frames": 480
+}

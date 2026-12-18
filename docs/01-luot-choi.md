@@ -75,7 +75,7 @@ Nếu nhánh cuối không còn hành động trực tiếp, vẫn cho quan sát
 
 ## 5. Nội dung màn hình kết thúc
 
-> **Bến Lau · Năm 137, cuối mùa khô**  
+> **[Tên cộng đồng do thế giới sinh] · Năm 137, cuối mùa khô**\
 > Lượt chơi kéo dài 42 năm. Dân số cao nhất 186 người. Hai khu định cư, bốn thế hệ.  
 > Người cuối cùng qua đời trên đường trở về. Di sản còn lại gồm một bến đò, bảy cuốn sổ và ba học trò đang sống tại xứ khác.
 
@@ -90,7 +90,7 @@ Nếu không tạo được lượt mới, báo cụ thể lỗi tìm vị trí 
 
 | Mốc | Thao tác | Điều phải thấy |
 |---|---|---|
-| Thế giới A, lượt 1 | Lập Bến Lau, xây bến, chủ động chơi lại và giữ thế giới | Thời gian không lùi. Bến Lau tiếp tục do AI quản lý. |
-| Thế giới A, lượt 2 | Đi từ nơi mới đến bến cũ | Không thể trực tiếp chọn dân Bến Lau để giao việc. Có thể thương lượng qua tiếp xúc. |
-| Thế giới A, hết lượt 2 | Phe mới chết hết, chọn giữ | Kho sử còn cả hai lượt. Bến Lau và hậu quả của lượt 2 tiếp tục cùng tồn tại. |
+| Thế giới A, lượt 1 | Lập khu định cư đầu tiên, xây bến, chủ động chơi lại và giữ thế giới | Thời gian không lùi. Phe lượt 1 tiếp tục do AI quản lý. |
+| Thế giới A, lượt 2 | Đi từ nơi mới đến khu định cư cũ | Không thể trực tiếp chọn dân của phe lượt 1 để giao việc. Có thể thương lượng qua tiếp xúc. |
+| Thế giới A, hết lượt 2 | Phe mới chết hết, chọn giữ | Kho sử còn cả hai lượt. Phe lượt 1 và hậu quả của lượt 2 tiếp tục cùng tồn tại. |
 | Thế giới A, lượt 3 | Chọn xóa, hủy, rồi xác nhận xóa | Hủy chỉ đóng hộp thoại, thế giới vẫn tiến. Lần xác nhận tạo thế giới B, lượt 1. Không còn dữ liệu A trong kho do game quản lý. |

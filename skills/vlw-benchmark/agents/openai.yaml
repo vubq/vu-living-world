@@ -1,0 +1,4 @@
+interface:
+  display_name: "So sánh hiệu năng nguyên mẫu"
+  short_description: "So sánh hiệu năng nguyên mẫu trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-benchmark để hỗ trợ công việc sau trong VuLivingWorld."

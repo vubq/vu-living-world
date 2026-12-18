@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261215-154345-77a98f",
+  "title": "Đóng gói toàn bộ dự án VuLivingWorld thành ZIP",
+  "scope": "Lưu bản sạch cd6637d gồm thư mục .git và toàn bộ tệp hiện có trước khi ghi báo cáo đóng gói. Tạo trong Downloads, không sửa nội dung game hoặc đẩy lên mạng.",
+  "accept": "Đối chiếu mọi tệp đã giải nén với nguồn, kiểm tra Git và báo cáo của bản đóng gói.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đóng gói toàn bộ dự án VuLivingWorld thành ZIP",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Nén bản đã đọc, thử giải nén tại thư mục tạm độc lập và kiểm tra tính toàn vẹn.",
+      "reason": "",
+      "changes": {},
+      "seq": 21,
+      "at": "2026-12-15T15:43:45+07:00",
+      "agent": "Codex"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Đã đóng gói toàn bộ thư mục sạch tại cd6637d trước khi ghi sổ nhiệm vụ này, lưu ở ~/Downloads/VuLivingWorld-cd6637d.zip, 1.900.245 byte. Bao gồm .git và 2 commit.",
+      "test": "ZIP CRC đạt. Giải nén bằng unzip, đối chiếu SHA-256 của đủ 222 tệp gồm 75 tệp dự án và phần Git. HEAD trùng, git status sạch, git fsck --full --no-dangling và task.py check --strict đạt trong bản giải nén. SHA-256 ZIP fcd4791622ef2e0cc2db1b4060f4faf5187301ee498c02585f74b007463e48ae.",
+      "risk": "Bản sao có metadata của kho Git riêng tư. Báo cáo đóng gói nằm ngoài bản chụp. Không cài gói, triển khai, commit hoặc push.",
+      "rollback": "Có thể xóa riêng tệp ZIP tại Downloads khi không cần.",
+      "next": "Đã xác minh tệp sẵn sàng dùng, không còn bước đóng gói.",
+      "seq": 22,
+      "at": "2026-12-15T15:43:59+07:00",
+      "agent": "Codex"
+    }
+  ]
+}

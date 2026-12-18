@@ -1,0 +1,41 @@
+{
+  "id": "VLW-20261218-150258-60af3f",
+  "title": "Tạo hệ nhân vật Người, Long Tộc và 2 loài Rồng dạng 3D-Pixelized có khớp động đồng bộ với sa bàn 3D",
+  "scope": "asset-workspace/demo-web/public/entities3d.js, world3d.js, app.js, index.html, sw.js, project/STATUS.md",
+  "accept": "Xây dựng mô hình 3D-Pixelized có khớp động cho Người thường (đa trang phục/tóc, bước chân vung tay), Long Tộc (sừng, cánh vỗ, đuôi vẫy, 3 hệ màu), Thanh Long Phương Đông (12 đốt thân uốn sóng sin thực + sừng/râu/vây) và Rồng Lửa Phương Tây (cánh 2 khớp vỗ mượt, hàm gầm phun hạt lửa + PointLight, đuôi 4 đốt), toàn bộ đổ bóng 3D thời gian thực khớp ánh sáng ngày/đêm, có nút chuyển đổi 3D-Pixelized / 2D Sprite gốc, soi cận cảnh Chrome WebGL2 nhiều góc xoay 0 lỗi, unittest PASS",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tạo hệ nhân vật Người, Long Tộc và 2 loài Rồng dạng 3D-Pixelized có khớp động đồng bộ với sa bàn 3D",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Thiết kế và viết mô-đun entities3d.js với bộ dựng hình khối voxel và hoạt ảnh khớp động 60fps",
+      "reason": "",
+      "changes": {},
+      "seq": 148,
+      "at": "2026-12-18T15:02:58+07:00",
+      "agent": "Antigravity (Gemini)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/demo-web/public/entities3d.js": "29a664c0cc8dd1294080baf55d075a793e872e87e6ac72a9ade9768631cf5a19",
+        "asset-workspace/demo-web/public/world3d.js": "0f120349076b3dd1627a273b5dae2b6a55db08d9d6eea78287c63d5b7d3767a7",
+        "asset-workspace/demo-web/public/app.js": "251df36bf806c6783875ee9d77182abc098ee3b1c44de71620628de3114e96b4",
+        "asset-workspace/demo-web/public/index.html": "ecce8bf0c3577306cd077bee8004490f5f45beba10f7dd3e4d4364749f5704a8",
+        "asset-workspace/demo-web/public/sw.js": "7780dc7bc99728af7310f2cf09628101afd27bf0a45631398b84a99a9808d713",
+        "project/STATUS.md": "641db84a5738d122e91bbfc3957e6af078f234bfb1900d854c3d082baa1dc6ee"
+      },
+      "reason": "",
+      "summary": "Xây dựng hoàn chỉnh hệ nhân vật & sinh vật 3D-Pixelized có khớp động đồng bộ 100% phong cách và ánh sáng/bóng đổ với Sa bàn 3D-Pixelized: (1) Tạo mới mô-đun asset-workspace/demo-web/public/entities3d.js dựng hình khối voxel nguyên tác cho 4 loài (đều hướng tiến +Z và đổ bóng Mặt Trời 3D thật): Người thường (chr001 — 6 bảng màu trang phục, 4 kiểu tóc 3D, tay cầm đạo cụ theo vai trò búa/lúa/giáo, khớp bước chân vung tay nhún người), Long Tộc (chr002 — 3 hệ màu Hỏa/Mộc/Băng + Hắc, sừng cong kép, mắt phát sáng, cánh rồng vỗ mạnh khi bay, đuôi 2 đốt vẫy), Thanh Long Phương Đông (crt003 — 12 đốt thân uốn sóng sin dọc quỹ đạo bay thật bằng ring-buffer lịch sử vị trí, sừng hươu vàng, râu vàng, bờm đỏ, 4 chân vuốt, đuôi lửa + ngọc linh khí phát sáng bay trước mũi + đám mây tinh linh) và Rồng Lửa Phương Tây (crt004 — thân cơ bắp vảy đỏ bụng vàng, cánh 2 khớp vỗ có độ trễ mép cánh tự nhiên, 4 chân co khi bay, đuôi 4 đốt mũi tên, cổ/hàm bản lề há miệng gầm phun 12 hạt lửa 3D phát sáng kèm PointLight cam chiếu sáng sân/tường về đêm); (2) Tích hợp vào world3d.js (mặc định chế độ 3D-Pixelized, cập nhật pickEntityAtScreen & followRing) cùng nút chuyển đổi trực tiếp '3D-Pixelized (Mới)' / '2D Sprite gốc' trong thanh bên (index.html, app.js v22, sw.js v22); (3) Cập nhật project/STATUS.md và khởi động lại vlw-asset-demo.service. Không chạm assets/ game hay vulivingworld.service (8795), không commit/push Git.",
+      "test": "Chụp và soi mắt trực tiếp 5 màn hình Chrome headless WebGL2 (toàn cảnh làng cảng, cận cảnh Rồng Lửa gầm phun lửa, cận cảnh Thanh Long 12 đốt + ngọc linh khí, cận cảnh cư dân & Long Tộc đi dạo trên đường đá zoom 2.4x, và Đêm trăng Rồng phun lửa chiếu sáng tường thành): toàn bộ 28 sinh thể 3D-Pixelized hiển thị đồng bộ ánh sáng/bóng đổ 3D thật, 0 lỗi console/page/HTTP, overflow_x=false; unittest 17/17 OK (4.011s); git diff --check sạch.",
+      "risk": "Chưa đo FPS thực tế trên GPU phần cứng PC/điện thoại (Chrome headless chạy SwiftShader CPU đạt ~10-11fps); tab cũ cần nhấn Ctrl+Shift+R để nạp Service Worker v22.",
+      "rollback": "Xóa asset-workspace/demo-web/public/entities3d.js, hoàn tác world3d.js, app.js, index.html, sw.js, project/STATUS.md và khởi động lại vlw-asset-demo.service.",
+      "next": "Chủ dự án mở http://127.0.0.1:8794/ (Ctrl+Shift+R), zoom cận cảnh và xoay 360 độ quanh cư dân, Long Tộc, Thanh Long và Rồng Lửa, thử bấm nút Đêm trăng và so sánh trực tiếp giữa '3D-Pixelized (Mới)' với '2D Sprite gốc'.",
+      "seq": 149,
+      "at": "2026-12-18T15:07:54+07:00",
+      "agent": "Antigravity (Gemini)"
+    }
+  ]
+}

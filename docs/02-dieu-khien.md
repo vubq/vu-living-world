@@ -4,7 +4,7 @@
 
 **Luật áp dụng** — L01, L03, L04, L06, L09–L12. Bố cục, thao tác và các mức ủy quyền bên dưới là đề xuất cho máy tính cá nhân.
 
-## 1. Mười phút đầu tại Bến Lau
+## 1. Mười phút đầu tại điểm khởi đầu ngẫu nhiên
 
 Mười phút thực dưới đây tương ứng hai ngày rưỡi trong game. Nhóm mười hai người dừng bên một bãi bồi. Màn hình mở ở thời điểm có thể quan sát ngay. Bảng phe cho biết kho đủ sáu ngày và một trận mưa lớn có thể làm ngập bãi. Hai người đã tìm củi, vài người tìm thức ăn và người khác dựng chỗ trú. Không cần lần lượt chọn từng người để khởi động làng.
 
@@ -72,7 +72,7 @@ Thời gian vẫn trôi khi mở menu, xem dự kiến hoặc soạn hàng lện
 
 Ví dụ phản hồi tốt khi có trở ngại:
 
-> **Cầu Bến Lau đang chờ 6 gỗ.** Kho có 10, trong đó 8 đã dành cho nhà trú trước mùa mưa. Có thể chờ chuyến bè vào ngày mai hoặc điều chỉnh phần gỗ dành cho nhà trú.
+> **Cầu gỗ đang chờ 6 gỗ.** Kho có 10, trong đó 8 đã dành cho nhà trú trước mùa mưa. Có thể chờ chuyến bè vào ngày mai hoặc điều chỉnh phần gỗ dành cho nhà trú.
 
 ## 5. Giao quyền mà không chặn trò chơi
 
@@ -86,7 +86,7 @@ Mặc định mọi lĩnh vực tự quản. Bạn có thể thay riêng ở c�
 
 Một lần kéo chọn đơn vị không làm đổi mức ủy quyền. Một lần giao lệnh không bật chế độ thủ công vĩnh viễn. Nút **Trả hết về tự quản** liệt kê việc sẽ được bàn giao trước khi xác nhận.
 
-Mỗi chính sách nên có phạm vi, thời hạn, ưu tiên và điều kiện kết thúc. Ví dụ “Bến Lau dự trữ đủ 15 ngày trước khi xuất lương, áp dụng đến hết mùa mưa”. Nếu mục tiêu xung đột, cho biết chính sách nào đang ràng buộc và cho sửa ngay tại đó.
+Mỗi chính sách nên có phạm vi, thời hạn, ưu tiên và điều kiện kết thúc. Ví dụ “Khu định cư dự trữ đủ 15 ngày trước khi xuất lương, áp dụng đến hết mùa mưa”. Nếu mục tiêu xung đột, cho biết chính sách nào đang ràng buộc và cho sửa ngay tại đó.
 
 ## 6. Màn hình chính và mức thu phóng
 
@@ -99,6 +99,8 @@ Mỗi chính sách nên có phạm vi, thời hạn, ưu tiên và điều kiệ
 | Dải dưới | Lệnh phù hợp và tin theo mức quan trọng | Xem bước ngoặt, duyệt đề nghị, mở nguyên nhân |
 
 Phóng gần để xem cá thể và công trình. Tầm làng hiển thị kho, nơi thiếu lao động và đường vận chuyển. Tầm vùng hiển thị các đoàn, ranh giới đã biết và quan hệ. Giữ đối tượng đang chọn khi đổi tỷ lệ. Dùng ký hiệu kèm chữ cho cảnh báo, không dựa riêng vào màu.
+
+**Chuẩn giao diện pixel toàn diện (PC và Mobile):** Toàn bộ khung bảng điều khiển, hộp thoại, nút lệnh, thanh tài nguyên, biểu tượng, con trỏ chuột và **font chữ tiếng Việt** đều là **tài nguyên pixel art đồng bộ** (khung 9-slice sắc cạnh, phóng đại Nearest-Neighbor, font pixel tiếng Việt đủ 6 thanh điệu và dấu mũ không dính chữ). Lớp bố cục HUD thích ứng linh hoạt theo kích thước màn hình để hiển thị rõ nét, không cắt chữ hay chồng chữ trên cả PC lẫn điện thoại màn dọc. Khi nhân vật hoặc đội quân đi khuất sau mái nhà, tường thành hay rừng rậm, hiển thị bóng X-Ray dạng caro theo màu phe để người chơi luôn chọn và chỉ huy chính xác.
 
 ## 7. Theo dõi khi thế giới chạy liên tục
 

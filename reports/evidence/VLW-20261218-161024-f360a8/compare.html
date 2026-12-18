@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VuLivingWorld · Sa bàn v27</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto;padding:clamp(14px,4vw,46px) 16px;max-width:1120px;background:#12191e;color:#faf3df;font:16px/1.5 system-ui,sans-serif}
+h1 {font-size:clamp(24px,4vw,38px);margin:4px 0 16px;letter-spacing:-.04em}
+small {color:#f1b669;letter-spacing:.16em;font-weight:700}
+nav,.ends {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ends {justify-content:space-between;margin-top:16px;font-size:14px}
+button,a {color:inherit;border:1px solid #53636b;padding:8px 13px;border-radius:8px;background:#202d34;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+button[aria-pressed=true],button:hover,a:hover {background:#ffe1a5;color:#2c241b}
+#stage {position:relative;--split:50%;background:#34444d;margin-top:6px;border-radius:10px;overflow:hidden}
+img {width:100%;display:block;image-rendering:pixelated}
+#old {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#stage:after {content:"";position:absolute;left:var(--split);inset-block:0;width:2px;background:#ffdda1;pointer-events:none}
+#slider {width:100%;accent-color:#ffca77;margin:0;height:38px;cursor:ew-resize}
+p {color:#bbcad1;margin:4px 0 22px}
+#stage {touch-action:pan-y;cursor:ew-resize}
+#stage:before {content:"↔";position:absolute;top:50%;left:clamp(18px,var(--split),calc(100% - 18px));transform:translate(-50%,-50%);width:34px;line-height:34px;text-align:center;border-radius:50%;background:#ffdda1;color:#142529;z-index:1;pointer-events:none}
+@media(max-width:600px){nav button,nav a{padding:6px 8px;font-size:13px}nav{gap:5px}}
+</style>
+<small>VULIVINGWORLD &nbsp; / &nbsp; 3D PIXEL ART</small>
+<h1>Dáng người và bước đi</h1>
+<nav aria-label="Góc nhìn"></nav>
+<div class="ends"><b>Trước · v26</b><b>Sau · v27</b></div>
+<div id="stage"><img id="fresh" alt=""><img id="old" alt=""></div>
+<input id="slider" type="range" min="0" max="100" value="50" aria-label="Phần trăm bản cũ bên trái">
+<p>Kéo thanh trượt về trái để xem toàn bộ bản mới. Mỗi cặp ảnh dùng cùng góc máy và tỉ lệ. Ảnh trong làng dùng mức 1×. Các mẫu nhân vật có ánh sáng riêng để xem hình khối.</p>
+<nav aria-label="Video"><a href="models.mp4">▶ Xem dáng đi 360° · v27 · 9,6 giây</a></nav>
+<script>
+const slider=document.querySelector('#slider'),stage=document.querySelector('#stage');
+slider.oninput=()=>stage.style.setProperty('--split',slider.value+'%');
+function drag(e){
+  const r=stage.getBoundingClientRect();
+  slider.value=(e.clientX-r.left)*100/r.width;
+  slider.oninput();
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId); drag(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)};
+stage.ondragstart=()=>false;
+const nav=document.querySelector('nav');
+for(const [key,label] of Object.entries({people:'Chính diện',side:'Góc nghiêng',step:'Bước đi',above:'Từ trên',back:'Sau lưng',house:'Khu dân cư',close:'Cận cảnh',village:'Toàn cảnh'})){
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>{
+    for(const tab of nav.children)tab.setAttribute('aria-pressed',tab===b);
+    const scene=['house','village','close'].includes(key);
+    for(const original of [true,false]){
+      const img=document.querySelector(original?'#old':'#fresh');
+      img.src=scene?(key==='close'?'people':key)+(original?'-base.png':'-new.png'):(original?'old-':'new-')+key+'.png';
+      img.alt=label+(original?' trước chỉnh sửa':' sau chỉnh sửa');
+    }
+  };
+  nav.append(b);
+}
+nav.firstChild.click();
+</script>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sinh vùng và lịch sử bản đồ"
+  short_description: "Sinh vùng và lịch sử bản đồ trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-world-regions để hỗ trợ công việc sau trong VuLivingWorld."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đồng hồ mô phỏng máy chủ"
+  short_description: "Đồng hồ mô phỏng máy chủ trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-simulation-clock để hỗ trợ công việc sau trong VuLivingWorld."

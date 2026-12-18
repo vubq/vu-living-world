@@ -1,0 +1,39 @@
+{
+  "id": "VLW-20261218-145438-27d6a7",
+  "title": "Sửa triệt để lỗi lật ngược sprite, lỗi méo/viền nhân vật 2D billboard trên sa bàn 3D-Pixelized",
+  "scope": "asset-workspace/demo-web/public/world3d.js, app.js, index.html, sw.js",
+  "accept": "Toàn bộ Người (chr001_v1), Long Tộc (chr002_v1), Thanh Long (crt003_v1) và Rồng Lửa (crt004_v1) hiển thị đúng chiều đứng thẳng 100%, giữ nguyên nét pixel nguyên bản y hệt trong Kho Asset (không tự thêm bo viền làm méo hình), đúng tỷ lệ và sắc nét qua soi ảnh phóng to thực tế",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Sửa triệt để lỗi lật ngược sprite, lỗi méo/viền nhân vật 2D billboard trên sa bàn 3D-Pixelized",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Soi phóng to trực tiếp nhân vật & rồng từ ảnh chụp thực tế và đọc lại mã UV/billboard trong world3d.js để tìm chính xác nguyên nhân",
+      "reason": "",
+      "changes": {},
+      "seq": 146,
+      "at": "2026-12-18T14:54:38+07:00",
+      "agent": "Antigravity (Gemini)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/demo-web/public/world3d.js": "48a13e33fbafad1a32aee5ad8211b65833ba59c5d492bc114c242a6e08e5726b",
+        "asset-workspace/demo-web/public/app.js": "8ce995d414e47a2da045dc48da19ec28b58f59e6e410ed429cbeb3283d94e6bd",
+        "asset-workspace/demo-web/public/index.html": "8d750ae95c5f62912661502e407605aefdc5badf8c7e10224425f382f9aba1ff",
+        "asset-workspace/demo-web/public/sw.js": "2447cfe1075975aeed9dc4b02463a62e0ffbc5801308194373fa2e924237afbb"
+      },
+      "reason": "",
+      "summary": "Sửa dứt điểm 2 lỗi hiển thị sinh thể 2D billboard trên Sa bàn 3D-Pixelized: (1) Sửa lỗi toàn bộ Người, Long Tộc, Thanh Long và Rồng Lửa bị lộn ngược — nguyên nhân gốc do app.js nạp ảnh bằng createImageBitmap() mà theo chuẩn WebGL, UNPACK_FLIP_Y_WEBGL (tex.flipY=true) bị bỏ qua với ImageBitmap nên v0=1-(row+1)*ch/ih lấy lộn ngược từ dưới lên; đã khóa cứng tex.flipY=false trong world3d.js và dùng phép chiếu UV nhất quán từ trên xuống (v0=row*ch/ih, localUv.y=1-vUv.y) chuẩn 100% cho cả ImageBitmap lẫn HTMLImageElement; (2) Gỡ bỏ hoàn toàn đoạn shader tự thêm bo viền đen nhân tạo (uAddOutline) và nới khung UV gây méo/đóng hộp đen cho chr001_v1 (8x8) và chr002_v1 (16x16), trả về 100% pixel gốc nguyên bản y hệt Kho Asset; (3) Nâng cache bản v21 (world3d.js?v=3, app.js?v=21, sw.js v21) và khởi động lại vlw-asset-demo.service.",
+      "test": "Soi ảnh phóng to thực tế Chrome headless WebGL2 (w3d_v3_zoom_verify.png và w3d_v3_day_full.png): Rồng Lửa, Thanh Long, Long Tộc (xanh/băng/hắc) và Người thường đều đứng thẳng đúng chiều 100%, giữ nguyên nét pixel nguyên bản không viền đen nhân tạo; 0 lỗi console/page/HTTP; unittest 17/17 OK (3.960s); git diff --check sạch.",
+      "risk": "Tab trình duyệt đang mở cần tải lại trang (Ctrl+Shift+R) để nạp Service Worker v21 thay bản v20 cũ.",
+      "rollback": "Hoàn tác 4 tệp world3d.js, app.js, index.html, sw.js về mốc trước và khởi động lại vlw-asset-demo.service.",
+      "next": "Chủ dự án nhấn Ctrl+Shift+R tại http://127.0.0.1:8794/ để xác nhận toàn bộ nhân vật & rồng đã đứng thẳng đúng chiều và giữ nguyên nét pixel gốc.",
+      "seq": 147,
+      "at": "2026-12-18T14:57:28+07:00",
+      "agent": "Antigravity (Gemini)"
+    }
+  ]
+}

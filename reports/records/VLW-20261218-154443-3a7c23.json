@@ -1,0 +1,118 @@
+{
+  "id": "VLW-20261218-154443-3a7c23",
+  "title": "Chỉnh hình thể 3D và mối nối mô hình, giữ nguyên năm chế độ pixel",
+  "scope": "Sa bàn demo 8794, hình người, khớp, khối kiến trúc và chi tiết tạo dáng. Không thay điều khiển độ mịn, quy hoạch hay luật game.",
+  "accept": "So ảnh cùng camera, cùng độ mịn. Kiểm tra chuyển động, chế độ pixel, tải 1.000 và 100.000 cư dân.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Chỉnh hình thể 3D và mối nối mô hình, giữ nguyên năm chế độ pixel",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đối chiếu hình học v24.2, giữ bản gốc để đo và so ảnh.",
+      "reason": "",
+      "changes": {},
+      "seq": 164,
+      "at": "2026-12-18T15:44:43+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {},
+      "reason": "",
+      "summary": "Chủ dự án xác định chỉ quan tâm thiết kế. Bỏ tiêu chí tải dân số, giữ nguyên năm mức pixel. Đã sao lưu v24.2 và soi mã. Cánh rồng là các thanh hộp, đuôi góc cạnh, nắm tay và giày rời theo khối, cửa nhà thấp hơn người.",
+      "test": "HTTP 8794 và hồ sơ trước xác nhận v24.2. Đã có lần chạy đối chứng demo-crowd.py bản cũ trước khi nhận chỉ dẫn mới, không so tốc độ tiếp. Chuẩn bị zero-copy 3a7c23. Playwright lưu gốc tạm. Ghi mốc lần đầu thiếu --no-files, đã bổ sung.",
+      "risk": "Cần soi mô hình khi xoay và kiểm tra khớp động.",
+      "rollback": "Chưa sửa nguồn. Có .vlw-backup/3a7c23-v24.2.tar.gz.",
+      "next": "Dựng tiết diện theo trục, tạo dáng liền và kiểm tra hình trực quan.",
+      "seq": 165,
+      "at": "2026-12-18T15:45:58+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "70c943e706d2a10ae2225d8bb20eff44742e957c37ae99630af6015809c3596c",
+        "asset-workspace/demo-web/public/entities3d.js": "f001e75e7c074f0c5df8d3418dfe590930e2275192fa98b8021bd96a11183c13",
+        "asset-workspace/demo-web/public/forms.js": "7d43d6f70ed49805ae128b647830d8a18c73fbd533f90a29a3e36634c87574cd",
+        "asset-workspace/demo-web/public/index.html": "b555a2d558addd259ec2d1b519303bb914064114978762016767c25c759304d0",
+        "asset-workspace/demo-web/public/sw.js": "11a7899aed875d269972f7a8098d5272b938efc4577ada108973faa56be806ca",
+        "asset-workspace/demo-web/public/world3d.js": "98ef06ce0ef027613026d7748c4310da2c501a7aeb663d18687120b958ef03e0"
+      },
+      "reason": "",
+      "summary": "Thêm tiết diện ngang và dọc cho hình thuôn trong forms.js, đổi mô hình chr001 có gối, khuỷu, ủng, đai, tóc và đạo cụ theo nghề. Cập nhật chuỗi tải v25. Không đổi chọn độ mịn.",
+      "test": "node --test tests/unit/demo-motion.mjs 5/5. Playwright xem chính diện và ngang cùng ánh sáng, thấy cẳng tay ló qua tay áo và giáo khuất.",
+      "risk": "Chưa kiểm tra khớp sau cùng. Không restart.",
+      "rollback": "So và phục hồi riêng 6 tệp từ .vlw-backup/3a7c23-v24.2.tar.gz.",
+      "next": "Sửa chỗ giao, làm lại Long Tộc và rồng với khớp cánh liền.",
+      "seq": 166,
+      "at": "2026-12-18T15:47:01+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/entities3d.js": "9657dc8de6706b9f92d03efa878666f52ecb12db5714f39e83583b257f22ab9c"
+      },
+      "reason": "",
+      "summary": "Sửa giao cổ tay áo và góc giáo. Dựng lại Long Tộc với chân móng, vảy bụng, sừng, màng cánh gập về sau. Rồng lửa có màng cánh uốn liền trục, ngực và đuôi thuôn, chân có gót. Thanh Long có râu, bờm, gạc phân nhánh và chùm đuôi thay hộp.",
+      "test": "Playwright soi góc chéo, ngang khớp chân và cánh. node --test tests/unit/demo-motion.mjs 5/5 gồm 12 đốt ở 15, 60, 120 Hz.",
+      "risk": "Chưa soi cánh khi gập cực đại và đưa ảnh cuối vào báo cáo.",
+      "rollback": "Dùng riêng entities3d.js trong bản sao lưu cùng phiên, đồng bộ URL module.",
+      "next": "Sửa tỉ lệ kiến trúc, kiểm tra liền khớp và so trước sau.",
+      "seq": 167,
+      "at": "2026-12-18T15:49:07+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/world3d.js": "65cec38964c5ac1c359865112a78e3af93ae6399e833dbaecd0789c5c4531eed"
+      },
+      "reason": "",
+      "summary": "Nâng khuôn cửa và mái, thêm mái hiên có giằng, vòm, móng vát, cửa sổ, mặt đèn, lan can hải đăng, chân tháp, cờ và thùng rèn. Giữ nguyên bố trí. Tạo clip quay mẫu tạm.",
+      "test": "Playwright xem làng và cảng 1×. Lần nạp mẫu cũ thiếu alongX vì lẫn world3d mới với forms cũ trong trang thử, đã nạp lại cùng bộ v24.2. Ảnh kiểm tra phim ban đầu chưa ghi xong, sau khi mã hóa ffprobe xác nhận 1088×500, 450 khung, 15 giây, xem 12 khung đại diện.",
+      "risk": "Chưa kiểm tra tất cả chế độ qua UI. Hình khối chỉ đổi mô hình chi tiết.",
+      "rollback": "Phục hồi world3d.js cùng URL bản sao lưu của nhiệm vụ.",
+      "next": "Viết kiểm thử tiết diện và khớp, trang so sánh, kiểm tra năm chế độ, chốt.",
+      "seq": 168,
+      "at": "2026-12-18T15:51:39+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "99882fdb54c533b2244c598f06225d0ab04172a7f0e52f0e9d68f69898e3559d",
+        "asset-workspace/demo-web/public/index.html": "cdbcb3ad0ff080204e538ffc5fe87190a5d55604ebec8dd5dae7607e41bc7882",
+        "asset-workspace/demo-web/public/sw.js": "f60b347f347ef4aa3da1f3b73e7e91729ef8ffd5131e23af8c0d66103954f7e9",
+        "asset-workspace/demo-web/public/world3d.js": "3a3def02c6e0f2dc8238ebc55a2a6a0b563abc1035199da83b127f238f8d27f4",
+        "tests/unit/demo-forms.mjs": "d90d29e74d8552ec17cb6f29fc850d79460bf652f81a29505b0d9464a4546dd9",
+        "reports/evidence/VLW-20261218-154443-3a7c23/compare.html": "3bd9c9bc3678adaa49b70fb54ac371913d53a6eb2a91d76c8a327b2711126ff3",
+        "reports/evidence/VLW-20261218-154443-3a7c23/house-base.png": "890212f4d6dfbba3e0388ce9ed9171816a076233262449d468b6913904cbfa54",
+        "reports/evidence/VLW-20261218-154443-3a7c23/house-new.png": "8694046076a067669530cbd505c907f1b467f63323ca200f1bf5260b7b47ddfc",
+        "reports/evidence/VLW-20261218-154443-3a7c23/models.mp4": "40044478bad8ff92ec2429643a56a68e323b5cf72a21acd24130ffffa7640462",
+        "reports/evidence/VLW-20261218-154443-3a7c23/new-fire.png": "eb64709398f6a3851cb6227ece0c2d1f86f722c8a29d97fd6677430a0bd127ef",
+        "reports/evidence/VLW-20261218-154443-3a7c23/new-jade.png": "d5db7bd9f9c1bfe81743cb37f6f12f7169947abf0f1f0ef4962ec655276a3853",
+        "reports/evidence/VLW-20261218-154443-3a7c23/new-people.png": "9ead7c30e5146b50a6594d26862e3cb3f178796de1831d82060ad661558fa1fe",
+        "reports/evidence/VLW-20261218-154443-3a7c23/new-side.png": "3f7640b09d66a4d805e1e681ad19883d2095382f60b5a12bc0420d6b6bb65b52",
+        "reports/evidence/VLW-20261218-154443-3a7c23/old-fire.png": "3614b532e6f48709cf37ca3fde44a25d5494a72dc16a94dd49e85fa3953e455c",
+        "reports/evidence/VLW-20261218-154443-3a7c23/old-jade.png": "029be5e9e1d5a78dc58ad6eda463254ab6d94d0ad074c26f77551c9cc543ebfa",
+        "reports/evidence/VLW-20261218-154443-3a7c23/old-people.png": "ca3c2b90f176e05d81c3afb15e7890754ed6c8bb5ab91790835d7789f849dc39",
+        "reports/evidence/VLW-20261218-154443-3a7c23/old-side.png": "8c04c1abb16c5faeda3bac6222b6d4986228fc262f372f01eaba8895db3a9b70",
+        "reports/evidence/VLW-20261218-154443-3a7c23/village-base.png": "24d768e144870f896ad34160ee758c2874ebede469444418ae0d0ec20e1725fe",
+        "reports/evidence/VLW-20261218-154443-3a7c23/village-new.png": "2218a746eb39a7cb11e3e2b662c5a3b6bd1e4e88c1700c346074e6e436781dd3",
+        "project/STATUS.md": "a9b0a6133d60e6a25a48f4db6eec45ef05421b95e8230cfea273a1afdbe9bf1d"
+      },
+      "reason": "",
+      "summary": "Chốt thiết kế demo v25.1 tại 8794/#world trên master cd6637d. Tăng phiên bản URL tránh cache bản trung gian. Lưu 6 cặp ảnh cùng camera, compare.html kéo so sánh và models.mp4 xem mẫu xoay trong reports/evidence/VLW-20261218-154443-3a7c23. Cập nhật STATUS và kiểm thử hình học. Không đổi 5 chế độ pixel hay quy hoạch, không tạo asset ảnh, không triển khai hoặc khởi động lại.",
+      "test": "Playwright Chrome thử 1× 1088×574, 2× 544×287, 3× 362×191, 4× 272×143, Tự động 544×287 khi nhìn rộng. Chuyển 2D và 3D, theo dõi sinh thể, xem 6 cặp và kéo thanh ở 1440/390 px không tràn, không lỗi. curl/cmp 6 tệp khớp. node --check, node --test tests/unit/demo-forms.mjs tests/unit/demo-motion.mjs 8/8, unittest 17/17 đạt. git diff --check sạch. Dọn zero-copy.",
+      "risk": "Ảnh và phim mẫu dùng ánh sáng riêng để soi hình, góc làng dùng seed 202617 ở 1×. Chưa duyệt mọi góc và phối đồ. Mẫu giản lược cũ giữ nguyên, không đánh giá hiệu năng theo chỉ dẫn mới.",
+      "rollback": "Đối chiếu 6 tệp public với .vlw-backup/3a7c23-v24.2.tar.gz, phục hồi đúng tệp đã chỉnh và phần STATUS, bỏ bài thử mới nếu cần. Giữ lịch sử.",
+      "next": "Đủ tiêu chí thiết kế đã điều chỉnh. Dùng compare.html và models.mp4 để chủ dự án duyệt dáng ở các hướng.",
+      "seq": 169,
+      "at": "2026-12-18T15:52:36+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

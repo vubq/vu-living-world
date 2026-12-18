@@ -1,0 +1,48 @@
+{
+  "id": "VLW-20261217-093524-723efc",
+  "title": "Gỡ toàn bộ địa danh và tên riêng cố định khỏi bộ tài liệu thiết kế",
+  "scope": "README.md, docs/{01,02,05,06,08,09,10,12}-*.md, data/scenarios/README.md, project/BACKLOG.md, VuLivingWorld.html, VuLivingWorld.pdf",
+  "accept": "Không còn địa danh hay tên riêng giả định cố định (Bến Lau, Thanh Hà, Thanh Vân, Thanh Khê, Lâm An, Arven...) trong toàn bộ tài liệu đang dùng; ghi rõ quy tắc không ấn định tên riêng vì thế giới mở bắt đầu ngẫu nhiên; đồng bộ VuLivingWorld.html & VuLivingWorld.pdf, 0 lỗi liên kết, unittest 17/17 PASS và task.py check --strict đạt",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Gỡ toàn bộ địa danh và tên riêng cố định khỏi bộ tài liệu thiết kế",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Cập nhật 11 tệp Markdown, dựng lại VuLivingWorld.html và VuLivingWorld.pdf, kiểm tra sạch tên riêng và kiểm thử hồi quy",
+      "reason": "",
+      "changes": {},
+      "seq": 90,
+      "at": "2026-12-17T09:35:24+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "README.md": "8d48e61e12f0a51ff3b8f40ff1b17b5963e8df089fcd7b39f3fb8a9b07c8c9f2",
+        "VuLivingWorld.html": "8408cb053ba47fa293601cedad4c51982803c6d42f4ca1af878d92ad689f3e0d",
+        "VuLivingWorld.pdf": "364efe2aab70463a1e1cbde1ad24e3cf6e1822650f3f2c20e34907646ff750fa",
+        "data/scenarios/README.md": "df89c63fe3b2aabaa025799e94164e76f3c8cfac047d8015a0964011008c2739",
+        "docs/01-luot-choi.md": "a66b51d7f031889ca3a0435b6144c8ad2f14a5f871f74234cfaec7d3aa88c78a",
+        "docs/02-dieu-khien.md": "16e33797f95a22059fde34fd8d6c5e1428701319ae907a9830e4fa5d32d41ded",
+        "docs/05-mo-phong.md": "a75a59b0921664110e0971c20b06f86d9a8ba84c427822c40e53eb7425c69b0a",
+        "docs/06-phat-trien.md": "95f0933664c958dcd70dc18c4d581ce3b42587f89053c89bf8c3680a4607b1de",
+        "docs/08-lo-trinh-va-kiem-thu.md": "85d5abb45abd9a66dc54f1066819c20c1f65170e93b2f3408028a84e1967fbfa",
+        "docs/09-tinh-nang-va-cau-chuyen.md": "071e2be1b190538b2eee4eb0c2d8a4d70c44fa0c8e03f6f9bfccf673f550348a",
+        "docs/10-tuy-chinh-va-vi-du.md": "cab72e9809ded900eba8f1e33238f2189bc5c679183e3272bcdf1c20c12352e8",
+        "docs/12-thoi-gian-va-may-chu.md": "644686eeaeae81bec68a2f61e56948b7091b35197109d114d9a325c547156310",
+        "project/BACKLOG.md": "0c99a093301080b5c049a56215891550d278a06bd26e3fb2dedddc5873f5dc40"
+      },
+      "reason": "",
+      "summary": "Đã gỡ sạch toàn bộ địa danh và tên riêng giả định cố định khỏi 11 tệp tài liệu thiết kế đang dùng (Bến Lau tại README.md, docs/{01,02,05,06,08,12}, data/scenarios/README.md, project/BACKLOG.md; đèo Bắc, Nhẫn Ngọc Thanh Hà, Lâm An, Đế quốc Thanh Hà, Thanh Khê, Arven tại docs/09-tinh-nang-va-cau-chuyen.md; Thanh Vân tại docs/10-tuy-chinh-va-vi-du.md) và ghi rõ quy tắc tại README.md rằng tài liệu không ấn định địa danh, tên cộng đồng, nhân vật hay tên riêng cố định vì thế giới mở rộng vô hạn và bắt đầu từ điểm ngẫu nhiên. Đã dựng lại đồng bộ VuLivingWorld.html (14 texts, 149 anchors, 144 linked targets) và VuLivingWorld.pdf (71 trang A4). Giữ nguyên các báo cáo lịch sử trong reports/ và bản lưu archive/ theo quy tắc không viết lại lịch sử.",
+      "test": "grep toàn cây đang dùng trả 0 kết quả; build_handbook.py đạt (14 texts, 149 anchors, 144 linked targets); xuất VuLivingWorld.pdf (71 trang A4, 1.321.466 byte, pdftotext 0 tên riêng, có quy tắc mới); Playwright Chrome 1440x900 & 390x844 trên VuLivingWorld.html đạt 0 lỗi & overflow_x=False; unittest 17/17 OK; git diff --check 0 lỗi; task.py check --strict",
+      "risk": "Các báo cáo quá khứ trong reports/, CHANGELOG.md và archive/ vẫn giữ tên cũ làm dấu vết lịch sử (theo quy tắc không viết lại lịch sử); mọi tài liệu thiết kế và bản xuất HTML/PDF hiện hành đã sạch 100%.",
+      "rollback": "Khôi phục 13 tệp đã sửa từ git (hoặc revert mốc chỉnh sửa) và chạy lại build_handbook.py + in PDF.",
+      "next": "Sẵn sàng áp dụng nguyên tắc không gắn địa danh/tên riêng cố định cho toàn bộ kế hoạch tạo asset (Đợt 0–4) và chờ chủ dự án yêu cầu asset đầu tiên.",
+      "seq": 91,
+      "at": "2026-12-17T09:36:48+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

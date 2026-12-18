@@ -3,7 +3,9 @@
 <!-- development:start -->
 > **AI tiếp quản dự án** — Đọc [AGENTS.md](AGENTS.md) trước khi làm việc. Mở [bàn giao](CURRENT-WORK.md), [hiện trạng](project/STATUS.md), [bảng việc](project/BACKLOG.md), [sơ đồ thư mục](project/STRUCTURE.md) và [quy trình báo cáo](reports/README.md). Chạy `python3 tools/task.py status` tại thư mục gốc. Mỗi nhiệm vụ và thay đổi đều phải được ghi nhận. [Nhật ký](CHANGELOG.md)
 >
-> **Phạm vi phát triển** — [Một bản web đầy đủ trên PC và mobile](project/decisions/0003-web-pc-mobile.md), máy chủ chạy trên máy Ubuntu của chủ dự án.
+> **Phạm vi phát triển** — [Một bản web đầy đủ trên PC và mobile](project/decisions/0003-web-pc-mobile.md), máy chủ chạy trên máy Ubuntu của chủ dự án. Đồ họa chốt theo [HD-2D Nhẹ & tài nguyên pixel 100% toàn diện](project/decisions/0004-do-hoa-hd2d-nhe-va-tai-nguyen-pixel-toan-dien.md) (từ thế giới, công trình, hiệu ứng mùa/thời tiết đến khung UI và font tiếng Việt).
+>
+> **Công cụ phát triển** — [Skill dùng chung cho mọi AI](SKILLS.md) · [Kho tài nguyên chờ duyệt](asset-workspace/README.md)
 <!-- development:end -->
 
 **Tài liệu thiết kế trò chơi · Bản 1.2 · 15/12/2026**
@@ -55,12 +57,12 @@ Bạn dẫn dắt một nhóm người trong thế giới giả tưởng có th�
 
 - **Đã chốt** là mười hai quy tắc L01–L12. Khi diễn giải khác nhau, ưu tiên những quy tắc này.
 - **Định hướng nội dung** nằm trong 25 chương của GDD. Các chương mô tả thế giới dài hạn. Ví dụ ở chương 22, tiếp tục cùng người sống sót diễn ra trong lượt hiện tại. Gắn bó với cộng đồng mới diễn ra khi bắt đầu lượt mới.
-- **Đề xuất** là cách thực hiện trong các tài liệu 01–12 ngoài các luật đã chốt. Các con số minh họa ngoài luật, tên làng, công thức, tình huống và bố cục giao diện phục vụ thiết kế và thử nghiệm. Phiên bản 1.2 là phiên bản tài liệu.
+- **Đề xuất** là cách thực hiện trong các tài liệu 01–12 ngoài các luật đã chốt. Các con số minh họa ngoài luật, công thức, tình huống và bố cục giao diện phục vụ thiết kế và thử nghiệm. Tài liệu **không ấn định địa danh, tên cộng đồng, tên nhân vật hay bất kỳ tên riêng cố định nào** vì mỗi thế giới đều mở rộng vô hạn và bắt đầu từ một điểm ngẫu nhiên. Phiên bản 1.2 là phiên bản tài liệu.
 - **Cần thử** là các lựa chọn có thể làm thay đổi trải nghiệm. [Sổ quyết định ở cuối tài liệu 08](docs/08-lo-trinh-va-kiem-thu.md) ghi phương án ban đầu và cách đánh giá.
 
 ## Một tình huống xuyên suốt
 
-Làng Bến Lau có mười hai người. Mùa khô sắp tới, kho chỉ còn đủ ăn sáu ngày. Một người đi rừng kể rằng bên kia đèo có chợ phiên. Bạn cử ba người đi tìm chợ và để chín người còn lại tự xoay xở. Trên đường, đoàn phát hiện một nguồn nước gần phế tích. Có nên quay về báo tin, đổi hàng lấy lương hay ở lại khảo sát?
+Một cộng đồng khởi đầu ở điểm ngẫu nhiên có mười hai người. Mùa khô sắp tới, kho chỉ còn đủ ăn sáu ngày. Một người đi rừng kể rằng bên kia đèo có chợ phiên. Bạn cử ba người đi tìm chợ và để chín người còn lại tự xoay xở. Trên đường, đoàn phát hiện một nguồn nước gần phế tích. Có nên quay về báo tin, đổi hàng lấy lương hay ở lại khảo sát?
 
 Nếu bạn ngồi yên, hội đồng làng vẫn phải quyết định. Nếu làng mất nhưng đoàn còn sống, bạn vẫn chơi tiếp. Nếu bạn chọn chơi lại trong cùng thế giới, chính con đường đoàn từng đi có thể trở thành thương lộ của một phe do AI quản lý.
 

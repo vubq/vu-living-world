@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tái hiện lỗi theo luật chơi"
+  short_description: "Tái hiện lỗi theo luật chơi trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-regression để hỗ trợ công việc sau trong VuLivingWorld."

@@ -1,0 +1,37 @@
+{
+  "id": "VLW-20261218-154033-246137",
+  "title": "Đánh giá độ liền mạch của làng cảng 3D v24.2",
+  "scope": "Khảo sát trực quan bản demo và đối chiếu mã bố trí địa hình, công trình. Giữ nguyên game, demo và asset.",
+  "accept": "Nêu vị trí cụ thể bằng chứng từ nhiều góc máy, phân biệt lỗi ghép với cảm nhận mỹ thuật và xếp ưu tiên theo chi phí.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đánh giá độ liền mạch của làng cảng 3D v24.2",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Dùng zero-copy, xem v24.2 trực tiếp và đọc cách dựng làng.",
+      "reason": "",
+      "changes": {},
+      "seq": 162,
+      "at": "2026-12-18T15:40:33+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "reports/evidence/VLW-20261218-154033-246137/harbor.png": "e40d398a237283412b66684d772e2d9eca61ddc4536ab15b56e0b19146b8587c",
+        "reports/evidence/VLW-20261218-154033-246137/plan.png": "f3ef3a2a23417f425857c11af65133cec64f65955bac163af9a44a8cae465530"
+      },
+      "reason": "",
+      "summary": "Đánh giá v24.2, master cd6637d, giữ nguyên mã và asset. Đường nối tâm làng và bãi cát hình thành ở world-gen.js dòng 474–515 trước khi world3d.js dòng 1043–1155 chọn nhà, bỏ đoạn tường vướng và chọn bến. Bậc đại điện lệch lối đá, ruộng chen giữa bến và sân, cánh tường ngắn tách tháp. Bọt nước sáng lấn trọng tâm, đất dưới nhà ít dấu sử dụng.",
+      "test": "Playwright Chrome trên 8794/#world, seed 202617, quan sát 3 góc và lưu plan.png, harbor.png từ canvas. Đọc mảng bố trí ở trang thử riêng, đếm thành phần liên thông 4 hướng được hai cụm 2 và 7 ô. Từ ô đầu bến (21,3), (21,12), (13,6) tới ô C/D/K gần nhất theo khoảng cách Manhattan lần lượt 5, 5, 2. HTTP world3d.js khớp đĩa. Lần đọc canvas sau khi trình bày ra khung trống, chuyển sang đọc trong requestAnimationFrame và xem lại cả 2 ảnh. Dọn phiên zero-copy 246137.",
+      "risk": "Nhận xét mỹ thuật trên một bản đồ ngày. Khoảng cách ô không phải phép đo khả năng đi lại. Không đo lại tốc độ, không kiểm tra mọi chuyển động hay mọi hạt giống. Không triển khai.",
+      "rollback": "Không có thay đổi runtime cần hoàn tác. Giữ hai ảnh bằng chứng và lịch sử.",
+      "next": "Ưu tiên thiết kế lối từ bến tới sân, cửa đại điện và ngõ nhà. Kết thúc tường ở cổng, tháp hoặc bờ. Thử vệt đất và bóng chân tĩnh trên cùng góc trước khi tăng chi tiết mô hình.",
+      "seq": 163,
+      "at": "2026-12-18T15:41:38+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

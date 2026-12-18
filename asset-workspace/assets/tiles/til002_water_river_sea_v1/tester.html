@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233180a4'/%3E%3Crect x='2' y='6' width='12' height='2' fill='%23a5ebe3'/%3E%3C/svg%3E" />
+  <title>til002 v2.0 Dual-Grid · Nước Sông, Hồ & Biển động 4 khung</title>
+  <style>
+    :root { --bg:#121922; --panel:#1a232f; --ink:#e9eff5; --muted:#97a9bc; --acc:#45a4b5; --border:#2d3c4e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; min-height:100vh; }
+    header { padding:12px 18px; border-bottom:1px solid var(--border); background:var(--panel); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    header h1 { margin:0; font-size:15px; }
+    header p { margin:2px 0 0; font-size:12px; color:var(--muted); }
+    main { flex:1; display:grid; grid-template-columns:1fr 300px; gap:14px; padding:14px; max-width:1280px; width:100%; margin:0 auto; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+    .stage { background:#0e151d; border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; overflow:auto; }
+    canvas { image-rendering:pixelated; cursor:crosshair; touch-action:none; border-radius:6px; max-width:100%; height:auto; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:12px; }
+    .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px; font-weight:700; }
+    .row { display:flex; flex-wrap:wrap; gap:6px; }
+    button { background:#243140; color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+    button.active { background:var(--acc); color:#0b1a20; border-color:#7fd4df; font-weight:700; }
+    .hud { margin-top:8px; font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>til002_water_river_sea_v1 · Dual-Grid v2.0 (64 ô × 4 khung sóng)</h1>
+      <p>Sông tự xoay hướng + Bọt sóng ven bờ đa nền α ôm khít Cỏ/Cát/Thảo nguyên + Băng mùa Đông</p>
+    </div>
+    <div class="row" id="modeBtns"></div>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="cv" width="672" height="384"></canvas>
+      <div class="hud" id="hud">Đang nạp...</div>
+    </div>
+    <aside class="panel">
+      <div><div class="lbl">Mùa (4 biến thể · Đông có băng)</div><div class="row" id="seasonBtns"></div></div>
+      <div><div class="lbl">Cọ vẽ sông, biển & bờ Dual-Grid</div><div class="row" id="brushBtns"></div></div>
+      <div><div class="lbl">Tùy chọn</div>
+        <div class="row">
+          <button id="playBtn" class="active" type="button">Đang chạy sóng</button>
+          <button id="resetBtn" type="button">↺ Đặt lại</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+<script>
+const TILE = 16, COLS = 8, MW = 14, MH = 8, FW = 128;
+const SEASONS = {
+  summer: { label: "Hạ (Mặc định)", w: "./til002_water_river_sea_sheet.png", l: "../til001_plains_grass_savanna_v1/til001_plains_grass_savanna_sheet.png" },
+  spring: { label: "Xuân", w: "./variants/til002_water_river_sea_var_spring_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_spring_sheet.png" },
+  autumn: { label: "Thu", w: "./variants/til002_water_river_sea_var_autumn_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_autumn_sheet.png" },
+  winter: { label: "Đông (Băng)", w: "./variants/til002_water_river_sea_var_winter_sheet.png", l: "../til001_plains_grass_savanna_v1/variants/til001_plains_grass_savanna_var_winter_sheet.png" },
+};
+const DEF = [
+  "GGGGGRRGGSSSSS","GGGGRRQGGGSSSS","GGGGGRGGGGGGSS","GGGAAALLGGGGGG",
+  "GGAAALLLLLAAGG","GGALLLGLLLLLAG","GLLLLLOOOLLLLG","LLLOOOOOOOOLLL",
+];
+const PRIO = { O: 0, L: 1, R: 1, Q: 1, A: 2, S: 3, G: 4 };
+const WATER = new Set(["O","L","R","Q"]);
+const BRUSHES = [["L","Nước cạn"],["O","Biển sâu"],["R","Sông chảy"],["Q","Ghềnh"],["G","Cỏ bờ"],["A","Bãi cát"],["S","Thảo nguyên"]];
+let season = "summer", mode = "map", brush = "R", playing = true, painting = false, wFrame = 0, acc = 0, lastTs = 0;
+let grid = DEF.map(r => r.split(""));
+const imgs = {};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function hhash(x, y) {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + 1442695041) >>> 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+  return (n ^ (n >>> 16)) >>> 0;
+}
+const cAt = (x, y) => grid[Math.max(0, Math.min(MH - 1, y))][Math.max(0, Math.min(MW - 1, x))];
+function loadImg(url) {
+  if (imgs[url]) return;
+  const im = new Image(); im.onload = () => { imgs[url] = im; }; im.src = url;
+}
+function loadSeason(k) { loadImg(SEASONS[k].w); loadImg(SEASONS[k].l); }
+
+function render(ts) {
+  requestAnimationFrame(render);
+  const dt = lastTs ? Math.min(64, ts - lastTs) : 16; lastTs = ts;
+  if (playing) { acc += dt; while (acc >= 260) { acc -= 260; wFrame = (wFrame + 1) % 4; } }
+  const wImg = imgs[SEASONS[season].w], lImg = imgs[SEASONS[season].l];
+  if (!wImg) return;
+  const fOff = wFrame * FW;
+  if (mode === "atlas") {
+    cv.width = FW * 4; cv.height = 128 * 4;
+    ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(wImg, fOff, 0, FW, 128, 0, 0, cv.width, cv.height);
+    document.getElementById("hud").textContent = `Atlas nước Dual-Grid 8×8 · sóng ${wFrame + 1}/4 · mùa: ${season}`;
+    return;
+  }
+  const S = 3;
+  cv.width = MW * TILE * S; cv.height = MH * TILE * S;
+  ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height);
+  const drawT = (im, tid, tx, ty, xo=0) => im && ctx.drawImage(im, xo+(tid%COLS)*TILE, Math.floor(tid/COLS)*TILE, TILE, TILE, tx*TILE*S, ty*TILE*S, TILE*S, TILE*S);
+  const dd = (im, tid, gx, gy, xo=0) => im && ctx.drawImage(im, xo+(tid%COLS)*TILE, Math.floor(tid/COLS)*TILE, TILE, TILE, (gx*TILE-8)*S, (gy*TILE-8)*S, TILE*S, TILE*S);
+
+  for (let y=0;y<MH;y++) for (let x=0;x<MW;x++) { const h=hhash(x,y); drawT(wImg, h%9===0?15:4+h%2, x, y, fOff); }
+  for (let gy=0;gy<=MH;gy++) for (let gx=0;gx<=MW;gx++) {
+    const cs=[cAt(gx-1,gy-1),cAt(gx,gy-1),cAt(gx,gy),cAt(gx-1,gy)];
+    if (!cs.some(c => PRIO[c] >= 1)) continue;
+    let m=0; cs.forEach((c,i)=>{ if (PRIO[c]>=1) m|=(1<<i); });
+    if (m) dd(wImg, m===15?hhash(gx,gy)%2:16+m, gx, gy, fOff);
+  }
+  for (let y=0;y<MH;y++) for (let x=0;x<MW;x++) {
+    const c=grid[y][x];
+    if (c==="R") {
+      const rn=cAt(x,y-1)==="R"||cAt(x,y-1)==="Q", rs=cAt(x,y+1)==="R"||cAt(x,y+1)==="Q";
+      const re=cAt(x+1,y)==="R"||cAt(x+1,y)==="Q", rw=cAt(x-1,y)==="R"||cAt(x-1,y)==="Q";
+      drawT(wImg, ((rn||rs)&&!(re||rw))?10:((re||rw)&&!(rn||rs))?9:14, x, y, fOff);
+    } else if (c==="Q") drawT(wImg, 12, x, y, fOff);
+  }
+  for (let gy=0;gy<=MH;gy++) for (let gx=0;gx<=MW;gx++) {
+    const cs=[cAt(gx-1,gy-1),cAt(gx,gy-1),cAt(gx,gy),cAt(gx-1,gy)];
+    if (!cs.some(c => WATER.has(c))) continue;
+    let lm=0; cs.forEach((c,i)=>{ if (!WATER.has(c)) lm|=(1<<i); });
+    if (lm>0 && lm<15) dd(wImg, 32+lm, gx, gy, fOff);
+  }
+  if (lImg) {
+    for (const [code, pr, dual, solidFn] of [
+      ["A", 2, 56, (x,y)=>16+hhash(x,y)%2],
+      ["S", 3, 40, (x,y)=>8+hhash(x,y)%4],
+      ["G", 4, 24, (x,y)=>{const h=hhash(x,y);return h%7===0?4+h%4:h%4;}],
+    ]) {
+      for (let gy=0;gy<=MH;gy++) for (let gx=0;gx<=MW;gx++) {
+        const cs=[cAt(gx-1,gy-1),cAt(gx,gy-1),cAt(gx,gy),cAt(gx-1,gy)];
+        if (!cs.includes(code)) continue;
+        let m=0; cs.forEach((c,i)=>{ if (PRIO[c]>=pr) m|=(1<<i); });
+        if (m) dd(lImg, m===15?solidFn(gx,gy):dual+m, gx, gy, 0);
+      }
+    }
+  }
+  document.getElementById("hud").textContent = `Cửa sông Dual-Grid 14×8 · cọ: ${brush} · sóng ${wFrame + 1}/4 · mùa: ${season}`;
+}
+function paint(ev) {
+  if (mode !== "map") return;
+  const r = cv.getBoundingClientRect();
+  const tx = Math.floor(((ev.clientX - r.left) / r.width) * MW);
+  const ty = Math.floor(((ev.clientY - r.top) / r.height) * MH);
+  if (tx >= 0 && tx < MW && ty >= 0 && ty < MH) grid[ty][tx] = brush;
+}
+cv.addEventListener("pointerdown", e => { painting = true; cv.setPointerCapture(e.pointerId); paint(e); });
+cv.addEventListener("pointermove", e => { if (painting) paint(e); });
+cv.addEventListener("pointerup", () => { painting = false; });
+
+function ui() {
+  const mb = document.getElementById("modeBtns"); mb.innerHTML = "";
+  [["map","Cửa sông Dual-Grid"],["atlas","Atlas động 64 ô"]].forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (mode===k) b.className="active";
+    b.onclick = () => { mode = k; ui(); }; mb.appendChild(b);
+  });
+  const sb = document.getElementById("seasonBtns"); sb.innerHTML = "";
+  Object.entries(SEASONS).forEach(([k,v]) => {
+    const b = document.createElement("button"); b.textContent = v.label; if (season===k) b.className="active";
+    b.onclick = () => { season = k; ui(); loadSeason(k); }; sb.appendChild(b);
+  });
+  const bb = document.getElementById("brushBtns"); bb.innerHTML = "";
+  BRUSHES.forEach(([k,l]) => {
+    const b = document.createElement("button"); b.textContent = l; if (brush===k) b.className="active";
+    b.onclick = () => { brush = k; mode = "map"; ui(); }; bb.appendChild(b);
+  });
+  const pb = document.getElementById("playBtn");
+  pb.textContent = playing ? "Đang chạy sóng" : "Đã tạm dừng";
+  pb.className = playing ? "active" : "";
+}
+document.getElementById("playBtn").onclick = () => { playing = !playing; ui(); };
+document.getElementById("resetBtn").onclick = () => { grid = DEF.map(r => r.split("")); };
+ui(); loadSeason("summer"); requestAnimationFrame(render);
+</script>
+</body>
+</html>

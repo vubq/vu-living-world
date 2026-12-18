@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261217-092359-f4ebb5",
+  "title": "Đọc và tóm tắt toàn bộ tài liệu liên quan đến asset",
+  "scope": "Chỉ đọc: asset-workspace/{AGENTS,README,docs/*,assets/*/{USAGE,art_brief}.md}, assets/{README,game/README,source/README}, project/decisions/0004-*.md, SKILLS.md, apps/client/README.md",
+  "accept": "Đọc đầy đủ toàn bộ tài liệu liên quan đến asset và cung cấp bản tóm tắt chính xác, có dẫn nguồn, không sửa tệp mã/asset",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Đọc và tóm tắt toàn bộ tài liệu liên quan đến asset",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc toàn bộ tài liệu quy chuẩn asset và tổng hợp báo cáo tóm tắt",
+      "reason": "",
+      "changes": {},
+      "seq": 86,
+      "at": "2026-12-17T09:23:59+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Đã đọc toàn bộ 23 tệp tài liệu liên quan đến asset (asset-workspace/{AGENTS,README,docs/{README,01..06},assets/asset-manifest.json,assets/*/{USAGE,art_brief}.md}, assets/{README,game/README,source/README}, project/decisions/0004-*.md, SKILLS.md, apps/client/README.md) và kiểm tra live vlw-asset-demo.service (PID 3816994, 127.0.0.1:8794, ~8,9 MB RAM). Tổng hợp bản tóm tắt đầy đủ cho chủ dự án kèm đối chiếu 3 điểm lệch nhỏ giữa tài liệu cũ (docs/02..05 còn nhắc crt001/crt002, crt004 USAGE/art_brief còn ghi sy>=0.76 thay vì >=0.84, crt003 art_brief dòng 3 còn ghi work/) với hiện trạng thực tế 4 bộ asset (chr001, chr002, crt003, crt004). Không sửa mã, asset hay dịch vụ.",
+      "test": "Chỉ đọc; kiểm tra live systemctl --user show vlw-asset-demo.service & ss -ltn :8794 (active, PID 3816994); task.py check --strict",
+      "risk": "Một vài ghi chú ví dụ trong docs/02..05 và art_brief/USAGE cũ chưa đồng bộ tên crt004/mức sy>=0.84; không ảnh hưởng mã chạy, chỉ cần lưu ý khi tạo asset mới.",
+      "rollback": "Không áp dụng (chỉ đọc, không sửa tệp mã/asset).",
+      "next": "Chờ chủ dự án chọn việc tiếp theo trong phạm vi assets hoặc web demo assets.",
+      "seq": 87,
+      "at": "2026-12-17T09:24:49+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

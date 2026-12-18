@@ -89,10 +89,10 @@ Ví dụ sáp nhập làng người lùn giỏi luyện kim. Có thể giữ là
 
 Cơ hội xuất hiện từ người, địa điểm, lời hứa, mùa, hành vi hoặc tri thức đã có. Kiểm tra điều kiện thế giới trước, người đủ khả năng nhận biết sau đó, cuối cùng là sự đồng ý, chi phí và rủi ro. Một người có thể từ chối, thất bại, che giấu, ghi chép một phần hoặc truyền lại. Địa điểm đã khai thác có lịch sử mới, không tự trở về nguyên trạng.
 
-Ví dụ Bến Lau có ba người đi qua phế tích. Người dẫn đường nhận ra lối tắt, học giả đọc được tên cổ, người từng cứu linh thể được mời lập khế ước. Cùng một nơi đem đến ba cơ hội tùy con người. Nếu cả ba bỏ qua, đoàn khác có thể đến sau.
+Ví dụ một đoàn ba người đi qua phế tích. Người dẫn đường nhận ra lối tắt, học giả đọc được tên cổ, người từng cứu linh thể được mời lập khế ước. Cùng một nơi đem đến ba cơ hội tùy con người. Nếu cả ba bỏ qua, đoàn khác có thể đến sau.
 
 ## 6. Điểm rẽ có thể thử ngay
 
-Mùa khô, Bến Lau có đủ nhân lực làm một dự án lớn. Mở bến giúp đổi cá lấy lương nhanh nhưng phụ thuộc đối tác. Khai mương giữ sinh kế tại chỗ nhưng trì hoãn chuyến đi tìm thầy. Cử học trò tới linh địa làm giảm lao động hiện tại, có thể giúp mùa sau hoặc hoàn toàn thất bại. AI cũng phải cân nhắc các lựa chọn này khi bạn không can thiệp.
+Mùa khô, một khu định cư có đủ nhân lực làm một dự án lớn. Mở bến giúp đổi cá lấy lương nhanh nhưng phụ thuộc đối tác. Khai mương giữ sinh kế tại chỗ nhưng trì hoãn chuyến đi tìm thầy. Cử học trò tới linh địa làm giảm lao động hiện tại, có thể giúp mùa sau hoặc hoàn toàn thất bại. AI cũng phải cân nhắc các lựa chọn này khi bạn không can thiệp.
 
 So sánh ba bản chạy cùng điều kiện xuất phát bằng số ngày đủ ăn, người ở lại, quan hệ mới, kiến thức được lưu và câu chuyện phát sinh. Không quy tất cả thành một điểm chiến thắng.

@@ -1,0 +1,60 @@
+{
+  "id": "VLW-20261216-141840-0b19fc",
+  "title": "Kiểm tra AssetsAIGen.zip trong Downloads",
+  "scope": "Kiểm tra chỉ đọc /home/quangvu/Downloads/AssetsAIGen.zip và đối chiếu với VuLivingWorld tại cd6637d. Không nhập tài nguyên hay triển khai.",
+  "accept": "Xác minh tính toàn vẹn, thống kê nội dung, kiểm tra các tài nguyên và nêu vấn đề có thể ảnh hưởng khi sử dụng.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Kiểm tra AssetsAIGen.zip trong Downloads",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Kiểm kê đường dẫn, loại tệp, kích thước và kiểm tra CRC trước khi phân tích nội dung.",
+      "reason": "",
+      "changes": {},
+      "seq": 23,
+      "at": "2026-12-16T14:18:40+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {},
+      "reason": "",
+      "summary": "ZIP của VuLivingWorld có 995 tệp, gồm 394 trong assets, 6 trong docs, 595 trong .agents với 12 bộ công cụ. Đọc trực tiếp để tránh chạy mã kèm theo.",
+      "test": "sha256sum aca66ef913a2c0765ca2124014d020d4d7bc8ea5eca90442e5d883017b082fe5, 23.971.554 byte. Python zipfile.testzip đạt, 1.115 mục kể cả 120 thư mục, giải nén 42.190.363 byte. Không thấy đường dẫn tuyệt đối, đi ngược thư mục, trùng tên, mã hóa hoặc liên kết tượng trưng.",
+      "risk": "Chưa xác minh khung hình và các tham chiếu. Không kiểm toán an toàn mã.",
+      "rollback": "Chỉ đọc ZIP, không cần hoàn tác.",
+      "next": "Đối chiếu asset-manifest.json, tệp ảnh, khung, thẻ hoạt ảnh, tệp xuất và nguồn.",
+      "seq": 24,
+      "at": "2026-12-16T14:18:57+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {},
+      "reason": "",
+      "summary": "Đủ 59 mục trong danh mục và 28 tham chiếu ảnh ở bốn tester. Bốn bộ 8 hướng có 96, 128, 480 và 480 khung. Phát hiện 70 đường dẫn tuyệt đối dạng D:/Game/VuLivingWorld trong 4 layers/layers_manifest.json. Cả 70 đích có trong thư mục lớp tương ứng. Bốn .tres dùng res://<tên ảnh> ở gốc dự án Godot.",
+      "test": "Python 3.12.3, Pillow 10.2.0 đọc 97 JSON, giải mã 193 PNG và 142 GIF trong ZIP. Kiểm tra kích thước, tọa độ, thời lượng dương, alpha, 136 nhóm hành động theo hướng và 1.184 khung chính đều có hình, không chạm mép. Bốn .aseprite đúng đầu tệp và biên khung, số AtlasTexture .tres đúng. Ghép lớp không bóng trùng 4/4. Ghép thẳng bóng bị lệch do alpha nằm trong JSON, đặt opacity 74 khớp hai rồng. Riêng người và Long Tộc cần đổi RGB lớp bóng về 18,16,10 theo tài liệu để khớp. Cả 4 bản PNG có bóng xuất sẵn đúng màu.",
+      "risk": "Đọc tĩnh, chưa thử trực tiếp trình xem, Godot, Aseprite hay tái xuất bằng script.",
+      "rollback": "Không sửa dữ liệu, không cần hoàn tác.",
+      "next": "Xem mẫu có sẵn và đối chiếu điểm khác biệt ở trình xem trước khi kết luận.",
+      "seq": 25,
+      "at": "2026-12-16T14:19:56+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "AssetsAIGen.zip nguyên vẹn. Đủ PNG và JSON để thử hiển thị web. Người 8×8 có 96 khung, Long Tộc 16×16 có 128, rồng non 52×52 và rồng trưởng thành 72×72 mỗi bộ 480. Đây là kích thước ô. Đã xem 4 bảng mẫu, nhân vật người 4×6 khó phân biệt hướng chéo khi xem 1×. Giữ nguyên ZIP, không nhập vào dự án.",
+      "test": "unzip -tq đạt, SHA-256 trùng mốc 2. Đọc nhị phân Aseprite, cả 136 thẻ, phạm vi và thời lượng 1.184 khung trùng JSON. Mười ảnh biến thể cùng kích thước bản chính. Đọc tĩnh 4 tester.html và .tres. Cả 1.184 khung Godot có duration 1.0 theo tốc độ trung bình, trong khi 80/136 chuỗi JSON dùng thời lượng không đều. Ví dụ idle_down của người là 320, 280, 320, 120 ms. Trong tester rồng non, khi điều khiển rồng lớn, khóa hành động 850 ms ngắn hơn phun lửa 905 ms và gầm 915 ms.",
+      "risk": "Nếu dùng lớp rời cần sửa đường dẫn và lưu ý màu bóng ở mốc 3. Nếu dùng Godot phải khớp vị trí PNG và thời lượng. Chưa thực thi mã trong ZIP, mở trình xem tương tác, kiểm thử game trên PC/mobile hay xác minh quyền sử dụng độc lập. Không triển khai.",
+      "rollback": "Chỉ ghi sổ, không cần hoàn tác ZIP hay tài nguyên. Thay đổi Git có sẵn thuộc VLW-20261215-154345-77a98f được giữ riêng.",
+      "next": "Đã xong kiểm tra. Khi tích hợp web, ưu tiên cặp *_sheet.png và *_sheet.json chính từng bộ, giữ thời lượng từng khung. Chỉ nạp bộ đã duyệt.",
+      "seq": 26,
+      "at": "2026-12-16T14:20:37+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

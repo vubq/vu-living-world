@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='8,2 15,6 8,10 1,6' fill='%2380b052'/%3E%3Cpolygon points='1,6 8,10 8,14 1,10' fill='%23a38155'/%3E%3Cpolygon points='15,6 8,10 8,14 15,10' fill='%23523925'/%3E%3C/svg%3E" />
+  <title>til001_iso_plains_v2 · Bản đồ chính Isometric 2:1 (96 ô · Nước 8 khung)</title>
+  <style>
+    :root { --bg:#12171e; --panel:#1a222c; --ink:#f0ead8; --muted:#9aa9ba; --acc:#80b052; --border:#2f3c4c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+    header { padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:15px; }
+    header p { margin:2px 0 0; font-size:12px; color:var(--muted); }
+    main { flex:1; display:grid; grid-template-columns:1fr 310px; gap:14px; padding:14px; max-width:1360px; width:100%; margin:0 auto; }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+    .stage { background:#0d131a; border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:auto; }
+    canvas { image-rendering:pixelated; cursor:crosshair; touch-action:none; max-width:100%; height:auto; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:12px; }
+    .lbl { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; margin-bottom:6px; }
+    .row { display:flex; flex-wrap:wrap; gap:6px; }
+    button { background:#253140; color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:5px 9px; font-size:12px; cursor:pointer; }
+    button.active { background:var(--acc); color:#101a0d; border-color:#a8d568; font-weight:700; }
+    .hud { margin-top:8px; font-size:12px; color:var(--muted); font-family:ui-monospace,monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>til001_iso_plains_v2 (v2.2) · Bản đồ chính Isometric 2:1 (96 ô · Nền dịu &amp; Cây tán khối)</h1>
+      <p>Kéo chuột lên lưới thoi để vẽ 11 địa hình, nước 8 khung tự động viền bờ, đường phủ α và đạo cụ làng mạc</p>
+    </div>
+    <div class="row" id="modeBtns"></div>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="cv" width="600" height="360"></canvas>
+      <div class="hud" id="hud">Đang nạp...</div>
+    </div>
+    <aside class="panel">
+      <div><div class="lbl">Biến thể 4 mùa</div><div class="row" id="seasonBtns"></div></div>
+      <div><div class="lbl">Cọ vẽ địa hình &amp; đường</div><div class="row" id="brushBtns"></div></div>
+      <div><div class="lbl">Đạo cụ làng &amp; thiên nhiên</div><div class="row" id="propBtns"></div></div>
+      <div><div class="lbl">Tùy chọn</div><div class="row"><button id="resetBtn" type="button">↺ Đặt lại bản đồ mẫu</button></div></div>
+    </aside>
+  </main>
+<script>
+const N = 8, CW = 64, CH = 48, COLS = 8;
+const SEASONS = {
+  summer: { label: "Hạ (Mặc định)", url: "./til001_iso_plains_v2_sheet.png?v=22" },
+  spring: { label: "Xuân", url: "./variants/til001_iso_plains_v2_var_spring_sheet.png?v=22" },
+  autumn: { label: "Thu", url: "./variants/til001_iso_plains_v2_var_autumn_sheet.png?v=22" },
+  winter: { label: "Đông", url: "./variants/til001_iso_plains_v2_var_winter_sheet.png?v=22" },
+};
+const DEF_BASE = ["FFGGGGGG","FGGGGGGG","GGGGGGGG","GGGGGGGG","GGGWWGGG","GGWWWGGG","GWWOGGGG","WWOGGGGG"];
+const DEF_OVER = ["........","....HE..","..CCCC..","..C..D..","..K..D..","..K..D..","..DDDD..","........"];
+const DEF_PROP = {"0,0":86,"1,0":87,"0,1":87,"3,2":90,"6,2":94,"6,6":87,"7,5":86,"3,4":76,"1,6":77};
+const TERRAIN_BRUSHES = [
+  ["G","Cỏ mịn"],["S","Thảo nguyên"],["A","Cát bờ"],["F","Rừng rêu"],["M","Bờ bùn"],["R","Đá cao nguyên"],["B","Đầm lầy"],
+  ["Q","Quảng trường"],["L","Sàn gỗ"],["W","Nước cạn 8f"],["O","Nước sâu 8f"],
+  ["P","+ Đất cày"],["H","+ Lúa xanh"],["E","+ Lúa chín"],["D","+ Đường đất"],["C","+ Đường đá"],["K","+ Cầu gỗ"],["X","✕ Xóa phủ"]
+];
+const PROP_BRUSHES = [
+  ["p87","Cây sồi"],["p86","Cây thông"],["p94","Cây quả"],["p81","Đá rêu"],["p93","Mỏ quặng"],
+  ["p90","Giếng đá"],["p91","Lửa trại"],["p92","Thùng hàng"],["p95","Cột đèn"],["p88","Hàng rào"],["p76","Lá sen"],["p77","Lau sậy"],["p78","Cầu tàu"]
+];
+let season = "summer", mode = "map", brush = "C", painting = false, wFrame = 0, acc = 0, lastTs = 0;
+let baseGrid, overGrid, propMap;
+const imgs = {};
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function reset() {
+  baseGrid = DEF_BASE.map(r => r.split(""));
+  overGrid = DEF_OVER.map(r => r.split("").map(c => c === "." ? "" : c));
+  propMap = { ...DEF_PROP };
+}
+reset();
+
+function hhash(x, y) {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + 1442695041) >>> 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+  return (n ^ (n >>> 16)) >>> 0;
+}
+function loadSeason(k) {
+  if (imgs[k]) return;
+  const im = new Image(); im.onload = () => { imgs[k] = im; }; im.src = SEASONS[k].url;
+}
+const OX = 300 - 32, OY = 34;
+
+function render(ts) {
+  requestAnimationFrame(render);
+  const dt = lastTs ? Math.min(64, ts - lastTs) : 16; lastTs = ts;
+  acc += dt; while (acc >= 140) { acc -= 140; wFrame = (wFrame + 1) % 8; }
+  const im = imgs[season];
+  if (!im) return;
+  if (mode === "atlas") {
+    cv.width = 512; cv.height = 576;
+    ctx.imageSmoothingEnabled = false; ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.drawImage(im, 0, 0);
+    document.getElementById("hud").textContent = `Atlas Isometric 2:1 96 ô (512×576) · mùa: ${season}`;
+    return;
+  }
+  cv.width = 600; cv.height = 340;
+  ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height);
+  const drawT = (tid, sx, sy) => ctx.drawImage(im, (tid % COLS) * CW, Math.floor(tid / COLS) * CH, CW, CH, sx, sy, CW, CH);
+  const bAt = (x, y) => (x >= 0 && x < N && y >= 0 && y < N) ? baseGrid[y][x] : "W";
+  const rAt = (x, y) => (x >= 0 && x < N && y >= 0 && y < N) ? overGrid[y][x] : "";
+
+  for (let gy = 0; gy < N; gy++) {
+    for (let gx = 0; gx < N; gx++) {
+      const sx = OX + (gx - gy) * 32, sy = OY + (gx + gy) * 16;
+      const b = baseGrid[gy][gx], ov = overGrid[gy][gx], h = hhash(gx, gy);
+      let tid = 0;
+      if (ov === "P") tid = 15;
+      else if (ov === "H") tid = 68;
+      else if (ov === "E") tid = 69;
+      else if (b === "G") tid = (h % 13 === 0) ? 4 + (h % 3) : (h % 4);
+      else if (b === "S") tid = (h % 5 === 0) ? 9 : 8;
+      else if (b === "A") tid = (h % 6 === 0) ? 11 : 10;
+      else if (b === "F") tid = (h % 4 === 0) ? 13 : 12;
+      else if (b === "M") tid = 14;
+      else if (b === "R") tid = 64 + (h % 2);
+      else if (b === "B") tid = 66 + (h % 2);
+      else if (b === "Q") tid = 70;
+      else if (b === "L") tid = 71;
+      else if (b === "W") tid = 16 + wFrame;
+      else tid = 24 + wFrame;
+      drawT(tid, sx, sy);
+
+      if (b === "W" || b === "O") {
+        if (!"WO".includes(bAt(gx, gy-1))) drawT(72, sx, sy);
+        if (!"WO".includes(bAt(gx+1, gy))) drawT(73, sx, sy);
+        if (!"WO".includes(bAt(gx, gy+1))) drawT(74, sx, sy);
+        if (!"WO".includes(bAt(gx-1, gy))) drawT(75, sx, sy);
+      }
+      if (ov === "D" || ov === "C") {
+        let m = 0;
+        if ("DCK".includes(rAt(gx, gy-1)) && rAt(gx, gy-1)) m |= 1;
+        if ("DCK".includes(rAt(gx+1, gy)) && rAt(gx+1, gy)) m |= 2;
+        if ("DCK".includes(rAt(gx, gy+1)) && rAt(gx, gy+1)) m |= 4;
+        if ("DCK".includes(rAt(gx-1, gy)) && rAt(gx-1, gy)) m |= 8;
+        drawT((ov === "D" ? 32 : 48) + m, sx, sy);
+      } else if (ov === "K") {
+        const horiz = "DCK".includes(rAt(gx-1, gy)) && rAt(gx-1, gy);
+        drawT(horiz ? 84 : 83, sx, sy);
+      }
+      const pid = propMap[`${gx},${gy}`];
+      if (pid !== undefined) {
+        const yOff = (pid === 86 || pid === 87 || pid === 94) ? -24 : ((pid >= 76 && pid <= 79 || pid === 83 || pid === 84) ? 0 : -10);
+        drawT(pid, sx, sy + yOff);
+      }
+    }
+  }
+  document.getElementById("hud").textContent = `Isometric 2:1 (96 ô) · sóng dịu ${wFrame+1}/8 · mùa: ${season} · cọ: ${brush}`;
+}
+
+function pickCell(ev) {
+  const rect = cv.getBoundingClientRect();
+  const px = (ev.clientX - rect.left) * (cv.width / rect.width);
+  const py = (ev.clientY - rect.top) * (cv.height / rect.height);
+  const dx = px - (OX + 32), dy = py - (OY + 16);
+  const gx = Math.floor((dx / 32 + dy / 16) / 2 + 0.5);
+  const gy = Math.floor((dy / 16 - dx / 32) / 2 + 0.5);
+  return (gx >= 0 && gx < N && gy >= 0 && gy < N) ? [gx, gy] : null;
+}
+
+function applyBrush(ev) {
+  if (mode !== "map") return;
+  const cell = pickCell(ev); if (!cell) return;
+  const [gx, gy] = cell, key = `${gx},${gy}`;
+  if ("GSAFMRBQLWO".includes(brush)) {
+    baseGrid[gy][gx] = brush;
+    if ("WO".includes(brush)) { overGrid[gy][gx] = ""; delete propMap[key]; }
+  } else if ("PHEDCK".includes(brush)) {
+    overGrid[gy][gx] = brush;
+    if ("DCK".includes(brush)) delete propMap[key];
+  } else if (brush.startsWith("p")) {
+    propMap[key] = parseInt(brush.slice(1), 10);
+  } else if (brush === "X") {
+    overGrid[gy][gx] = ""; delete propMap[key];
+  }
+}
+
+cv.addEventListener("pointerdown", e => { painting = true; applyBrush(e); });
+cv.addEventListener("pointermove", e => { if (painting) applyBrush(e); });
+window.addEventListener("pointerup", () => { painting = false; });
+
+function renderUI() {
+  const mk = (id, list, cur, set) => {
+    const el = document.getElementById(id); el.innerHTML = "";
+    list.forEach(([k, label]) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = label; if (cur === k) b.className = "active";
+      b.onclick = () => { set(k); renderUI(); };
+      el.appendChild(b);
+    });
+  };
+  mk("modeBtns", [["map","1. Bản đồ 2:1"],["atlas","2. Atlas 96 ô"]], mode, v => mode = v);
+  mk("seasonBtns", Object.entries(SEASONS).map(([k,v])=>[k,v.label]), season, v => { season = v; loadSeason(v); });
+  mk("brushBtns", TERRAIN_BRUSHES, brush, v => brush = v);
+  mk("propBtns", PROP_BRUSHES, brush, v => brush = v);
+}
+document.getElementById("resetBtn").onclick = () => reset();
+loadSeason("summer"); renderUI(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

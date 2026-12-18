@@ -1,0 +1,3 @@
+# Giữ nguyên định dạng tệp tài nguyên và tài liệu thiết kế mỹ thuật.
+assets/** -text
+docs/** -text

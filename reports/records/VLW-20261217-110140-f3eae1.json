@@ -1,0 +1,62 @@
+{
+  "id": "VLW-20261217-110140-f3eae1",
+  "title": "Tạo bộ tài nguyên nền rừng và đầm lầy til003_forest_swamp_floor_v1 (80 ô 16x16, 4 mùa có lá rụng mùa Thu & đầm lầy) và nâng cấp Web Demo",
+  "scope": "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/, asset-workspace/assets/asset-manifest.json, asset-workspace/README.md, asset-workspace/docs/07_ASSET_PRODUCTION_ROADMAP.md, asset-workspace/demo-web/{rust-server/src/main.rs,server.mjs,public/{index.html,app.js,sw.js}}, project/STATUS.md, tests/unit/test_demo_web.py",
+  "accept": "Dựng trọn bộ til003_forest_swamp_floor_v1 mức 9.5-10/10 (atlas 128x160 = 80 ô 16x16 zero-seam gồm nền rừng ôn đới + rễ/nấm/dương xỉ/lá rụng, rừng nhiệt đới rậm + lá cọ/lan/khúc gỗ mục, đất bùn ướt + nước đầm lầy/bèo/đá bước, 3 bộ Wang 4-bit 16 ô Cỏ->Rừng khớp màu til001, Rừng->Nhiệt đới, Bùn->Đầm lầy, 8 ô cạnh/góc Rừng->Bùn; 4 mùa Xuân/Hạ/Thu lá rụng/Đông phủ sương tuyết; .aseprite, Godot 4 .tres, 3 preview gồm diorama 4 mùa ghép til001 + chr001, tester.html vẽ rừng/đầm lầy 4 mùa, USAGE.md, art_brief.md); PixelForge PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 0 cặp gần trùng); asset_report PASS 4/4; nâng cấp Web Demo hỗ trợ til003_v1 vẽ rừng/đầm lầy trực tiếp; Chrome 1440x900/390x844 0 lỗi; unittest 17/17 OK và task.py check --strict đạt",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tạo bộ tài nguyên nền rừng và đầm lầy til003_forest_swamp_floor_v1 (80 ô 16x16, 4 mùa có lá rụng mùa Thu & đầm lầy) và nâng cấp Web Demo",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Chuẩn bị bản nháp zero-copy work/til003-forest và viết script dựng til003_forest_swamp_floor_v1",
+      "reason": "",
+      "changes": {},
+      "seq": 106,
+      "at": "2026-12-17T11:01:40+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/README.md": "f45d0a9195e44c0af4b0f329b9b7b49bf2b6f787e7006037b3540ff0ed5075be",
+        "asset-workspace/assets/asset-manifest.json": "e598cdc0ef41c4e8bdd4ba0d87c6a182354543191c63cc8cb962d4055c815159",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/USAGE.md": "f784d59148bb1f9eb27c1ea6e80233eac9cdd63db454dc0c77491c7fcd346a8c",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/art_brief.md": "43d72f4ca625448c2fadbed71d422774b745798e322eed96c5624055c54158ad",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/previews/diorama_4seasons.png": "d3ca652f545b36ca31ff982d1cbdc497fe4bc8f72485353f043492459cc3d07a",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/previews/seam_check_6x6.png": "73d4e8ba3052e66814ed3b10d63066cf1acf85ddd6fe0f50e40cccd3bc1651bc",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/previews/showcase_board.png": "372edd9dfbd61a97b0d4dc4335479c3959a90863c85f76fa18c305ac74ecd2da",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/source/build_til003_forest_swamp_floor.py": "9d6e5aeb6d51e0d3755b8366a10c710a9b6213f4462c71fa25c5dfdd6b0740b8",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/tester.html": "4a2d36bdf3d2dee99096bf5c924c4e33ba8f1473043a3cff94d0c60a919736d1",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor.aseprite": "99aa5e3c96399765e9072e9fdb91cd1d7cb1a0edd9230d7a19d29bd2bfdda778",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor.tres": "28f39b955a6bcdc568dd0f24685960500a5b97d0e1f24a838dc83488eb36bbaa",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor_sheet.json": "bd44a9ce2c944f821eca4e6883d4db917d6697aad6bf7f121cef91875282d579",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/til003_forest_swamp_floor_sheet.png": "b99c5b431fc4c019058429990afc938b4b11c2ca0f7bad4aa70a9d140439fc9c",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_autumn_sheet.json": "ff9121cb0a7e34fcf076a3a6280ec9ec4ebe84e09b7a43a72bb2608de1bfb8c3",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_autumn_sheet.png": "b1b60482f479426551134b0f55259f4b5d972f8298b8cb004ee712579b3cb4be",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_spring_sheet.json": "895e2a79948f8cc2688640d9601155cd0d46d1ac4aecefd3a61f64a29daef22e",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_spring_sheet.png": "1046b5bb251a6e85f26eeba49b6f617f2821bea5c8354b933c8978ab1d0027c0",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_winter_sheet.json": "5e8318d9745be956b903be5d573a9f192d99f4e70ccc2f0ab050d21bc878b921",
+        "asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/variants/til003_forest_swamp_floor_var_winter_sheet.png": "cf1e7cf1dfda30a96a3554cc7fd71de7e68b3a9afde9b56a170d25cf0c51ea8d",
+        "asset-workspace/demo-web/public/app.js": "4ab3d37f1caad34e90732e65c3ce0f004b79049a659d7966116fd000d9a605b8",
+        "asset-workspace/demo-web/public/index.html": "aad6e9b2540eb6c969031244b38b91c88606252ec9c860871adbc9dbdd6eccf1",
+        "asset-workspace/demo-web/public/sw.js": "aea6ca0fb500ec281104675c5875eeb0d3ec2bc0b60d2b97bed4df8479426fe2",
+        "asset-workspace/demo-web/rust-server/src/main.rs": "331df9da958e544f58d10655b43f3f43d9cfbea9363f00e92298407b368f48f3",
+        "asset-workspace/demo-web/server.mjs": "36bf50ccc02a22f7e5c193fe2a54184f40d5ea985314027cbd6f5abd5ae22ba2",
+        "asset-workspace/docs/07_ASSET_PRODUCTION_ROADMAP.md": "d614a346ce9b725d4b7563dfb4e2014c55ca5d81d5b90bc387d1bae3a34a1f6f",
+        "project/STATUS.md": "8f9261e7e2698e37d43a14b1cfd7a0bec3bc3e975caa31e3386778a6f881dafe",
+        "tests/unit/test_demo_web.py": "0aaaa5aec6b10827d2060cc9f90cdbf07c702f3714b2c766bf09a342037aebe6"
+      },
+      "reason": "",
+      "summary": "Hoàn thiện bộ địa hình nền rừng và đầm lầy til003_forest_swamp_floor_v1 mức 9.5-10/10 và nâng cấp Web Demo: (1) Dựng mới asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/ trong bản nháp zero-copy work/til003-forest/ rồi dọn sạch bằng prepare.py --clean: atlas 128x160 gồm 80 ô 16x16 zero-seam (tỷ lệ 1px=30cm, 0 #000000, sáng Tây Bắc, khớp 100% mã HEX cỏ G0..G4 của til001), gồm R0 nền rừng ôn đới 4 biến thể rêu + rễ cây/nấm rừng/dương xỉ/thảm lá rụng, R1 rừng nhiệt đới rậm 4 biến thể lục bảo + lá cọ/hoa lan/khúc gỗ mục phủ rêu/đá ẩm, R2 đất bùn ướt/nước đầm lầy đục/bèo tấm & ụ sậy/đá bước & ván gỗ vượt lầy, R3-4 Wang 4-bit Cỏ->Rừng ôn đới, R5-6 Wang 4-bit Rừng->Nhiệt đới, R7-8 Wang 4-bit Bùn->Đầm lầy (bờ bùn lõm 3/4 + viền bèo), R9 8 ô cạnh/góc Rừng->Bùn 3/4; 4 biến thể mùa 28 màu sạch (Hạ mặc định, Xuân rêu non, Thu thảm lá rụng vàng đỏ, Đông rừng thông tuyết & đầm lầy sương giá), .aseprite 4 frame, Godot 4 .tres, 3 preview (diorama_4seasons ghép til001+chr001, showcase_board, seam_check_6x6), tester.html vẽ rừng/đầm lầy 4 mùa, USAGE.md và art_brief.md. Sau vòng soi mắt 1 đã tăng độ tương phản xanh rừng ôn đới vs đồng cỏ & tách sạch toàn bộ cặp màu gần trùng cả 4 mùa. (2) Đăng ký asset-manifest.json, đánh dấu [x] til003 (mã kế til004) tại 07_ASSET_PRODUCTION_ROADMAP.md, cập nhật asset-workspace/README.md và project/STATUS.md. (3) Nâng cấp Web Demo (rust-server/src/main.rs, server.mjs, public/{index.html,app.js,sw.js} v5, tests/unit/test_demo_web.py) thêm trình xem tương tác Rừng & Đầm lầy 14x8 ghép til001 đồng bộ 4 mùa + Atlas 80 ô + Nối lưới 6x6 + tab 7 nhóm ô, rebuild Rust release (16,71s) và restart vlw-asset-demo.service (PID 46721, 6,80 MB RAM, 7/7 bộ tại http://127.0.0.1:8794/#til003_v1).",
+      "test": "PixelForge audit_image PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 28 màu, 0 cặp gần trùng); asset_report.py PASS 4/4 sheet (128x160 RGBA); soi mắt trực tiếp showcase_board.png, diorama_4seasons.png, seam_check_6x6.png (4/4 khối 6x6 zero-seam) và 4 ảnh chụp Chrome live (Hạ, Thu lá rụng, mobile 390x844, tester.html); Playwright Chrome 1440x900 & 390x844 đạt 7/7 bộ, 0 lỗi console/page/HTTP, overflow_x=False; python3 -m unittest discover -s tests/unit -p 'test_*.py' -v đạt 17/17 OK; git diff --check sạch.",
+      "risk": "Chưa thử chạm vẽ trực tiếp trên màn hình điện thoại vật lý (đã kiểm 390x844 bằng Chrome headless) và chưa nạp trực tiếp tệp .tres vào trình biên tập Godot 4. Không chạm assets/ game, vulivingworld.service (8795) hay commit/push.",
+      "rollback": "Xóa thư mục asset-workspace/assets/tiles/til003_forest_swamp_floor_v1/, hoàn nguyên các tệp manifest/docs/demo-web/test theo git diff, rebuild Rust release và restart vlw-asset-demo.service.",
+      "next": "Chờ chủ dự án nghiệm thu trực tiếp til003_forest_swamp_floor_v1 tại http://127.0.0.1:8794/#til003_v1 và chọn mã kế tiếp (ví dụ til004_highland_cliff_pass_v1 hoặc chuyển sang prp/bld/ui trong Đợt 1).",
+      "seq": 107,
+      "at": "2026-12-17T11:10:12+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

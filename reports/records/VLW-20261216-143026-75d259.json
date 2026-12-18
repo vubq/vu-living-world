@@ -1,0 +1,75 @@
+{
+  "id": "VLW-20261216-143026-75d259",
+  "title": "Mở lối dùng chung 12 skill tài nguyên cho mọi AI trong dự án",
+  "scope": "Chỉ mục trung lập, hướng dẫn chung và các tệp chỉ dẫn sẵn có, cách đọc từ dòng lệnh không phụ thuộc ứng dụng. Giữ nguyên kho gốc và quyền duyệt.",
+  "accept": "AI đọc tệp có thể chọn và đọc 12 skill từ dự án, không cần Codex, tài khoản hay tính năng tự nhận skill. Kiểm tra cả khi thiếu liên kết thư mục gốc và thử công cụ độc lập.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Mở lối dùng chung 12 skill tài nguyên cho mọi AI trong dự án",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đối chiếu chỉ dẫn ở gốc, đường dẫn gốc trong kho, các điểm vào cho AI và cách kiểm chứng độc lập.",
+      "reason": "",
+      "changes": {},
+      "seq": 34,
+      "at": "2026-12-16T14:30:26+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "SKILLS.md": "220a38f7ed8993e3bd04a6b12f0e407f8cc0eb85216d36f9c70f7ff3157edcba",
+        "tools/skills.py": "36cc27c2205e76a114ee737bdb2b6bd745b0a3cbfdf2e831bac6d255352e7257"
+      },
+      "reason": "",
+      "summary": "Đã thêm SKILLS.md cho mọi AI có quyền đọc dự án và tools/skills.py tra cứu trực tiếp bản gốc. Liên kết .agents ở gốc không phải điều kiện để tra cứu. Không thay đổi skill hay dùng tài khoản riêng.",
+      "test": "Python 3.12.3 liệt kê 12 mục, xuất JSON, cmp nội dung pixelforge trùng bản gốc. Git master cd6637d.",
+      "risk": "Chưa kiểm tra đủ 12 tên trên bản thiếu liên kết hoặc các tệp hướng dẫn từng công cụ.",
+      "rollback": "Có thể gỡ riêng hai tệp mới, kho gốc giữ nguyên.",
+      "next": "Nối các tệp hướng dẫn AI hiện có vào chỉ mục chung, xác minh trong môi trường độc lập.",
+      "seq": 35,
+      "at": "2026-12-16T14:30:55+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        ".github/copilot-instructions.md": "cde3c7ef14469a1417bb8ef84c41da61d8578589c02b0b4639a5f3e4d2d81088",
+        "AGENTS.md": "2de652b40efe7624e05215ac4ff9ea974853b7cbddf5c7ca1113172798b21094",
+        "AssetsAIGen/README.md": "825982d0957319335b485ef0f01b0321d99d580512e8c62c80b113af6b9864db",
+        "CLAUDE.md": "b44301740e4160154beeaa0ac4b15290f4b3556b3203c2810baa574cf788714a",
+        "GEMINI.md": "b44301740e4160154beeaa0ac4b15290f4b3556b3203c2810baa574cf788714a",
+        "README.md": "cadab476e1a50771f1fa0cf44a92dbf94ee898683ecf071de7e94bf5b4d4aaa8",
+        "project/STATUS.md": "02b286e4c62b3f5726260ec0b28cd769237d2a9edce315e41263dca3fee73209",
+        "project/STRUCTURE.md": "d8f379379bd5b68d13cc4fdc58436cfdeb04f1d65357f54b1fc894f4e88c376a",
+        "tools/README.md": "c870cbd2e2285765a88b239cc10619fbc57bba27fbada18b4f846d5db634788e"
+      },
+      "reason": "",
+      "summary": "Đã nối hướng dẫn chung AGENTS.md, README, CLAUDE.md, GEMINI.md và Copilot vào cùng SKILLS.md. AssetsAIGen/README.md bỏ cách nói dành riêng cho Codex. Cập nhật chỉ dẫn công cụ, hiện trạng và sơ đồ. Các liên kết .agents/skills có sẵn phục vụ mọi ứng dụng hỗ trợ, không buộc dùng.",
+      "test": "git diff --check đạt. task.py status thấy đúng 9 tệp hướng dẫn đang chờ ghi. Giữ nguyên phần luật L01–L12 và ba thư mục gốc trong ZIP.",
+      "risk": "Cần kiểm tra lại bản xuất sổ tay và luồng đọc tệp trên bản sao thiếu liên kết.",
+      "rollback": "Chỉ rút các đoạn hướng dẫn của nhiệm vụ, giữ nội dung từ VLW-20261216-142353-78bbe7 và các mốc trước.",
+      "next": "Thử tra cứu trực tiếp với Python tách biệt, kiểm tra lỗi nhập sai và chạy công cụ cục bộ không cần ứng dụng AI.",
+      "seq": 36,
+      "at": "2026-12-16T14:31:31+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "tests/unit/test_skills.py": "c092a70f8a2428d05ba0af97015e125d7e76be796b3c8d037d605acec5a28d3e"
+      },
+      "reason": "",
+      "summary": "Đã cung cấp SKILLS.md và lệnh python3 tools/skills.py dùng chung cho mọi AI có quyền đọc dự án, kèm kiểm thử độc lập. Tệp chỉ dẫn của Claude, Gemini, Copilot và hướng dẫn chung trỏ cùng nguồn. Giữ nguyên liên kết .agents/skills dùng chung cho ứng dụng có hỗ trợ.",
+      "test": "8/8 kiểm thử unittest đạt. Bản tạm không có liên kết .agents ở gốc, HOME trống, Python -I -S đọc 12/12 skill khớp từng byte, danh mục JSON và Markdown cùng đường dẫn, từ chối tên sai và thiếu kho. Lấy đường dẫn từ JSON, dùng Python trong môi trường tài nguyên chạy asset_report.py trên PNG người thành công khi không có ứng dụng AI. Kiểm 116 liên kết nội bộ, SHA-256 995 tệp gốc trùng ZIP, assets/ game không đổi. build_handbook.py trên bản tạm cho HTML trùng từng byte. git diff --check đạt.",
+      "risk": "Đã kiểm tra quyền truy cập qua tệp và dòng lệnh độc lập. Không thử tự nhận trong từng ứng dụng, không cấp quyền chạy, không gọi nhà cung cấp, không triển khai hay thay cấu hình máy. Cây kho nhập và các mốc trước được giữ riêng.",
+      "rollback": "Nếu cần, gỡ tệp chỉ mục, công cụ tra cứu và kiểm thử mới, chỉ rút các đoạn hướng dẫn ở mốc 3. Không sửa nội dung gốc hoặc sổ cũ.",
+      "next": "Đã hoàn tất. Mọi AI có thể bắt đầu từ SKILLS.md và chọn hướng dẫn theo công việc.",
+      "seq": 37,
+      "at": "2026-12-16T14:32:08+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261217-093816-681638",
+  "title": "Lập kế hoạch sản xuất asset chi tiết và đa dạng (không tên riêng cố định)",
+  "scope": "Chỉ đọc: VuLivingWorld_GDD.md (chương 3, 4, 11, 12, 16, 18, 19), ADR 0004, asset-workspace/docs/{01,04,06}",
+  "accept": "Hoàn thiện Master Asset Plan đa dạng, chi tiết theo đủ 8 nhóm mã (til, prp, bld, chr, crt, itm, vfx, ui), bám sát GDD 25 chương & ADR 0004, tuyệt đối không gắn địa danh hay tên riêng cố định, kèm quy trình vẽ tay vs Gemini và lộ trình nâng cấp web demo",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Lập kế hoạch sản xuất asset chi tiết và đa dạng (không tên riêng cố định)",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc các chương sinh thái, chủng loài, kinh tế, kiến trúc, sức mạnh và sinh vật trong VuLivingWorld_GDD.md rồi tổng hợp kế hoạch chi tiết",
+      "reason": "",
+      "changes": {},
+      "seq": 92,
+      "at": "2026-12-17T09:38:16+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Đã đọc sâu VuLivingWorld_GDD.md (chương 3 địa lý/sinh thái 11 miền đất, chương 4 12 họ chủng loài, chương 11 kinh tế/tài nguyên, chương 12 đô thị/công trình, chương 16 9 hệ sức mạnh, chương 18–19 di tích & sinh vật hoang dã) và tổng hợp kế hoạch sản xuất asset toàn diện, đa dạng và chi tiết phủ đủ 8 nhóm mã (til001–008, prp001–008, bld001–018, chr003–012 + paper-doll gear, crt005–016, itm001–005, vfx001–006, ui001–005), 5 đợt ưu tiên và 3 mốc nâng cấp web demo, tuân thủ tuyệt đối nguyên tắc không gắn địa danh hay tên riêng cố định. Chỉ đọc, không sửa mã hay dịch vụ.",
+      "test": "Chỉ đọc; đối chiếu GDD 25 chương, ADR 0004 và quy chuẩn asset-workspace/docs/01..06; task.py check --strict",
+      "risk": "Chưa ghi thành tệp tài liệu cố định vì chờ chủ dự án duyệt; sẵn sàng lưu vào asset-workspace/docs/07_ASSET_PRODUCTION_ROADMAP.md hoặc bắt tay tạo ngay asset đầu tiên khi chủ dự án yêu cầu.",
+      "rollback": "Không áp dụng (chỉ đọc).",
+      "next": "Chờ chủ dự án chọn asset hoặc hạng mục web demo cụ thể để triển khai.",
+      "seq": 93,
+      "at": "2026-12-17T09:38:52+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "layers": [
+    {
+      "layer": "shadow",
+      "z_index": 0,
+      "sheet": "00_shadow.png",
+      "metadata": "00_shadow.json"
+    },
+    {
+      "layer": "legs",
+      "z_index": 1,
+      "sheet": "01_legs.png",
+      "metadata": "01_legs.json"
+    },
+    {
+      "layer": "torso",
+      "z_index": 2,
+      "sheet": "02_torso.png",
+      "metadata": "02_torso.json"
+    },
+    {
+      "layer": "arms",
+      "z_index": 3,
+      "sheet": "03_arms.png",
+      "metadata": "03_arms.json"
+    },
+    {
+      "layer": "head",
+      "z_index": 4,
+      "sheet": "04_head.png",
+      "metadata": "04_head.json"
+    },
+    {
+      "layer": "hair",
+      "z_index": 5,
+      "sheet": "05_hair.png",
+      "metadata": "05_hair.json"
+    }
+  ],
+  "size": [
+    8,
+    8
+  ],
+  "frames": 96
+}

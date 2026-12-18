@@ -10,12 +10,12 @@ Các quy mô đã được nêu ở nhiều thời điểm để trả lời cá
 
 | Cấu hình | Thành phần | Mục đích |
 |---|---|---|
-| Bến Lau | 12 người, kho, bãi bồi, đèo, chợ và một lựa chọn khó | Kiểm tra vòng lặp trong vài phút, quyền chỉ huy và phản hồi |
+| Nhóm khởi đầu nhỏ | 12 người ở điểm ngẫu nhiên, kho, bãi bồi, đèo, chợ và một lựa chọn khó | Kiểm tra vòng lặp trong vài phút, quyền chỉ huy và phản hồi |
 | Làng tự sống | 20 người cho thử tự quản, sau đó 30–100 NPC, một loài, vùng thử nhỏ | AI có tự kiếm ăn, dựng làng, nuôi trẻ, truyền nghề và kế vị qua 100 năm? |
 | Ngôi làng đầu tiên | Người chơi khởi đầu với 50 người tại thung lũng ven sông, ba làng độc lập, rừng, núi, sông, di tích, linh khí và ẩn sĩ | Thử cảm giác khám phá, giao thương và bản sắc giả tưởng |
 | Bốn phe | Một phe người chơi, ba phe AI, mỗi phe 20–30 người | Kiểm tra cùng thao tác, quyền quyết định trong từng phe, phát triển độc lập và gặp lại phe cũ |
 
-**Thứ tự nên làm** — cho Bến Lau chạy được với một phe AI bên cạnh và mặt đất có thể mở vùng mới ngay từ đầu. Thử kết thúc và chơi lại trước khi thêm nội dung. Dùng cấu hình làng để kiểm tra dài hạn, rồi mở rộng bốn phe và kịch bản ẩn sĩ. Bản đồ nhỏ trong phép thử là vùng chú ý ban đầu, không phải thay đổi luật bản đồ vô hạn.
+**Thứ tự nên làm** — cho cấu hình nhóm khởi đầu nhỏ chạy được với một phe AI bên cạnh và mặt đất có thể mở vùng mới ngay từ đầu. Thử kết thúc và chơi lại trước khi thêm nội dung. Dùng cấu hình làng để kiểm tra dài hạn, rồi mở rộng bốn phe và kịch bản ẩn sĩ. Bản đồ nhỏ trong phép thử là vùng chú ý ban đầu, không phải thay đổi luật bản đồ vô hạn.
 
 ## 2. Sáu giai đoạn phát triển dài hạn
 

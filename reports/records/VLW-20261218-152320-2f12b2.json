@@ -1,0 +1,128 @@
+{
+  "id": "VLW-20261218-152320-2f12b2",
+  "title": "Sa bàn 3D pixelated chi tiết ở cận cảnh và đo tải đám đông đến 100.000 người",
+  "scope": "Cải thiện hình khối, nét vật liệu và tỉ lệ hiển thị ở demo WebGL. Giới hạn chi phí vẽ và đo với dữ liệu tổng hợp. Không đổi máy chủ hay tạo ảnh asset.",
+  "accept": "So cùng camera v23 và mới, chứng minh giới hạn chi phí khung hình với 1.000 và 100.000 người, tách số đang vẽ, kiểm tra chọn và di chuyển trên PC/mobile.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Sa bàn 3D pixelated chi tiết ở cận cảnh và đo tải đám đông đến 100.000 người",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Chụp v23, đo đối chứng và xem các vòng lặp theo dân số.",
+      "reason": "",
+      "changes": {},
+      "seq": 156,
+      "at": "2026-12-18T15:23:20+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "tests/performance/demo-crowd.py": "31673038e15b87f3df82d473d6cd1135fa2e61b83f8fa61da9bd848cb159709e"
+      },
+      "reason": "",
+      "summary": "Tạo phép đo Playwright Chromium SwiftShader cùng seed, bản đồ, mô phỏng, camera và minimap. Lưu v23 vào .vlw-backup/2f12b2-v23.tar.gz, phiên zero-copy 2f12b2. Git master cd6637d có chênh lệch cũ đã ghi nhận.",
+      "test": "Chạy demo-crowd.py 1000 với v23. Lần đầu 212,3 ms trung vị đứng, 214,7 ms lia, 1000 bộ khớp, 8491 lệnh vẽ đứng. Đã tách RNG mô phỏng khỏi UUID Three để so checksum ở lần đo chính.",
+      "risk": "Không tạo 100000 bộ khớp kiểu cũ trên máy chung vì v23 cấp cả nghìn bộ dù nằm ngoài màn hình. Dữ liệu giả, không đo máy chủ.",
+      "rollback": "Bỏ kịch bản đo mới. Chưa đổi bản demo.",
+      "next": "Gộp người theo mức chi tiết. So checksum bước di chuyển trước và sau.",
+      "seq": 157,
+      "at": "2026-12-18T15:24:57+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "c56e82db19828b98c0b078f4de888ca91c88c9a889d6df7fb77be1fd3598ada8",
+        "asset-workspace/demo-web/public/world3d.js": "a64a6eb40e3a1f2ce25cc98d2be4f50f577dc96ebb83f85527701718b3d99cb6",
+        "asset-workspace/demo-web/public/entities3d.js": "988eda92886e99c4d88609eedab574fccc656611b6d69586495fe1d46b4efb6c",
+        "asset-workspace/demo-web/public/index.html": "548fb8c719fed59338c604b260d59dfd438e822585736ab8df299b9703641d20",
+        "asset-workspace/demo-web/public/sw.js": "c3c19dc584733af7da9bef94da1be1bfa82b20a4b7e03b3837865ef9e8ca1154",
+        "asset-workspace/demo-web/public/forms.js": "697f9477570809800b56bf724354b7e75574c3b2f911f7fe2b35ac66e8fcecb1",
+        "asset-workspace/demo-web/public/crowd.js": "64fdd28e6e8ad34215e2ec1b1b6db54557566328c54671f74e56f439dbc38554"
+      },
+      "reason": "",
+      "summary": "Đã gộp hình học vào forms.js, thêm crowd.js lọc camera, giữ khớp cận và người theo dõi, ghép lô bằng InstancedMesh khi đông và gom đại diện theo mặt đất khi quá dày. Giảm vẽ trùng minimap, thêm Tự động chuyển 2×/1× khi zoom và tăng trần zoom 6×. Mốc thử trước khi đổi dáng.",
+      "test": "Chromium 151, 40 mẫu sau 8 khung làm nóng mỗi pha. Đo lại v23 RNG riêng đứng 217,2 ms / lia 218,9 ms với 1000 người, bản thử 66,0 / 69,2 ms, cùng checksum 615264796 và 612752034. Thử 100000 người đứng 115,3 ms, bước mô phỏng 26,4 ms, 53300 trong khung mở rộng và 1176 đại diện. Chưa đạt độ mượt trên CPU.",
+      "risk": "Mốc giữa, chưa kiểm tra đồ họa mới. Thử tải đám đông người thường trong demo, không có AI máy chủ.",
+      "rollback": "Đối chiếu archive v23, gỡ forms.js và crowd.js mới, phục hồi các tệp tương ứng.",
+      "next": "Dựng mái dốc, tán phân nhánh và hình người, tối ưu bước đi rồi đo lại.",
+      "seq": 158,
+      "at": "2026-12-18T15:26:44+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "e75eaaec0b341ad36d056e07e903248293eeff9a87ac6c15dc6e197642febb05",
+        "asset-workspace/demo-web/public/entities3d.js": "13714ffc6d8ee42b35bcba6d53bbe2fc9e469ce24c396fed2d831455d2246c56",
+        "asset-workspace/demo-web/public/world-gen.js": "be300548181fa428821081c8dcebdb878619d108faf4a372df68e908784122ff",
+        "asset-workspace/demo-web/public/world3d.js": "6972a1591aea7dbe077d0dc824f72525e1a2454e5476f29ef3b833995c66b936",
+        "tests/performance/demo-crowd.py": "f890b5974e2d0c809f893a85412d82c413b69a0afcddac14afa4b971a9a96d69"
+      },
+      "reason": "",
+      "summary": "Thay khối bậc bằng mái dốc, ngói so le thu chi tiết theo độ xa, tháp và cối xay thuôn, tán và đá nhiều mặt. Thêm gò má, tóc, tay áo, vảy và mào rồng. Dùng lại danh sách đích theo ô và bán kính, vẫn áp trọng số nhà riêng. Thêm tùy chọn Chrome GPU cho bài đo.",
+      "test": "Xem 8 góc qua Playwright gồm cận người, rừng, rồng, mái. Đo SwiftShader 100000 người sau cache còn 13,4 ms/bước đứng so với 26,4, checksum trùng. Chrome 158 --use-angle=gl dùng Intel UHD CML GT2, Vulkan không tạo WebGL2, GLES rơi về SwiftShader. 1000 người v23/v24 tạm 50,5/18,3 ms khung đứng, 100000 v24 tạm 30,8 ms. Không dùng số khung HUD khi đã tách vòng lặp.",
+      "risk": "Chưa thử nút tạo dân số, chưa có kết quả cuối. Bản cũ không có lọc ngoài camera.",
+      "rollback": "Khôi phục riêng tệp v23 từ bản sao lưu đã ghi và gỡ phần mới.",
+      "next": "Thêm lựa chọn dân số, thử chuyển cỡ lặp, kiểm tra chọn người và đo lại trên GPU.",
+      "seq": 159,
+      "at": "2026-12-18T15:30:15+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "active",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "290e643291e2b1e30d50c51e6a254f2ca56966c583e0d749b3392e6a01ebf0a3",
+        "asset-workspace/demo-web/public/crowd.js": "187561fe64e603431deec9e6f06ed35c6a50c8df5f7eea6ef8b34e16c5ca9b2a",
+        "asset-workspace/demo-web/public/index.html": "65fa438323fa6c72b13c56050d4133afcaac9267f209eb10807c584aec1f2863",
+        "asset-workspace/demo-web/public/sw.js": "7ff4a26dc0d82986a3fba26c1e38f068508889a0e15ea5436d679445f0c88623",
+        "asset-workspace/demo-web/public/world-gen.js": "c7564cd3ab1f8b0bc5ab45e0ab275551e6d18fc1126e93e534567831247bf992",
+        "asset-workspace/demo-web/public/world3d.js": "c53ff5787ab2b69f9a900dfbc3f6d8a2d5ab29c4a3eb50423bcaf5b3feb9deef",
+        "tests/performance/demo-crowd.py": "20724150b8a077286f7dfd50637649dc4cce1faeea3b0aadacb14f63980a66f6",
+        "tests/performance/demo-live.py": "ecc2196bea34e4d293d4c7177ab54529c7c280a8df24d5e1b658d513175b1db8",
+        "tests/unit/demo-crowd.mjs": "09a939ce056f02c1e0b07a7c87bdd8f28a7830099d24f39fdd8ec7496a6b157d"
+      },
+      "reason": "",
+      "summary": "Hoàn thiện v24.2, nút dân số, hiển thị số đại diện, chống đổi qua lại ở ngưỡng chi tiết, kiểm thử đám đông và hai kịch bản đo. 8 tệp HTTP trên 8794 khớp đĩa, không khởi động lại hay triển khai.",
+      "test": "node --check 7 JS, node --test tests/unit/demo-*.mjs 8/8, unittest discover 17/17 và git diff --check đạt. Chrome 158 thử 3 cỡ, chọn hai rồng, 2D, bấm cư dân ở hai tải rồi về 28, không lỗi console/HTTP hoặc tràn ngang ở 1440×900 và 390×844. 1800 mẫu rAF, lia 100000 người 59,78 FPS, P95 22,4 ms. Đối chứng đồng bộ GPU 1000 người đứng 47,3 xuống 20,2 ms, tổng kiểm vị trí trùng cả hai chế độ.",
+      "risk": "Demo chuyển động có gom đại diện, chưa đo AI máy chủ hay điện thoại thật, không dựng 100000 bộ khớp trên v23 để tránh quá tải.",
+      "rollback": "Dùng .vlw-backup/2f12b2-v23.tar.gz cho 6 tệp cũ, gỡ riêng forms.js, crowd.js và các bài thử mới.",
+      "next": "Lưu số đo, ảnh, phim và hướng dẫn đo lại. Chốt báo cáo và bàn giao máy.",
+      "seq": 160,
+      "at": "2026-12-18T15:35:25+07:00",
+      "agent": "Codex (GPT-6)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "reports/evidence/VLW-20261218-152320-2f12b2/README.md": "f311265224f74f3a0bb12a309ff1e53d63ebc1526071da4e6d84aad61b0e5801",
+        "reports/evidence/VLW-20261218-152320-2f12b2/dusk-v24.png": "f97fe61cc64ef09cc34eda3e19cd67185ba4738f4d33a41415eec59f942f3ee9",
+        "reports/evidence/VLW-20261218-152320-2f12b2/forest-v23.png": "e5ba5137b1657fcc4e8777e005b3ee31fc77243a8e5a7efc4daa1c0f9017e86a",
+        "reports/evidence/VLW-20261218-152320-2f12b2/forest-v24.png": "733f254380f535cc72ba9532d775f9eeeed06c2dddefa93613567f0dd48fb816",
+        "reports/evidence/VLW-20261218-152320-2f12b2/live.jsonl": "f8c299ac45bd8f8e31621cc9023e8ff8fb8aa682551478c7e4af892f301c6527",
+        "reports/evidence/VLW-20261218-152320-2f12b2/people-v23.png": "3c1ea999eba6ca201616ae492b4bee239df6691d3a5fe31a4a5cc5f24a52b10c",
+        "reports/evidence/VLW-20261218-152320-2f12b2/people-v24.png": "6248fb5d5b5057a51f1b090106ddb68e16270fc6e38568a6dfc11561c59fc580",
+        "reports/evidence/VLW-20261218-152320-2f12b2/v23.jsonl": "165a3654e280a9bae39ceed89a6a0b797024d8b6ca3868cd94c07c42d2c264cc",
+        "reports/evidence/VLW-20261218-152320-2f12b2/v24.jsonl": "4fb67118752ff79df412f8df0bf34f48099efb095adce8674b8320cbd6c06c6b",
+        "reports/evidence/VLW-20261218-152320-2f12b2/v24.mp4": "8819a1602835ac786029ca16e0729ed0af75ac1a8851cd9df016754b7eea7d0b",
+        "reports/evidence/VLW-20261218-152320-2f12b2/village-v23.png": "70073b1cf35b39384da26f36052858a92baad83e46149fbd82b86e5de067fc9c",
+        "reports/evidence/VLW-20261218-152320-2f12b2/village-v24.png": "4e596dd6a86fb621eb0bb82b05195e9fb12523867b4bc9601c932265e4745d53",
+        "project/STATUS.md": "563b8a2512fc13732f5501d9404f035d51b54b38a6af3935050a69ee6ecacb33",
+        "tests/README.md": "1d4ae3d78c7e38eeaa33775c1b63f647f3804db1012122da258bca7523e111d6",
+        "tests/performance/README.md": "d4f2455b5cab6e55b420020ee5ece759cf513b0b74d6ec11eb49b1e9e35eb881"
+      },
+      "reason": "",
+      "summary": "Chốt sa bàn v24.2 trên master cd6637d. Ghi hướng dẫn, 3 cặp ảnh, hoàng hôn, video và kết quả hai phép đo trong reports/evidence/VLW-20261218-152320-2f12b2. Dọn phiên zero-copy 2f12b2, không tạo ảnh asset, không push, không triển khai hay đổi dịch vụ.",
+      "test": "ffprobe 1088×574, 192 khung, 8 giây. Playwright chạm trong khung 390×844 và bấm ở 1440×900 với 100000 người, đúng ID 82 và 36 vào nhóm theo dõi, thời gian vẫn tiến, không tràn. Intel UHD Chrome 158 đạt trung bình 59,78–60,06 FPS ở 100000, chậm nhất 37 ms, trung vị khi lia vẽ 1066 đại diện. 25 kiểm thử đạt ở mốc 5.",
+      "risk": "Phép đo ngắn trên máy dự án, điện thoại giả lập. Mức 100000 chỉ cập nhật đi lại của demo và gom đại diện theo mật độ. Không đo AI game, từng người đầy đủ cùng lúc hay tải dài. Video bước cố định.",
+      "rollback": "Đối chiếu bản sao .vlw-backup/2f12b2-v23.tar.gz và gỡ riêng phần bổ sung của nhiệm vụ. Giữ lịch sử báo cáo.",
+      "next": "Đã đạt tiêu chí demo. Có thể duyệt trực quan ở 8794/#world với Tự động và zoom 4–6×. Trước khi dùng trong game cần đo với dữ liệu AI và thiết bị mục tiêu.",
+      "seq": 161,
+      "at": "2026-12-18T15:36:33+07:00",
+      "agent": "Codex (GPT-6)"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "VLW-20261216-162106-530589",
+  "title": "Tạo web demo tốc độ cao cho toàn bộ asset trong asset-workspace và gắn domain vulivingworld.tail",
+  "scope": "asset-workspace/demo-web/, deploy/publish-asset-demo-tailscale.sh, asset-workspace/README.md, project/STATUS.md, tests/unit/test_demo_web.py",
+  "accept": "Web demo tự nạp asset-manifest.json, chạy mượt 60fps trên Canvas, tải ảnh/GIF tức thì nhờ RAM cache + Brotli + immutable cache + lazy IntersectionObserver, hỗ trợ 8 hướng/biến thể/tách lớp/so tỷ lệ 1px=30cm/USAGE.md/mobile; chạy nền ổn định qua user systemd trên 127.0.0.1:8794 (không đụng 8795); cấu hình hoặc sẵn sàng xuất bản qua vulivingworld.tail52a635.ts.net; qua unit test, đo tải Chrome Desktop+Mobile và task.py check --strict.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tạo web demo tốc độ cao cho toàn bộ asset trong asset-workspace và gắn domain vulivingworld.tail",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Xây dựng server Node.js tốc độ cao (RAM cache, Brotli/Gzip, ETag, auto-discovery manifest) trong asset-workspace/demo-web/.",
+      "reason": "",
+      "changes": {},
+      "seq": 63,
+      "at": "2026-12-16T16:21:06+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/demo-web/public/app.js": "84dd7a016db6a7a83f23577797d9522b99fd8217a2e0e153387ffcf911f40762",
+        "asset-workspace/demo-web/public/index.html": "05c4f8fefa6a37881f0de974043960859a989917c6a4d44555fa49d48e6a5874",
+        "asset-workspace/demo-web/public/styles.css": "ee844309c489e1ac18fde582eaf83fbc1c13dd0a97dc91b2adab400a54e1fed3",
+        "asset-workspace/demo-web/server.mjs": "c9463100170de4924b13f6e4ecbf56be295c4eb8758316d94c871e3e963121b8",
+        "asset-workspace/README.md": "c516f7ada6cb713a617fe43ba5e3c42916a48cefc414f9e32211b2c13174c49a",
+        "deploy/publish-asset-demo-tailscale.sh": "b7c52c6613172a8d2d79010282d9b868b9fd0d1956da8d18c54291b07d1bc864",
+        "project/STATUS.md": "beb5de5a1e169a399111eceba5b5793f14dbfb8fe72b319420ad191d4f1a281d",
+        "tests/unit/test_demo_web.py": "182beb5d54dcca73377ceebb13f7f5cb422cd4ed40af226ff4297dbc3cd70a3d"
+      },
+      "reason": "",
+      "summary": "Đã xây dựng web demo tốc độ cao cho toàn bộ asset trong asset-workspace/ tại asset-workspace/demo-web/ (Node.js v26 ESM thuần, 0 gói ngoài, 0 CDN ngoài) và chạy nền ổn định qua user systemd vlw-asset-demo.service trên 127.0.0.1:8794 (không đụng vulivingworld.service cổng 8795): (1) Server server.mjs tự động đọc asset-manifest.json (tự cập nhật khi thêm asset mới mà không cần sửa web), RAM cache 64 MB có pre-warm (1,25 MB thực tế), nén Brotli/Gzip trước trong RAM, ETag/304, Cache-Control immutable kèm ?v=<mtime>, bảo mật chặn path traversal và đuôi .py; (2) Giao diện public/{index.html,styles.css,app.js} trình diễn Canvas 60fps với createImageBitmap cache, nạp trước biến thể lúc rảnh, chọn 8 hướng + tự xoay + 4 nền kiểm tra (Cỏ thế giới/Đá đêm/Giấy sáng/Ô caro) + so người 4x6 cạnh bên + 6 tab (8 hướng trực tiếp 0 request thêm, Bộ GIF lọc theo hành động + IntersectionObserver nạp lười, Bảng duyệt & bảng tệp phân loại, Tách lớp paper-doll ghép trực tiếp, So tỷ lệ thực 1px=30cm cho đủ 5 bộ, Trình xem USAGE.md/art_brief.md); (3) Sửa lỗi parse hậu tố hướng kép (down_left/up_right khớp trước left/right) phát hiện khi soi ảnh chụp Chrome; (4) Tạo deploy/publish-asset-demo-tailscale.sh (--root, --subpath, --rollback) và cập nhật asset-workspace/README.md, project/STATUS.md, tests/unit/test_demo_web.py. Chưa tự chạy sudo để sửa cấu hình Tailscale Funnel trên /run/vulivingworld-tailscale/tailscaled.sock vì tailscaled yêu cầu quyền root (đã chuẩn bị sẵn 1 lệnh sudo gọn cho chủ dự án).",
+      "test": "unittest 16/16 OK (gồm 3 bài test_demo_web.py kiểm tra health, catalog đủ 5 bộ & 8 hướng mỗi hành động, nén Brotli/Gzip, ETag 304, cache immutable, chặn path traversal/.py và /api/doc); Google Chrome headless 1440x900 đo thực tế TTFB 1,9 ms, DOM ready 21,3 ms, Load 68,2 ms, FCP 88 ms, 0 lỗi console, 0 lỗi HTTP, overflow_x=false, soi mắt xác nhận ảnh chụp desktop hero + so tỷ lệ 1:1 + mobile 390x844 (overflow_x=false, 0 lỗi); systemctl --user is-active vlw-asset-demo.service = active; curl 127.0.0.1:8794/api/health trả ok=true; git diff --check sạch. Phần chưa chạy: áp dụng tuyến Funnel trên https://vulivingworld.tail52a635.ts.net (bị chặn quyền root vì OperatorUser=None trên vulivingworld-tailscale).",
+      "risk": "Chủ dự án cần chạy một lần lệnh sudo bash deploy/publish-asset-demo-tailscale.sh --root (hoặc --subpath) để gắn https://vulivingworld.tail52a635.ts.net vào 127.0.0.1:8794; lưu ý vulivingworld-funnel.service khi khởi động lại máy vẫn mặc định trỏ / về 8795 trừ khi sửa unit hệ thống.",
+      "rollback": "systemctl --user disable --now vlw-asset-demo.service && rm -f ~/.config/systemd/user/vlw-asset-demo.service; hoàn tác tệp trong kho theo git checkout -- asset-workspace/README.md project/STATUS.md và xóa asset-workspace/demo-web/ deploy/publish-asset-demo-tailscale.sh tests/unit/test_demo_web.py.",
+      "next": "Chủ dự án mở thử http://127.0.0.1:8794/ hoặc chạy sudo bash deploy/publish-asset-demo-tailscale.sh --root (hoặc --subpath) để bật ngay trên https://vulivingworld.tail52a635.ts.net.",
+      "seq": 64,
+      "at": "2026-12-16T16:27:18+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

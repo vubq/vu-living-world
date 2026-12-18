@@ -13,6 +13,8 @@
 | [packages/protocol](../packages/protocol/README.md) | Hợp đồng dữ liệu giữa các thành phần | Mã lệnh ổn định, kiểm tra phiên bản, tránh xử lý lặp |
 | [packages/persistence](../packages/persistence/README.md) | Lưu, phục hồi, chuyển lượt, chuyển đổi định dạng | Dữ liệu thử tách riêng, bảo toàn quyền và lịch sử |
 | [data](../data/README.md) | Cấu trúc dữ liệu, định nghĩa, kịch bản | Nội dung có thể đọc và kiểm tra tự động |
+| [skills](../SKILLS.md) | Kho nguồn duy nhất của cả 25 skill phát triển, kiểm thử, tài liệu và đồ họa | Dùng chung cho mọi AI. Một thư mục liên kết tương đối duy nhất tại `.agents/skills/` ở gốc |
+| [asset-workspace](../asset-workspace/README.md) | Kho AI chờ duyệt (5 bộ sprite), [chỉ dẫn AI](../asset-workspace/AGENTS.md), quy chuẩn mỹ thuật và môi trường Python riêng | Dùng `prepare.py` zero-copy, dọn `work/` sau khi xong. Chỉ chuyển phiên bản chủ dự án duyệt sang `assets/` |
 | [assets](../assets/README.md) | Tư liệu nguồn và tài nguyên dùng trong game | Ghi nguồn gốc, phiên bản và cách xuất |
 | [config](../config/README.md) | Thiết lập mẫu an toàn | Không chứa cấu hình riêng và bí mật thật |
 | [tests](../tests/README.md) | Kiểm thử đơn vị, tích hợp, kịch bản, hiệu năng, mẫu | Ghi rõ đầu vào và cách tái hiện |

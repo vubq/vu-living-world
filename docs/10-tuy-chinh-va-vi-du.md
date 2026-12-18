@@ -107,7 +107,7 @@ Câu hỏi đánh giá sau 100 năm là người chơi có thể kể lại mộ
 
 ## 7. Mẫu màn hình kết quả và các dòng thời gian
 
-> **Kết thúc hành trình · Thanh Vân**  
+> **Kết thúc hành trình · [Tên cộng đồng do thế giới sinh]**\
 > Tồn tại 1.285 năm · Dân số cao nhất 128.450 · 52 thế hệ · 38 thành phố · 215 phát minh  
 > Xem lại lịch sử · Chơi lại trong thế giới cũ · Xóa thế giới và tạo mới · Thoát game
 
@@ -115,11 +115,11 @@ Số trên minh họa bố cục. Nên ghi rõ mốc đo như số thành phố 
 
 | Năm thế giới | Ví dụ một lịch sử liên tục |
 |---|---|
-| 0 | Lượt 1 lập làng Thanh Vân. |
-| 500 | Thanh Vân phát triển thành đế quốc. |
+| 0 | Lượt 1 lập một khu định cư mới ở điểm ngẫu nhiên. |
+| 500 | Khu định cư lượt 1 phát triển thành đế quốc. |
 | 800 | Người chơi chủ động kết thúc. AI tiếp quản đế quốc. Lượt 2 bắt đầu ở lục địa khác cùng năm. |
 | 1.200 | Nhóm mới lập tông môn tu tiên. |
-| 1.500 | Tông môn gặp đế quốc Thanh Vân. Hai bên phải thiết lập quan hệ từ kinh nghiệm thật. |
+| 1.500 | Tông môn gặp đế quốc từ lượt 1. Hai bên phải thiết lập quan hệ từ kinh nghiệm thật. |
 | 1.800 | Thành viên cuối cùng của tông môn mất. Người chơi giữ thế giới, lượt 3 bắt đầu với một nhóm thú nhân. |
 | 2.500 | Nhóm phát hiện truyền thừa từ lượt 2, có thể học nếu tương thích. |
 | 3.000 | Người chơi xác nhận xóa thế giới. Thế giới mới không còn lịch sử trên. |

@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261217-115709-266cf2",
+  "title": "Khảo sát và đánh giá bộ tài nguyên Evil Hunter Tycoon trong ~/Downloads (chỉ đọc)",
+  "scope": "read-only ~/Downloads (Evil-Hunter-Tycoon-1.421-assets, Evil-Hunter-Web, Evil+Hunter+Tycoon_1.421_APKPure.xapk)",
+  "accept": "Kiểm kê chính xác cấu trúc, dung lượng, định dạng, kích thước sprite/tile/UI và đánh giá trực quan bằng mắt mẫu đại diện cùng mức độ phù hợp kỹ thuật, mỹ thuật và rủi ro bản quyền đối với VuLivingWorld; không sửa đổi hay sao chép tệp vào dự án; task.py check --strict sạch",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Khảo sát và đánh giá bộ tài nguyên Evil Hunter Tycoon trong ~/Downloads (chỉ đọc)",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Kiểm kê dung lượng, cây thư mục và thống kê định dạng/kích thước ảnh trong ~/Downloads",
+      "reason": "",
+      "changes": {},
+      "seq": 112,
+      "at": "2026-12-17T11:57:09+07:00",
+      "agent": "Antigravity (Gemini)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Hoàn tất khảo sát chỉ đọc và đánh giá bộ tài nguyên Evil Hunter Tycoon 1.421 trong ~/Downloads (Evil+Hunter+Tycoon_1.421_APKPure.xapk 361 MB, Evil-Hunter-Tycoon-1.421-assets 333 MB gồm 10.410 Sprites, 17.816 Parts tách bộ phận, 57 bộ Spine, 119 Textures, 142 Audio WAV, và Evil-Hunter-Web 1,2 MB demo HTML/Canvas kèm rig.js tự đọc Spine). Đã kiểm tra bằng mắt các ảnh preview, map_new01.png và số liệu pixel/ASTC để đánh giá cả điểm mạnh mỹ thuật/kiến trúc (công trình 2.5D isometric sắc nét, hệ paper-doll + Spine modular cực kỳ tiết kiệm để đa dạng hóa trang phục/vũ khí/quái, UI rõ ràng) lẫn các điểm không tương thích với VuLivingWorld (bản đồ là ảnh vẽ tay nguyên tấm 1024-1260px chứ không phải tileset tự sinh vô hạn, nhân vật 21x39 viền đen dày kiểu chibi 2 hướng chứ không phải 4x6 không viền 8 hướng chuẩn 1px=30cm, texture atlas nén ASTC 4x4 vỡ màu & bán trong suốt hàng trăm nghìn pixel) và nhấn mạnh rủi ro pháp lý bản quyền thương mại (chỉ tham khảo học hỏi, tuyệt đối không đưa vào repo/game VuLivingWorld).",
+      "test": "Chỉ đọc; kiểm kê thư mục bằng ls/du/find, thống kê bằng Python/PIL trên Sprites/Parts/Textures/Spine và đọc trực quan 3 ảnh (Evil-Hunter-Tycoon-1.421-assets/preview.png, Evil-Hunter-Web/preview.png, Textures/map_new01.png) cùng Evil-Hunter-Web/README.md; không thay đổi tệp dự án.",
+      "risk": "Đây là tài nguyên trích xuất từ game thương mại Evil Hunter Tycoon (SuperPlanet) — vi phạm bản quyền nếu dùng trực tiếp trong sản phẩm hoặc kho mã nguồn của VuLivingWorld.",
+      "rollback": "Không cần hoàn tác (khảo sát chỉ đọc, không sửa tệp nào).",
+      "next": "Nếu chủ dự án muốn học theo điểm mạnh của phong cách này (ví dụ hệ công trình 3/4 ấm áp, cây cối có độ sâu, hệ paper-doll/mặc trang bị, UI thanh dưới), áp dụng làm nguồn cảm hứng khi tự dựng asset gốc của VuLivingWorld.",
+      "seq": 113,
+      "at": "2026-12-17T11:58:25+07:00",
+      "agent": "Antigravity (Gemini)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "VLW-20261217-092720-4fc6c7",
+  "title": "Lập kế hoạch chi tiết lộ trình tạo asset cho VuLivingWorld",
+  "scope": "Chỉ đọc: README.md, docs/*, project/BACKLOG.md, project/decisions/0004-*.md, asset-workspace/docs/*",
+  "accept": "Hoàn thiện kế hoạch tạo asset chi tiết bám sát GDD/docs 1.2, ADR 0004 và quy chuẩn asset-workspace (mã, cỡ pixel 1px=30cm, phương pháp vẽ tay vs Gemini, mask HD-2D, UI/font, thứ tự ưu tiên theo đợt và quy trình phối hợp với web demo)",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Lập kế hoạch chi tiết lộ trình tạo asset cho VuLivingWorld",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Đọc các chương thiết kế thế giới, sinh học, kinh tế, kiến trúc và điều khiển để lập danh mục & lộ trình tạo asset chuẩn xác",
+      "reason": "",
+      "changes": {},
+      "seq": 88,
+      "at": "2026-12-17T09:27:20+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {},
+      "reason": "",
+      "summary": "Đã đối chiếu README 1.2, docs/02,04,05,06, mục lục 25 chương GDD, project/BACKLOG.md (P01–P07), ADR 0004 và mã nguồn demo-web hiện tại để lập kế hoạch tổng thể sản xuất asset (5 đợt từ Đợt 0 đến Đợt 4) gắn chặt với lộ trình nâng cấp web demo (3 mốc Demo 1–3). Kế hoạch phân rõ mã định danh tiếp theo (chr003, crt005, bld001, prp001, itm001, vfx001, til001, ui001), kích thước theo 1px=30cm, phân luồng vẽ tay vs Gemini do chủ dự án tự sinh, hợp đồng 3 mask HD-2D (_emissive/_snow/_team + built 0..1), bộ UI/font tiếng Việt pixel 100% và checklist QA 3 tầng. Chỉ đọc, không sửa mã hay dịch vụ.",
+      "test": "Chỉ đọc; đối chiếu tài liệu thiết kế, manifest và demo-web; task.py check --strict",
+      "risk": "Chưa lưu kế hoạch thành tệp tài liệu cố định vì chờ chủ dự án duyệt và chốt thứ tự ưu tiên; không sửa mã hay dịch vụ.",
+      "rollback": "Không áp dụng (chỉ đọc).",
+      "next": "Chờ chủ dự án xem kế hoạch và yêu cầu cụ thể asset hoặc hạng mục web demo muốn thực hiện trước.",
+      "seq": 89,
+      "at": "2026-12-17T09:28:15+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

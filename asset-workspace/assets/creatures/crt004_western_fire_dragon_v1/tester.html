@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>VuLivingWorld — Playable 8-Direction Western Fire Dragon (crt004) vs 4×6 Human</title>
+<style>
+  :root {
+    --bg: #180d0e;
+    --panel: #261617;
+    --border: #6b3634;
+    --text: #f2e8e2;
+    --muted: #b89a90;
+    --accent: #f7e36e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 { margin: 0; font-size: 18px; color: var(--accent); text-align: center; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: -6px; text-align: center; }
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 12px;
+    max-width: 100%;
+  }
+  canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border: 1px solid var(--border);
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    align-items: center;
+    font-size: 12px;
+  }
+  button {
+    background: #1c1011;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+  }
+  button.active, button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .hud { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>VuLivingWorld — Rồng Lửa Phương Tây (crt004) 8 Hướng · 12 FPS (480 Frames, 60×51 Borderless trong 80×80) · 1px = 30cm</h1>
+  <div class="sub">WASD / Mũi tên (đi chéo 8 hướng) · Giữ <b>Shift</b> + WASD: <b>Đập cánh bay 8 hướng (Fly)</b> · <b>Space</b>: Phun lửa dung nham 8 hướng · <b>E</b>: Gầm giương cánh · <b>Tab</b>: Đổi Rồng / Người</div>
+
+  <div class="card">
+    <canvas id="stage" width="720" height="440"></canvas>
+    <div class="controls">
+      <span>Điều khiển:</span>
+      <button data-ctrl="dragon" class="active">Rồng Lửa Phương Tây</button>
+      <button data-ctrl="human">Người 4×6 (8 hướng)</button>
+      <span>Vòng lặp Rồng:</span>
+      <button data-lock="auto" class="active">Tự do (WASD)</button>
+      <button data-lock="idle">Idle</button>
+      <button data-lock="walk">Walk</button>
+      <button data-lock="fly">Fly</button>
+      <button data-lock="roar_flare">Roar</button>
+      <button data-lock="fire_breath">Fire Breath</button>
+      <button id="spinBtn">Xoay 360°: TẮT</button>
+    </div>
+    <div class="controls">
+      <span>Hướng Rồng:</span>
+      <button data-dir="down">↓ S</button>
+      <button data-dir="down_left">↙ SW</button>
+      <button data-dir="left" class="active">← W</button>
+      <button data-dir="up_left">↖ NW</button>
+      <button data-dir="up">↑ N</button>
+      <button data-dir="up_right">↗ NE</button>
+      <button data-dir="right">→ E</button>
+      <button data-dir="down_right">↘ SE</button>
+    </div>
+    <div class="controls">
+      <span>Loài Rồng:</span>
+      <button data-dvar="volcanic" class="active">Đỏ Dung Nham</button>
+      <button data-dvar="obsidian">Đen Núi Lửa</button>
+      <button data-dvar="gold">Vàng Hoàng Kim</button>
+      <span>Biome:</span>
+      <button data-biome="savanna">Savanna</button>
+      <button data-biome="grass" class="active">Cỏ dịu</button>
+      <button data-biome="night">Tuyết đêm</button>
+      <span>Zoom:</span>
+      <button data-scale="2">2×</button>
+      <button data-scale="4" class="active">4×</button>
+      <button id="shBtn" class="active">Bóng đổ SE: BẬT</button>
+    </div>
+    <div class="hud" id="hud">Control: DRAGON · State: idle_left</div>
+  </div>
+
+<script>
+const DW = 80, DH = 80;
+const DRAGON_URLS = {
+  volcanic: "./crt004_western_fire_dragon_sheet.png",
+  obsidian: "./variants/crt004_western_fire_dragon_var_obsidian_volcanic_sheet.png",
+  gold: "./variants/crt004_western_fire_dragon_var_imperial_gold_sheet.png"
+};
+const dragonImgs = {};
+for (const [k, u] of Object.entries(DRAGON_URLS)) {
+  const im = new Image(); im.src = u; dragonImgs[k] = im;
+}
+const humanImg = new Image();
+humanImg.src = "../../characters/chr001_human_male_v1/chr001_human_male_sheet.png";
+const fireImg = new Image();
+fireImg.src = "../../characters/chr001_human_male_v1/chr001_human_male_campfire_9x8_sheet.png";
+
+const stage = document.getElementById("stage");
+const ctx = stage.getContext("2d");
+const hud = document.getElementById("hud");
+
+const DIRS_8 = ["down", "down_left", "left", "up_left", "up", "up_right", "right", "down_right"];
+const D_NF = 12;
+const D_ACTS = {
+  idle:        { rowBase: 0,  durs: [85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 75, 85] },
+  walk:        { rowBase: 8,  durs: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72] },
+  fly:         { rowBase: 16, durs: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] },
+  roar_flare:  { rowBase: 24, durs: [72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72] },
+  fire_breath: { rowBase: 32, durs: [75, 70, 65, 65, 65, 70, 70, 70, 70, 70, 75, 80] }
+};
+const BREATH_GLOW_OFF = {
+  down: [40, 56], down_left: [16, 44], left: [10, 36], up_left: [16, 20],
+  up: [40, 10], up_right: [64, 20], right: [70, 36], down_right: [64, 44]
+};
+const SHADOW_OFF = {
+  down: [42, 65, 22], down_left: [40, 64, 23], left: [46, 64, 25], up_left: [41, 63, 23],
+  up: [42, 64, 22], up_right: [39, 63, 23], right: [34, 64, 25], down_right: [40, 64, 23]
+};
+
+function vecToDir8(dx, dy) {
+  if (dx === 0 && dy > 0) return "down";
+  if (dx < 0 && dy > 0) return "down_left";
+  if (dx < 0 && dy === 0) return "left";
+  if (dx < 0 && dy < 0) return "up_left";
+  if (dx === 0 && dy < 0) return "up";
+  if (dx > 0 && dy < 0) return "up_right";
+  if (dx > 0 && dy === 0) return "right";
+  if (dx > 0 && dy > 0) return "down_right";
+  return "down";
+}
+
+let biome = "grass";
+let scale = 4;
+let showShadow = true;
+let dVar = "volcanic";
+let controlMode = "dragon";
+let lockAct = "auto";
+let autoSpin = false, spinTimer = 0;
+
+const dragon = { x: 60, y: 16, dir: "left", act: "idle", frame: 0, timer: 0, actionLock: 0 };
+const firePos = { x: 18, y: 74 };
+const human = { x: 34, y: 75, dir: "right", walking: false, frame: 0, timer: 0 };
+let cfFrame = 0, cfTimer = 0;
+const keys = new Set();
+
+function syncDirButtons() {
+  document.querySelectorAll("[data-dir]").forEach(b => b.classList.toggle("active", b.dataset.dir === dragon.dir));
+}
+
+window.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"," ","tab"].includes(k)) e.preventDefault();
+  if (k === "tab") {
+    controlMode = controlMode === "dragon" ? "human" : "dragon";
+    document.querySelectorAll("[data-ctrl]").forEach(b => b.classList.toggle("active", b.dataset.ctrl === controlMode));
+  }
+  if (controlMode === "dragon" && lockAct === "auto" && dragon.actionLock <= 0) {
+    if (k === " ") {
+      dragon.act = "fire_breath"; dragon.frame = 0; dragon.timer = 0; dragon.actionLock = 855;
+    } else if (k === "e") {
+      dragon.act = "roar_flare"; dragon.frame = 0; dragon.timer = 0; dragon.actionLock = 864;
+    }
+  }
+  keys.add(k);
+});
+window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+
+function bindGroup(sel, cb) {
+  document.querySelectorAll(sel).forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(sel).forEach(x => x.classList.toggle("active", x === b));
+      cb(b);
+    };
+  });
+}
+bindGroup("[data-ctrl]", b => controlMode = b.dataset.ctrl);
+bindGroup("[data-lock]", b => { lockAct = b.dataset.lock; dragon.frame = 0; dragon.timer = 0; });
+bindGroup("[data-dir]", b => { dragon.dir = b.dataset.dir; autoSpin = false; document.getElementById("spinBtn").classList.remove("active"); document.getElementById("spinBtn").textContent = "Xoay 360°: TẮT"; });
+bindGroup("[data-dvar]", b => dVar = b.dataset.dvar);
+bindGroup("[data-biome]", b => biome = b.dataset.biome);
+bindGroup("[data-scale]", b => scale = parseInt(b.dataset.scale, 10));
+document.getElementById("shBtn").onclick = () => {
+  showShadow = !showShadow;
+  const b = document.getElementById("shBtn");
+  b.classList.toggle("active", showShadow);
+  b.textContent = "Bóng đổ SE: " + (showShadow ? "BẬT" : "TẮT");
+};
+document.getElementById("spinBtn").onclick = () => {
+  autoSpin = !autoSpin;
+  const b = document.getElementById("spinBtn");
+  b.classList.toggle("active", autoSpin);
+  b.textContent = "Xoay 360°: " + (autoSpin ? "BẬT" : "TẮT");
+};
+
+function drawGround(w, h, s) {
+  const cols = Math.ceil(w / s), rows = Math.ceil(h / s);
+  const pal = {
+    savanna: ["#ada353", "#a79d4e", "#b4ab58", "#8d8342"],
+    grass:   ["#507544", "#4c7041", "#557a47", "#385732"],
+    night:   ["#4a5b8e", "#435383", "#506296", "#32415f"]
+  }[biome];
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const hsh = ((x * 37 + y * 17) ^ (x * 13)) % 9;
+      let c = hsh < 5 ? pal[0] : (hsh < 7 ? pal[1] : pal[2]);
+      if ((x * 19 + y * 29) % 41 === 0) c = pal[3];
+      ctx.fillStyle = c;
+      ctx.fillRect(x * s, y * s, s, s);
+    }
+  }
+}
+
+function drawDragonShadow(dx, dy, s) {
+  if (!showShadow) return;
+  const flySc = [0.80, 0.78, 0.74, 0.70, 0.66, 0.64, 0.64, 0.66, 0.70, 0.74, 0.78, 0.80][dragon.frame] || 0.72;
+  const sc = dragon.act === "fly" ? flySc : (dragon.act === "roar_flare" && dragon.frame >= 3 && dragon.frame <= 8 ? 1.07 : 1.0);
+  const [scx, scy, srx] = SHADOW_OFF[dragon.dir] || [42, 64, 22];
+  const cx = dx + scx, cy = dy + scy;
+  const rx = srx * sc, ry = 5.5 * sc;
+  ctx.fillStyle = "rgba(18, 16, 10, 0.29)";
+  for (let py = -7; py <= 7; py++) {
+    for (let px = -28; px <= 28; px++) {
+      if ((px / rx) ** 2 + (py / ry) ** 2 <= 1.0) {
+        ctx.fillRect((cx + px) * s, (cy + py) * s, s, s);
+      }
+    }
+  }
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(50, now - last);
+  last = now;
+
+  if (autoSpin) {
+    spinTimer += dt;
+    if (spinTimer >= 650) {
+      spinTimer -= 650;
+      dragon.dir = DIRS_8[(DIRS_8.indexOf(dragon.dir) + 1) % 8];
+      syncDirButtons();
+    }
+  }
+
+  let vx = 0, vy = 0;
+  if (keys.has("w") || keys.has("arrowup")) vy -= 1;
+  if (keys.has("s") || keys.has("arrowdown")) vy += 1;
+  if (keys.has("a") || keys.has("arrowleft")) vx -= 1;
+  if (keys.has("d") || keys.has("arrowright")) vx += 1;
+
+  const gw = Math.floor(stage.width / scale), gh = Math.floor(stage.height / scale);
+
+  if (controlMode === "human") {
+    if (vx !== 0 || vy !== 0) {
+      const l = Math.hypot(vx, vy);
+      human.x += (vx / l) * 20 * (dt / 1000);
+      human.y += (vy / l) * 20 * (dt / 1000);
+      human.dir = vecToDir8(vx, vy);
+      human.walking = true;
+    } else {
+      human.walking = false;
+    }
+    if (lockAct !== "auto") dragon.act = lockAct;
+  } else {
+    human.walking = false;
+    if (lockAct !== "auto") {
+      dragon.act = lockAct;
+    } else if (dragon.actionLock > 0) {
+      dragon.actionLock -= dt;
+      if (dragon.actionLock <= 0) { dragon.act = "idle"; dragon.frame = 0; dragon.timer = 0; }
+    } else {
+      const flying = keys.has("shift");
+      if (vx !== 0 || vy !== 0) {
+        const l = Math.hypot(vx, vy);
+        const spd = (flying ? 56 : 24) * (dt / 1000);
+        dragon.x += (vx / l) * spd;
+        dragon.y += (vy / l) * spd;
+        dragon.dir = vecToDir8(vx, vy);
+        syncDirButtons();
+        const target = flying ? "fly" : "walk";
+        if (dragon.act !== target) { dragon.act = target; dragon.frame = 0; dragon.timer = 0; }
+      } else {
+        const target = flying ? "fly" : "idle";
+        if (dragon.act !== target) { dragon.act = target; dragon.frame = 0; dragon.timer = 0; }
+      }
+    }
+  }
+
+  human.x = Math.max(0, Math.min(gw - 8, human.x));
+  human.y = Math.max(0, Math.min(gh - 8, human.y));
+  dragon.x = Math.max(-10, Math.min(gw - DW + 10, dragon.x));
+  dragon.y = Math.max(-6, Math.min(gh - DH + 6, dragon.y));
+
+  human.timer += dt;
+  const hDur = human.walking ? 140 : 280;
+  if (human.timer >= hDur) { human.timer -= hDur; human.frame = (human.frame + 1) % 4; }
+
+  const dDef = D_ACTS[dragon.act];
+  dragon.timer += dt;
+  if (dragon.timer >= dDef.durs[dragon.frame]) { dragon.timer -= dDef.durs[dragon.frame]; dragon.frame = (dragon.frame + 1) % D_NF; }
+
+  cfTimer += dt;
+  if (cfTimer >= 140) { cfTimer -= 140; cfFrame = (cfFrame + 1) % 4; }
+
+  ctx.imageSmoothingEnabled = false;
+  drawGround(stage.width, stage.height, scale);
+
+  if (biome === "night") {
+    ctx.fillStyle = "rgba(8, 14, 28, 0.36)";
+    ctx.fillRect(0, 0, stage.width, stage.height);
+    const fx = (firePos.x + 4.5) * scale, fy = (firePos.y + 4) * scale;
+    const g1 = ctx.createRadialGradient(fx, fy, scale, fx, fy, scale * 18);
+    g1.addColorStop(0, "rgba(243, 177, 61, 0.45)");
+    g1.addColorStop(1, "rgba(243, 177, 61, 0)");
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, stage.width, stage.height);
+    if (dragon.act === "fire_breath" && dragon.frame >= 2 && dragon.frame <= 9) {
+      const [gx, gy] = BREATH_GLOW_OFF[dragon.dir] || [40, 44];
+      const bx = (dragon.x + gx) * scale;
+      const by = (dragon.y + gy) * scale;
+      const g2 = ctx.createRadialGradient(bx, by, scale * 2, bx, by, scale * 32);
+      const col = dVar === "gold" ? "255, 208, 77" : "239, 107, 39";
+      g2.addColorStop(0, `rgba(${col}, 0.62)`);
+      g2.addColorStop(1, `rgba(${col}, 0)`);
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, stage.width, stage.height);
+    }
+  }
+
+  const dDirIdx = DIRS_8.indexOf(dragon.dir);
+  const drawables = [
+    {
+      y: firePos.y + 7,
+      fn: () => {
+        if (!fireImg.complete || !fireImg.naturalWidth) return;
+        if (showShadow) {
+          ctx.fillStyle = "rgba(18, 16, 10, 0.25)";
+          ctx.fillRect((firePos.x + 2) * scale, (firePos.y + 7) * scale, 7 * scale, scale);
+        }
+        ctx.drawImage(fireImg, cfFrame * 9, 0, 9, 8, firePos.x * scale, firePos.y * scale, 9 * scale, 8 * scale);
+      }
+    },
+    {
+      y: Math.round(human.y) + 7,
+      fn: () => {
+        if (!humanImg.complete || !humanImg.naturalWidth) return;
+        const hx = Math.round(human.x), hy = Math.round(human.y);
+        if (showShadow) {
+          ctx.fillStyle = "rgba(18, 16, 10, 0.29)";
+          ctx.fillRect((hx + 3) * scale, (hy + 7) * scale, 4 * scale, scale);
+        }
+        const row = (human.walking ? 8 : 0) + DIRS_8.indexOf(human.dir);
+        ctx.drawImage(humanImg, human.frame * 8, row * 8, 8, 8, hx * scale, hy * scale, 8 * scale, 8 * scale);
+      }
+    },
+    {
+      y: Math.round(dragon.y) + 65 + (dragon.act === "fly" ? 200 : 0),
+      fn: () => {
+        const im = dragonImgs[dVar];
+        if (!im || !im.complete || !im.naturalWidth) return;
+        const dx = Math.round(dragon.x), dy = Math.round(dragon.y);
+        drawDragonShadow(dx, dy, scale);
+        const row = dDef.rowBase + dDirIdx;
+        ctx.drawImage(im, dragon.frame * DW, row * DH, DW, DH, dx * scale, dy * scale, DW * scale, DH * scale);
+      }
+    }
+  ];
+  drawables.sort((a, b) => a.y - b.y).forEach(d => d.fn());
+
+  const im = dragonImgs[dVar];
+  if (im && im.complete && im.naturalWidth) {
+    ctx.fillStyle = "rgba(24, 13, 14, 0.82)";
+    ctx.fillRect(6, 6, 98, 84);
+    const row = dDef.rowBase + dDirIdx;
+    ctx.drawImage(im, dragon.frame * DW, row * DH, DW, DH, 20, 6, DW, DH);
+    if (humanImg.complete && humanImg.naturalWidth) {
+      ctx.drawImage(humanImg, 0, 0, 8, 8, 10, 68, 8, 8);
+    }
+  }
+
+  hud.textContent = `Control: ${controlMode.toUpperCase()} · Dragon: ${dragon.act}_${dragon.dir} (F${dragon.frame + 1}/${D_NF}) · Loài: ${dVar} · Zoom: ${scale}×`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

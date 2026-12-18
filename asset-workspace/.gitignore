@@ -1,0 +1,4 @@
+# Thư mục làm việc tạm (tạo bởi prepare.py zero-copy); thành phẩm đưa về assets/ chờ duyệt.
+work/
+demo-web/rust-server/target/
+demo-web/.cache/

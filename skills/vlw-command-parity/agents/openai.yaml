@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quyền điều khiển và AI tự quản"
+  short_description: "Quyền điều khiển và AI tự quản trong VuLivingWorld"
+  default_prompt: "Dùng $vlw-command-parity để hỗ trợ công việc sau trong VuLivingWorld."

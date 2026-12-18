@@ -1,0 +1,38 @@
+{
+  "id": "VLW-20261216-162944-db915f",
+  "title": "Hỗ trợ tự động tiền tố /assets trong demo-web và sửa đích --subpath cho Tailscale Funnel",
+  "scope": "asset-workspace/demo-web/server.mjs, deploy/publish-asset-demo-tailscale.sh, tests/unit/test_demo_web.py",
+  "accept": "server.mjs xử lý mượt cả / lẫn /assets (tự 301 /assets -> /assets/ và phục vụ /assets/api/catalog, /assets/files/...); deploy/publish-asset-demo-tailscale.sh --subpath trỏ đúng http://127.0.0.1:8794/assets; unittest và task.py check --strict đạt.",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Hỗ trợ tự động tiền tố /assets trong demo-web và sửa đích --subpath cho Tailscale Funnel",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Cập nhật server.mjs, deploy/publish-asset-demo-tailscale.sh, test_demo_web.py và khởi động lại vlw-asset-demo.service.",
+      "reason": "",
+      "changes": {},
+      "seq": 65,
+      "at": "2026-12-16T16:29:44+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/demo-web/server.mjs": "223bc0fab9f16d451a38dba30f2ebbbcc9db9a1aa3bd421074dc3a9b02c75f52",
+        "deploy/publish-asset-demo-tailscale.sh": "719c82484c383e4bcfbb3681c66048b87641521dd09bf3fbfe160c9c8345dc51",
+        "tests/unit/test_demo_web.py": "286f6ffd22f2fd67c0dd94dbbd7097242cbfad2433cfc93c1cc548964bf838ea"
+      },
+      "reason": "",
+      "summary": "Đã bổ sung tự động tách tiền tố /assets (và 301 /assets -> /assets/) trong asset-workspace/demo-web/server.mjs, cập nhật deploy/publish-asset-demo-tailscale.sh --subpath trỏ đúng http://127.0.0.1:8794/assets để tránh lỗi phân giải đường dẫn tương đối khi truy cập không có dấu gạch chéo cuối, khởi động lại vlw-asset-demo.service và bổ sung test_assets_subpath_redirect_and_routing trong tests/unit/test_demo_web.py. Kiểm tra tailscale funnel status xác nhận nguyên nhân 404 hiện tại là tuyến Funnel trên vulivingworld.tail52a635.ts.net vẫn chỉ trỏ / -> 127.0.0.1:8795 do chưa chạy lệnh sudo.",
+      "test": "unittest 17/17 OK (gồm test_assets_subpath_redirect_and_routing); curl -I http://127.0.0.1:8794/assets trả 301 -> /assets/, curl -I http://127.0.0.1:8794/assets/ trả 200 OK; git diff --check sạch.",
+      "risk": "Cần chủ dự án chạy 1 lệnh sudo bash deploy/publish-asset-demo-tailscale.sh --subpath (hoặc --root) để Tailscale Funnel mở tuyến thực tế trên https://vulivingworld.tail52a635.ts.net.",
+      "rollback": "Khôi phục 3 tệp theo git checkout -- asset-workspace/demo-web/server.mjs deploy/publish-asset-demo-tailscale.sh tests/unit/test_demo_web.py và systemctl --user restart vlw-asset-demo.service.",
+      "next": "Chủ dự án chạy sudo bash deploy/publish-asset-demo-tailscale.sh --subpath (hoặc --root) rồi tải lại https://vulivingworld.tail52a635.ts.net/assets.",
+      "seq": 66,
+      "at": "2026-12-16T16:30:10+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

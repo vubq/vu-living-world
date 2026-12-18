@@ -1,0 +1,62 @@
+{
+  "id": "VLW-20261217-104857-cbef15",
+  "title": "Tạo bộ tài nguyên địa hình nước động til002_water_river_sea_v1 (64 ô x 4 khung sóng, 4 mùa có đóng băng mùa Đông) và nâng cấp Web Demo",
+  "scope": "asset-workspace/assets/tiles/til002_water_river_sea_v1/, asset-workspace/assets/asset-manifest.json, asset-workspace/README.md, asset-workspace/docs/07_ASSET_PRODUCTION_ROADMAP.md, asset-workspace/demo-web/{rust-server/src/main.rs,server.mjs,public/{index.html,app.js,sw.js}}, project/STATUS.md, tests/unit/test_demo_web.py",
+  "accept": "Dựng trọn bộ til002_water_river_sea_v1 mức 9.5-10/10 (atlas 512x128 = 64 ô 16x16 x 4 khung sóng mượt gồm nước cạn/hồ/biển sâu/hoa súng/đá ngầm, dòng chảy 4 hướng + thác ghềnh bọt trắng, 3 bộ Wang 4-bit 16 ô bờ cỏ-nước, bờ cát-nước, nước cạn-biển sâu khớp 100% bảng màu til001 qua 4 mùa Xuân/Hạ/Thu/Đông có đóng băng mùa Đông; .aseprite, Godot 4 .tres, 3 preview gồm diorama 4 mùa kết hợp til001 + chr001, tester.html vẽ sông/biển động, USAGE.md, art_brief.md); PixelForge PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 0 cặp gần trùng); asset_report PASS 4/4; nâng cấp Web Demo phát sóng nước động 60fps & vẽ sông/biển ghép til001 trực tiếp; Chrome 1440x900/390x844 0 lỗi; unittest 17/17 OK và task.py check --strict đạt",
+  "events": [
+    {
+      "summary": "Mở nhiệm vụ. Tạo bộ tài nguyên địa hình nước động til002_water_river_sea_v1 (64 ô x 4 khung sóng, 4 mùa có đóng băng mùa Đông) và nâng cấp Web Demo",
+      "status": "active",
+      "test": "Chưa kiểm tra.",
+      "risk": "Cần đối chiếu hiện trạng trước khi thay đổi.",
+      "rollback": "Chưa sửa.",
+      "next": "Chuẩn bị bản nháp zero-copy work/til002-water và viết script dựng til002_water_river_sea_v1",
+      "reason": "",
+      "changes": {},
+      "seq": 104,
+      "at": "2026-12-17T10:48:57+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    },
+    {
+      "status": "done",
+      "changes": {
+        "asset-workspace/README.md": "e22c7b016d9e03fc2d649493e4efbdcc5e1a9fc7552b12dd22778bb5af566ffd",
+        "asset-workspace/assets/asset-manifest.json": "598efd4ea7083bf7fb8c90e09070cf6c87c4666ec6ba28d7a0d529125993933e",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/USAGE.md": "b3613b938465683020761d75bc24b07159d072c05b743d328bf9902860e1cf58",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/art_brief.md": "c211513d80d97513a30187ac62eb5e4def6d60fd40c9548f15b778b70d9243ba",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/previews/diorama_4seasons.png": "4dac5f96e02759b2f936cfa85695f9f23156b2c90bd418ead763b94b6f42add3",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/previews/seam_check_6x6.png": "cd940f913557ec08f585be0d7de22870181c7869f1d2bb1d9e97faf1be6da446",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/previews/showcase_board.png": "c5a8ef115e2dfb522a377feff7d5c03fa82d75dd1a6047ee799e945bb6e17a8d",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/source/build_til002_water_river_sea.py": "93f5d1096c39a53d02fe14ab6cfc0a0e8af5e0ebd704f6008770ebaaacc8408a",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/tester.html": "8c6b363ccc009e437f00052ae6fdcf1c3ea9e4478bfb1216aca099abf6eb1099",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/til002_water_river_sea.aseprite": "dc82f0f6b19cf0a2e7161d31bed2a58ed19e10adcfd48995212d986d4ef47d8f",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/til002_water_river_sea.tres": "393b32857f08d7485a11095c0d0a1468dae8be0a19f89d341ff1f0adf03c9663",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/til002_water_river_sea_sheet.json": "b94b68d45591b9fe5cbf49cf85725c8c244f0e5d869398b7e44ae2aadd2bfa2c",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/til002_water_river_sea_sheet.png": "a9da2d22961b4f5eebc07d548a1559c3d8f2bce742bfc2c6dd61a03d3b63ba37",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_autumn_sheet.json": "a7842ca45e2c20cbc70171a1d5add41e6eba94b03c2a14a2a51a9579c84c7ff1",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_autumn_sheet.png": "2bc70857a82805340f6e196a8128a157f2bb24a6add9ae21673fb6465f566b59",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_spring_sheet.json": "9e4674f0328207a371c540c1143ebd079a2315801b68da9fd0e8500ccea2946d",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_spring_sheet.png": "88135e27739f78aae28b55396b55f6cab01bcd0ad306398431db87c16012e028",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_winter_sheet.json": "ca80c4c959884e56cf190062cdfdb4fa74aa0b808d07cfe195563f5e8fd48d9f",
+        "asset-workspace/assets/tiles/til002_water_river_sea_v1/variants/til002_water_river_sea_var_winter_sheet.png": "a66be8bdb17944dedbb237a0fdef3c073243780df8e2fcb577f52b9e6687bc1b",
+        "asset-workspace/demo-web/public/app.js": "5cad71e778236f1f3220e8e511bc53e5b662d8c51d6352a15df72d6156394ac7",
+        "asset-workspace/demo-web/public/index.html": "eec7a7d6ad46eaeebdc88dcb934a62ff1bf26730348d00f09721d1f73fc6ad67",
+        "asset-workspace/demo-web/public/sw.js": "6362283a3c0d20cccb05f6bed1da78d5c5adbc89f4dccf8d755baf00e73b768b",
+        "asset-workspace/demo-web/rust-server/src/main.rs": "51310106cb667109ebd5ef4d420084438d506b001d9183f02f392f7d3bee39b6",
+        "asset-workspace/demo-web/server.mjs": "a4e7772fd0ece778d7e69dc5b2d6be299d20352796338aa2ab5ab8e352a8d843",
+        "asset-workspace/docs/07_ASSET_PRODUCTION_ROADMAP.md": "a153069a066eeb87fa4c4eddd617c5d688094d419739cc59eb2b97bac9349751",
+        "project/STATUS.md": "f5192d4e291d3400da7ea02e1e2668ab0bc41d74c103621c68b200eb42ae3444",
+        "tests/unit/test_demo_web.py": "449ef5c4bec51db2d97e84d7542a083202d13103ff6f32d42a1cadfd0b5250fd"
+      },
+      "reason": "",
+      "summary": "Hoàn thiện bộ địa hình nước động til002_water_river_sea_v1 mức 9.5-10/10 và nâng cấp Web Demo phát sóng động 4 khung + đóng băng mùa Đông: (1) Dựng mới asset-workspace/assets/tiles/til002_water_river_sea_v1/ trong bản nháp zero-copy work/til002-water/ rồi dọn sạch bằng prepare.py --clean: atlas 512x128 gồm 64 ô 16x16 x 4 khung sóng liền vòng (256 tile-frame, 260 ms/khung, 1px=30cm, 0 #000000, khớp 100% mã HEX cỏ G0..G4 & cát D0..D4 của til001), gồm R0 mặt nước cạn ngọc lam/hồ tĩnh/biển sâu/hoa súng bobbing/đá cuội vòng bọt, R1 dòng sông chảy 4 hướng trượt 4px/khung + ghềnh thác bọt trắng + đỉnh sóng, R2-3 Wang 4-bit bờ cỏ-nước có vách đất 3/4 + bọt thở, R4-5 Wang 4-bit bờ cát-nước có vệt cát ướt + sóng vỗ, R6-7 Wang 4-bit nước cạn-biển sâu; 4 mùa 25 màu sạch (Mùa Đông đóng băng pha lê mờ trên sông/hồ/bờ vịnh gặp biển Bắc cực tối qua thềm băng), .aseprite 4 frame, Godot 4 .tres animated TileSet, 3 preview (diorama_4seasons ghép til001+chr001, showcase_board, seam_check_6x6), tester.html vẽ sông/biển động, USAGE.md và art_brief.md. Sau vòng soi mắt 1 đã đổi sóng nước từ dải dọc sang sóng gợn ngang mượt không sọc dọc, nới thoáng dải dòng chảy và tách sạch 1 cặp màu mùa Đông. (2) Đăng ký asset-manifest.json, đánh dấu [x] til002 (mã kế til003) tại 07_ASSET_PRODUCTION_ROADMAP.md, cập nhật asset-workspace/README.md và project/STATUS.md. (3) Nâng cấp Web Demo (rust-server/src/main.rs, server.mjs, public/{index.html,app.js,sw.js} v4, tests/unit/test_demo_web.py) phát sóng động 4 khung trực tiếp (Cửa sông & Biển 14x8 ghép til001, Atlas động 64 ô, Nối lưới 6x6, tab 5 nhóm ô động, chuyển 4 mùa đồng bộ đóng băng), rebuild Rust release (16,75s) và restart vlw-asset-demo.service (PID 33718, 6,75 MB RAM, 6/6 bộ tại http://127.0.0.1:8794/#til002_v1).",
+      "test": "PixelForge audit_image PASS 4/4 mùa (0 bán trong suốt, 0 orphan, 25 màu, 0 cặp gần trùng); asset_report.py PASS 4/4 sheet (512x128 RGBA); soi mắt trực tiếp showcase_board.png, diorama_4seasons.png, seam_check_6x6.png (4/4 khối 6x6 zero-seam sóng ngang mượt) và 4 ảnh chụp Chrome live (Hạ, Đông đóng băng, mobile 390x844, tester.html); Playwright Chrome 1440x900 & 390x844 xác minh sóng chạy live (sóng 1/4 -> 3/4), 6/6 bộ, 0 lỗi console/page/HTTP, overflow_x=False; python3 -m unittest discover -s tests/unit -p 'test_*.py' -v đạt 17/17 OK; git diff --check sạch.",
+      "risk": "Chưa thử cảm ứng vẽ trên điện thoại vật lý (đã kiểm layout 390x844 bằng Chrome headless) và chưa nạp trực tiếp tệp .tres vào trình biên tập Godot 4. Không chạm assets/ game, vulivingworld.service (8795) hay commit/push.",
+      "rollback": "Xóa thư mục asset-workspace/assets/tiles/til002_water_river_sea_v1/, hoàn nguyên các tệp manifest/docs/demo-web/test theo git diff, rebuild Rust release và restart vlw-asset-demo.service.",
+      "next": "Chờ chủ dự án nghiệm thu trực tiếp til002_water_river_sea_v1 tại http://127.0.0.1:8794/#til002_v1 và chọn mã kế tiếp trong Đợt 1 (ví dụ prp001_temperate_trees_v1, prp004_reeds_bushes_herbs_v1, prp006_lights_camp_banners_v1 hoặc bld001_scaffold_rubble_v1).",
+      "seq": 105,
+      "at": "2026-12-17T10:59:21+07:00",
+      "agent": "Antigravity (Gemini 4 Neon)"
+    }
+  ]
+}

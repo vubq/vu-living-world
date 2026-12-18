@@ -1,0 +1,17 @@
+H = #b9581f  hair crown highlight
+h = #9f441d  hair midtone
+k = #652f1a  hair right-edge shadow
+E = #201d19  eyes (warm dark)
+S = #debe92  skin lit
+s = #a2825f  skin right-edge shadow
+T = #6bc75a  shirt top-left highlight
+t = #42bc3b  shirt midtone
+b = #3a9835  shirt right-edge shadow
+F = #6a4727  shoes lit
+---
+hHhk
+ESSE
+SSSs
+Tttb
+ttts
+F...
