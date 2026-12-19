@@ -3,9 +3,9 @@
 <!-- development:start -->
 > **AI tiếp quản dự án** — Đọc [AGENTS.md](AGENTS.md) trước khi làm việc. Mở [bàn giao](CURRENT-WORK.md), [hiện trạng](project/STATUS.md), [bảng việc](project/BACKLOG.md), [sơ đồ thư mục](project/STRUCTURE.md) và [quy trình báo cáo](reports/README.md). Chạy `python3 tools/task.py status` tại thư mục gốc. Mỗi nhiệm vụ và thay đổi đều phải được ghi nhận. [Nhật ký](CHANGELOG.md)
 >
-> **Phạm vi phát triển** — [Một bản web đầy đủ trên PC và mobile](project/decisions/0003-web-pc-mobile.md), máy chủ chạy trên máy Ubuntu của chủ dự án. Đồ họa chốt theo [HD-2D Nhẹ & tài nguyên pixel 100% toàn diện](project/decisions/0004-do-hoa-hd2d-nhe-va-tai-nguyen-pixel-toan-dien.md) (từ thế giới, công trình, hiệu ứng mùa/thời tiết đến khung UI và font tiếng Việt).
+> **Phạm vi phát triển** — [Một bản web đầy đủ trên PC và mobile](project/decisions/0003-web-pc-mobile.md), máy chủ chạy trên máy Ubuntu của chủ dự án. Các mẫu 3D Pixel được xem trong thư viện, thử trên map demo rồi duyệt theo phiên bản trước khi đưa vào game.
 >
-> **Công cụ phát triển** — [Skill dùng chung cho mọi AI](SKILLS.md) · [Kho tài nguyên chờ duyệt](asset-workspace/README.md)
+> **Công cụ phát triển** — [Skill dùng chung cho mọi AI](SKILLS.md) · [Tài nguyên 3D](assets/README.md) · [Web demo](demo-web/README.md)
 <!-- development:end -->
 
 **Tài liệu thiết kế trò chơi · Bản 1.2 · 15/12/2026**

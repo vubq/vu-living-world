@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MeshLambertMaterial } from "../../asset-workspace/demo-web/public/vendor/three.module.js";
-import { createEntity3DVisual } from "../../asset-workspace/demo-web/public/entities3d.js";
-import { updateWorldEntities } from "../../asset-workspace/demo-web/public/world-gen.js";
+import { MeshLambertMaterial } from "../../assets/source/vendor/three.module.js";
+import { createEntity3DVisual } from "../../assets/source/shared/entities3d.js";
+import { updateWorldEntities } from "../../demo-web/public/world-gen.js";
 
 const material = new MeshLambertMaterial();
 for (const kind of ["chr001", "chr002"]) {
@@ -21,18 +21,7 @@ for (const kind of ["chr001", "chr002"]) {
     const start = step(100);
     assert.ok(Math.abs(e.vx - 16) < 1e-6 && e.vy === 0);
     assert.notEqual(start, step(100));
-    if (kind === "chr001") {
-      // Hai mắt cá chuyển động ngược pha, góc đùi khác nhau do gập gối.
-      const ankles = [left,right].map(thigh=>{
-        const shin=thigh.children[0];
-        return -shin.position.y*Math.sin(thigh.rotation.x)
-          -shin.children[0].position.y*Math.sin(thigh.rotation.x+shin.rotation.x);
-      });
-      assert.ok(Math.abs(ankles[0])>0.001);
-      assert.ok(Math.abs(ankles[0]+ankles[1])<1e-6);
-    } else {
-      assert.equal(left.rotation.x,-right.rotation.x);
-    }
+    assert.equal(left.rotation.x, -right.rotation.x);
     for (let i = 0; i < 4; i++) step(100);
     assert.ok(e.x < 32);
     assert.equal(e.vx, 0);

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VuLivingWorld · Thư viện 3D</title>
+  <meta name="theme-color" content="#0f181e">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=14">
+</head>
+<body>
+  <header class="mast">
+    <a href="#library" class="brand">
+      <svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true">
+        <path fill="#fbd38b" d="M2 11 20 1l18 10-18 10z"/><path fill="#d28b41" d="M2 14l8 4v9l9 5v10L2 32z"/>
+        <path fill="#f2b761" d="m38 14-8 4v9l-9 5v10l17-10z"/><path fill="#ffe3a4" d="m13 20 7 4 7-4v5l-7 4-7-4z"/>
+      </svg>VuLivingWorld
+    </a>
+    <nav><button id="libraryLink" data-icon="box">Thư viện</button>
+    <a id="mapLink" href="#world" data-icon="map">Map demo</a></nav>
+  </header>
+  <main id="library" hidden>
+    <aside class="filters">
+      <label class="search" data-icon="search"><input type="search" id="search" placeholder="Tìm tên hoặc mã…" aria-label="Tìm tên hoặc mã"><kbd>/</kbd></label>
+      <h2>Phân loại</h2>
+      <div id="groups"></div>
+      <h2>Bộ lọc</h2>
+      <div id="filters"></div>
+    </aside>
+    <section class="collection">
+      <div id="error" role="alert" hidden>Không mở được thư viện. Hãy kiểm tra WebGL 2 và tải lại trang. <a href="#world">Mở sa bàn</a></div>
+      <div id="feature">
+        <div id="stage">
+          <div class="pixel-picker">
+            <span><span>Độ mịn </span>Pixel</span>
+            <div id="modelPixelPills" role="group" aria-label="Độ mịn Pixel"></div>
+          </div>
+          <div class="utilities">
+            <button id="background" data-icon="sun" title="Đổi nền" aria-label="Đổi nền"></button>
+            <button id="expand" data-icon="expand" title="Phóng rộng" aria-label="Phóng rộng" aria-pressed="false"></button>
+          </div>
+          <canvas id="model" tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay, cuộn để thu phóng"></canvas>
+          <div class="tools">
+            <button id="play" data-icon="pause" title="Tạm dừng" aria-label="Tạm dừng"></button>
+            <button id="spin" data-icon="rotate" aria-pressed="false">Tự xoay</button>
+            <button id="minus" data-icon="minus" aria-label="Thu nhỏ" title="Thu nhỏ"></button>
+            <button id="plus" data-icon="plus" aria-label="Phóng to" title="Phóng to"></button>
+            <button id="reset" data-icon="reset" aria-label="Góc ban đầu" title="Góc ban đầu"></button>
+          </div>
+        </div>
+        <section class="details">
+          <div class="meta"><span id="code"></span><span id="state"></span></div>
+          <h1 id="title">Đang mở mẫu…</h1>
+          <div id="category"></div>
+          <p id="description"></p>
+          <div id="variants"></div><div id="actions"></div>
+          <div class="inspect">
+            <label id="partField">Bộ phận<select id="part"></select></label>
+            <label>Ánh sáng<select id="light"></select></label>
+            <label id="levelField" hidden>Chi tiết cư dân<select id="level">
+              <option value="full">Đầy đủ</option><option value="near">Đám đông gần</option>
+              <option value="far">Đám đông xa</option>
+            </select></label>
+          </div>
+          <div class="view-tools"><button id="mapAngle">Góc sa bàn</button></div>
+        </section>
+      </div>
+      <div class="line"><h2 id="groupTitle">Tất cả mẫu</h2><span id="total"></span>
+        <select id="subgroup" aria-label="Loại chi tiết"></select>
+      </div>
+      <div id="grid"></div>
+      <p id="empty" hidden>Không tìm thấy mẫu phù hợp. <button id="clear">Xóa bộ lọc</button></p>
+    </section>
+  </main>
+  <div class="workspace">
+    <section class="world-shell" id="worldView" hidden aria-label="Bản đồ Thế giới Tự sinh ngẫu nhiên">
+      <div class="world-stage-col">
+        <div class="world-topbar-strip">
+          <div class="world-title-group">
+            <span class="code-badge">3D-PIXEL</span>
+            <h2 class="world-heading">Thế giới Tự sinh · Sa bàn 3D-Pixelized</h2>
+            <span id="worldSeedBadge" class="meta-chip">Seed #---</span>
+          </div>
+          <div class="toolbar-group">
+            <button id="worldRollBtn" class="btn btn-primary btn-sm" type="button">Sinh bản đồ mới</button>
+            <button id="worldCenterBtn" class="btn btn-ghost btn-sm" type="button">Về thành phố</button>
+            <button id="worldBackBtn" class="btn btn-ghost btn-sm" type="button">← Thư viện</button>
+          </div>
+        </div>
+
+        <div class="world-viewport" id="worldViewport">
+          <canvas id="worldCanvas" width="960" height="560"></canvas>
+          <canvas id="worldMinimap" class="world-minimap" width="176" height="112" title="Bấm để nhảy nhanh camera trên bản đồ"></canvas>
+          <div class="world-hud-top">
+            <span id="worldFollowHud" class="mono-hud" hidden>Đang theo dõi: ---</span>
+            <button id="worldUnfollowBtn" class="btn btn-sm btn-ghost" type="button" hidden>Bỏ theo dõi</button>
+          </div>
+          <div class="stage-hud-bottom">
+            <span id="worldCursorHud" class="mono-hud">Kéo trái: di chuyển · Kéo phải / Q-E: xoay 360° · Cuộn: phóng to/nhỏ · Bấm sinh thể theo dõi</span>
+            <span id="worldFpsHud" class="mono-hud">60 fps</span>
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <div class="play-controls">
+            <button id="worldPlayBtn" class="btn btn-sm" type="button">Tạm dừng</button>
+            <button id="worldZoomOutBtn" class="btn btn-sm btn-ghost" type="button" aria-label="Thu nhỏ">−</button>
+            <span id="worldZoomVal" class="mono-hud">1.0×</span>
+            <button id="worldZoomInBtn" class="btn btn-sm btn-ghost" type="button" aria-label="Phóng to">+</button>
+            <button id="worldRotLeftBtn" class="btn btn-sm btn-ghost" type="button" title="Xoay camera sang trái (Q)">⟲ 45°</button>
+            <button id="worldRotRightBtn" class="btn btn-sm btn-ghost" type="button" title="Xoay camera sang phải (E)">⟳ 45°</button>
+          </div>
+          <div class="toolbar-group">
+            <label class="toggle-chip"><input id="worldShowHumans" type="checkbox" checked /><span>Cư dân &amp; Long Tộc</span></label>
+            <label class="toggle-chip"><input id="worldShowDragons" type="checkbox" checked /><span>2 loài Rồng</span></label>
+            <label class="toggle-chip"><input id="worldShowMinimap" type="checkbox" checked /><span>Minimap</span></label>
+            <label class="toggle-chip"><input id="worldShowGrid" type="checkbox" /><span>Lưới thế giới</span></label>
+          </div>
+          <label class="slider-ctrl">
+            <span>Tốc độ</span>
+            <select id="worldSpeedSelect">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <aside class="world-side-col">
+        <div class="ctrl-block">
+          <div class="ctrl-label">Hạt giống (Seed) &amp; Kiểu địa lý</div>
+          <div class="seed-input-row">
+            <input id="worldSeedInput" type="number" min="1" max="999999" value="202617" aria-label="Nhập số seed" />
+            <button id="worldApplySeedBtn" class="btn btn-sm" type="button">Áp dụng</button>
+          </div>
+          <div id="worldArchetypePills" class="pill-wrap" style="margin-top:8px"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Kích thước thế giới</div>
+          <div id="worldSizePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Biến thể 4 mùa đồng bộ</div>
+          <div id="worldSeasonPills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Ánh sáng Ngày / Đêm (4 phút · L11)</div>
+          <div id="worldTimePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Độ mịn Pixel Sa bàn</div>
+          <div id="worldPixelPills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Kiểu hiển thị Người &amp; Rồng</div>
+          <div id="worldEntityModePills" class="pill-wrap"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Thử tải cư dân</div>
+          <div id="worldPopulationPills" class="pill-wrap"></div>
+          <small id="worldPopulationStats" hidden></small>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Sinh thái &amp; Dân số thực tế</div>
+          <div id="worldStatsGrid" class="world-stats-grid"></div>
+        </div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-label">Sinh thể nổi bật (bấm để theo dõi)</div>
+          <div id="worldEntityShortcuts" class="pill-wrap"></div>
+        </div>
+      </aside>
+    </section>
+
+  </div>
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js?v=37"></script>
+</body>
+</html>

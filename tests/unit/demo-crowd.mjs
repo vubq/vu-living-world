@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Group, OrthographicCamera } from "../../asset-workspace/demo-web/public/vendor/three.module.js";
-import { Crowd } from "../../asset-workspace/demo-web/public/crowd.js";
-import { mergeBoxes, profile } from "../../asset-workspace/demo-web/public/forms.js";
-import { populateDemo, updateWorldEntities } from "../../asset-workspace/demo-web/public/world-gen.js";
+import { Group, OrthographicCamera } from "../../assets/source/vendor/three.module.js";
+import { Crowd } from "../../assets/source/shared/crowd.js";
+import { mergeBoxes, profile } from "../../assets/source/shared/forms.js";
+import { populateDemo, updateWorldEntities } from "../../demo-web/public/world-gen.js";
 
 function scene(count) {
   const camera = new OrthographicCamera(-14,14,8.6,-8.6,0.1,100);

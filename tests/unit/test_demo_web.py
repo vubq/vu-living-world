@@ -7,12 +7,13 @@ import shutil
 import socket
 import subprocess
 import time
+import tempfile
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RUST_BIN = ROOT / "asset-workspace/demo-web/rust-server/target/release/vlw-asset-demo"
-SERVER_JS = ROOT / "asset-workspace/demo-web/server.mjs"
+RUST_BIN = ROOT / "demo-web/rust-server/target/release/vlw-asset-demo"
+SERVER_JS = ROOT / "demo-web/server.mjs"
 NODE_BIN = shutil.which("node") or "/home/quangvu/.nvm/versions/node/v26.13.0/bin/node"
 
 
@@ -22,7 +23,11 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-class AssetDemoWebTests(unittest.TestCase):
+MANIFEST = ROOT / "assets/source/asset-manifest.json"
+
+
+class DemoServer(unittest.TestCase):
+    server_env = {}
     @classmethod
     def setUpClass(cls):
         cls.port = free_port()
@@ -31,7 +36,7 @@ class AssetDemoWebTests(unittest.TestCase):
         cls.proc = subprocess.Popen(
             cmd,
             cwd=ROOT,
-            env={"HOST": "127.0.0.1", "PORT": str(cls.port), "PATH": "/usr/bin:/bin"},
+            env={"HOST": "127.0.0.1", "PORT": str(cls.port), "PATH": "/usr/bin:/bin", **cls.server_env},
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
@@ -69,12 +74,16 @@ class AssetDemoWebTests(unittest.TestCase):
         conn.close()
         return resp.status, hdrs, body
 
+
+
+class AssetDemoWebTests(DemoServer):
     def test_health_and_catalog_gzip_and_etag(self):
+        expected = json.loads(MANIFEST.read_text())["assets"]
         st, _, body = self.request("/api/health")
         self.assertEqual(st, 200)
         health = json.loads(body)
         self.assertTrue(health["ok"])
-        self.assertEqual(health["assetsCount"], 8)
+        self.assertEqual(health["assetsCount"], len(expected))
         if self.is_rust:
             self.assertEqual(health.get("engine"), "rust")
 
@@ -85,91 +94,74 @@ class AssetDemoWebTests(unittest.TestCase):
         self.assertTrue(etag)
         catalog = json.loads(gzip.decompress(body))
         keys = [a["key"] for a in catalog["assets"]]
-        self.assertEqual(
-            keys,
-            [
-                "chr001_v1",
-                "chr002_v1",
-                "crt003_v1",
-                "crt004_v1",
-                "til001_v1",
-                "til002_v1",
-                "til003_v1",
-                "til001_v2",
-            ],
-        )
-        for a in catalog["assets"]:
-            self.assertTrue(a["masterClean"]["url"].startswith("./files/"))
-            self.assertIn("?v=", a["masterClean"]["url"])
-            self.assertGreater(len(a["layout"]["actions"]), 0)
-            if a["category"] in ("character", "creature"):
-                expected_dirs = a.get("directionsCount") or 8
-                for act in a["layout"]["actions"]:
-                    self.assertEqual(
-                        len(act["dirRows"]),
-                        expected_dirs,
-                        f"{a['key']}:{act['name']} thiếu đủ {expected_dirs} hướng",
-                    )
-                if a.get("version") == "v1":
-                    self.assertGreater(len(a["gifs"]), 0)
-        til001 = next(a for a in catalog["assets"] if a["key"] == "til001_v1")
-        self.assertEqual(til001["category"], "tile")
-        self.assertEqual(til001["groupVi"], "Địa hình")
-        self.assertEqual(til001["layout"]["cellW"], 16)
-        self.assertEqual(til001["layout"]["cellH"], 16)
-        self.assertEqual(til001["layout"]["frameCount"], 120)
-        self.assertEqual(
-            [v["key"] for v in til001["variants"]],
-            ["default", "autumn", "spring", "winter"],
-        )
-        til001_v2 = next(a for a in catalog["assets"] if a["key"] == "til001_v2")
-        self.assertEqual(til001_v2["category"], "tile")
-        self.assertEqual(til001_v2["groupVi"], "Địa hình")
-        self.assertEqual(til001_v2["layout"]["cellW"], 64)
-        self.assertEqual(til001_v2["layout"]["cellH"], 48)
-        self.assertEqual(til001_v2["layout"]["frameCount"], 96)
-        self.assertEqual(
-            [v["key"] for v in til001_v2["variants"]],
-            ["default", "autumn", "spring", "winter"],
-        )
-        til002 = next(a for a in catalog["assets"] if a["code"] == "til002")
-        self.assertEqual(til002["category"], "tile")
-        self.assertEqual(til002["groupVi"], "Địa hình")
-        self.assertEqual(til002["layout"]["cellW"], 16)
-        self.assertEqual(til002["layout"]["cellH"], 16)
-        self.assertEqual(til002["layout"]["frameCount"], 256)
-        self.assertEqual(
-            [v["key"] for v in til002["variants"]],
-            ["default", "autumn", "spring", "winter"],
-        )
-        til003 = next(a for a in catalog["assets"] if a["code"] == "til003")
-        self.assertEqual(til003["category"], "tile")
-        self.assertEqual(til003["groupVi"], "Địa hình")
-        self.assertEqual(til003["layout"]["cellW"], 16)
-        self.assertEqual(til003["layout"]["cellH"], 16)
-        self.assertEqual(til003["layout"]["frameCount"], 96)
-        self.assertEqual(
-            [v["key"] for v in til003["variants"]],
-            ["default", "autumn", "spring", "winter"],
-        )
-        crt003 = next(a for a in catalog["assets"] if a["code"] == "crt003")
-        self.assertEqual(
-            [x["name"] for x in crt003["layout"]["actions"]],
-            ["idle", "walk", "fly", "roar_flare", "fire_breath"],
-        )
-        self.assertEqual(len([g for g in crt003["gifs"] if g["action"] == "idle"]), 8)
-
-        crt004 = next(a for a in catalog["assets"] if a["code"] == "crt004")
-        self.assertEqual(
-            [x["name"] for x in crt004["layout"]["actions"]],
-            ["idle", "walk", "fly", "roar_flare", "fire_breath"],
-        )
-        self.assertEqual(len([g for g in crt004["gifs"] if g["action"] == "fly"]), 8)
+        self.assertEqual(keys, [a["code"] + "_" + a["version"] for a in expected])
+        self.assertEqual(catalog["styleAnchor"], "3d-pixel-v27")
+        self.assertTrue(all(a["masterClean"] is None for a in catalog["assets"]))
+        self.assertTrue(all(a["layout"] is None for a in catalog["assets"]))
+        st, _, raw = self.request("/files/asset-manifest.json")
+        self.assertEqual(st, 200)
+        self.assertEqual(json.loads(raw)["assets"], expected)
+        self.assertGreaterEqual(len({a["group"] for a in expected}), 8)
+        self.assertGreaterEqual(sum(a["prototype"] for a in expected), 6)
+        self.assertFalse(any(MANIFEST.parent.rglob("*.png")))
 
         # Conditional ETag -> 304
         st304, _, body304 = self.request("/api/catalog", {"If-None-Match": etag})
         self.assertEqual(st304, 304)
         self.assertEqual(body304, b"")
+
+    def test_path_security_and_doc_endpoint(self):
+        for bad in [
+            "/files/../README.md",
+            "/files/../../AGENTS.md",
+            "/files/characters/chr001_human_male_v1/source/build_chr001_human_male.py",
+            "/api/doc?path=../README.md",
+            "/api/doc?path=characters/chr001_human_male_v1/source/build_chr001_human_male.py",
+        ]:
+            st, _, _ = self.request(bad)
+            self.assertIn(st, (400, 403, 404), f"Đường dẫn không an toàn không bị chặn: {bad} -> {st}")
+
+        st_doc, _, doc_bytes = self.request(
+            "/api/doc?path=creatures/crt006_jade_dragon_v1/USAGE.md"
+        )
+        self.assertEqual(st_doc, 200)
+        self.assertIn("crt006", doc_bytes.decode("utf-8"))
+
+    def test_assets_subpath_redirect_and_routing(self):
+        st301, hdrs, _ = self.request("/assets")
+        self.assertEqual(st301, 301)
+        self.assertEqual(hdrs.get("location"), "/assets/")
+
+        st_html, _, html_bytes = self.request("/assets/")
+        self.assertEqual(st_html, 200)
+        self.assertIn(b"VuLivingWorld", html_bytes)
+
+        st_cat, _, cat_bytes = self.request("/assets/api/catalog")
+        self.assertEqual(st_cat, 200)
+        self.assertEqual(len(json.loads(cat_bytes)["assets"]), len(json.loads(MANIFEST.read_text())["assets"]))
+        for path in ("app.js","library.js","studio.js","projections.js","files/shared/prototypes.js","files/asset-manifest.json","files/props/prp001_old_oak_v1/model.js"):
+            self.assertEqual(self.request("/assets/" + path)[0], 200, path)
+        self.assertEqual(self.request("/api/doc?path=creatures/crt003_eastern_dragon_v1/USAGE.md")[0], 404)
+
+class ImageTransportTests(DemoServer):
+    """Giữ phép thử nén độc lập với kho 3D. Dùng tệp bảng màu có sẵn trong skill."""
+    @classmethod
+    def setUpClass(cls):
+        temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "fixture").mkdir()
+        shutil.copyfile(ROOT / "skills/spritecast/palettes/preview.png", root / "fixture/palette.png")
+        (root / "fixture/meta.json").write_text(json.dumps({
+            "meta": {"size": {"w": 760, "h": 530}},
+            "frames": [{"frame": {"w": 20, "h": 10}}],
+        }))
+        (root / "asset-manifest.json").write_text(json.dumps({"assets": [{
+            "code": "ui900", "version": "v1", "slug": "palette", "folder": "fixture",
+            "category": "ui", "files": {"master_sheet_clean": "fixture/palette.png", "master_json": "fixture/meta.json"},
+        }]}))
+        cls.server_env = {"ASSETS_DIR": str(root), "CACHE_DIR": str(root / "cache")}
+        super().setUpClass()
 
     def test_brotli_compression_and_immutable_asset_cache(self):
         st, hdrs, _ = self.request("/", {"Accept-Encoding": "br, gzip"})
@@ -216,33 +208,3 @@ class AssetDemoWebTests(unittest.TestCase):
             self.assertEqual(st_sw, 200)
             self.assertIn("no-cache", hdrs_sw.get("cache-control", ""))
             self.assertIn(b"CACHE_NAME", sw_bytes)
-
-    def test_path_security_and_doc_endpoint(self):
-        for bad in [
-            "/files/../README.md",
-            "/files/../../AGENTS.md",
-            "/files/characters/chr001_human_male_v1/source/build_chr001_human_male.py",
-            "/api/doc?path=../README.md",
-            "/api/doc?path=characters/chr001_human_male_v1/source/build_chr001_human_male.py",
-        ]:
-            st, _, _ = self.request(bad)
-            self.assertIn(st, (400, 403, 404), f"Đường dẫn không an toàn không bị chặn: {bad} -> {st}")
-
-        st_doc, _, doc_bytes = self.request(
-            "/api/doc?path=creatures/crt003_eastern_dragon_v1/USAGE.md"
-        )
-        self.assertEqual(st_doc, 200)
-        self.assertIn("crt003", doc_bytes.decode("utf-8"))
-
-    def test_assets_subpath_redirect_and_routing(self):
-        st301, hdrs, _ = self.request("/assets")
-        self.assertEqual(st301, 301)
-        self.assertEqual(hdrs.get("location"), "/assets/")
-
-        st_html, _, html_bytes = self.request("/assets/")
-        self.assertEqual(st_html, 200)
-        self.assertIn(b"VuLivingWorld", html_bytes)
-
-        st_cat, _, cat_bytes = self.request("/assets/api/catalog")
-        self.assertEqual(st_cat, 200)
-        self.assertEqual(len(json.loads(cat_bytes)["assets"]), 8)

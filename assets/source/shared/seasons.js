@@ -1,0 +1,73 @@
+// Bảng màu 4 mùa (Hạ lấy cảm hứng hòa sắc dịu ấm đo thực tế: cỏ ô-liu dịu, cát kem, nước ngọc -> xanh biển)
+export const SEASON_THEMES = {
+  default: {
+    label: "Mùa Hạ",
+    grassA: 0x94b95f, grassB: 0x80a955, grassC: 0x639253, grassSpeck: 0xb7c66b,
+    savannaA: 0xcfb96b, savannaB: 0xbeb260,
+    forestA: 0x4e8049, forestB: 0x416946,
+    sandA: 0xf4d896, sandB: 0xe3c27d,
+    roadA: 0xc3b999, roadB: 0xafa387,
+    yardA: 0xb59a72, yardB: 0xa28660,
+    farmSoil: 0x6c4c2e, farmCrop: 0xd9ba58,
+    swampA: 0x4a5e3c, swampB: 0x3b4d34,
+    waterFoam: 0xd2f3dc, waterShallow: 0x54c0b1, waterMid: 0x288aa0, waterDeep: 0x255980,
+    oakHi: 0xb5ce4c, oakMid: 0x71a743, oakDeep: 0x35704a,
+    pineHi: 0x6da667, pineMid: 0x378067, pineDeep: 0x204e4b,
+    orchardHi: 0x9ec450, orchardMid: 0x739c3e, orchardAccent: 0xe46b68,
+    bgHex: 0x15394f,
+  },
+  spring: {
+    label: "Mùa Xuân",
+    grassA: 0x8fb04d, grassB: 0x7fa046, grassC: 0x6b8a3b, grassSpeck: 0xf2df8d,
+    savannaA: 0xc8c26c, savannaB: 0xb4ae58,
+    forestA: 0x5c803f, forestB: 0x496a33,
+    sandA: 0xf6dca0, sandB: 0xe7c886,
+    roadA: 0x9c9f95, roadB: 0x8d9188,
+    yardA: 0xb99e78, yardB: 0xa68a65,
+    farmSoil: 0x6e4e30, farmCrop: 0x8ab848,
+    swampA: 0x4e6640, swampB: 0x3e5436,
+    waterFoam: 0xecfaf6, waterShallow: 0x6ec0ad, waterMid: 0x368d9b, waterDeep: 0x206080,
+    oakHi: 0xa2c958, oakMid: 0x76a141, oakDeep: 0x4d732f,
+    pineHi: 0x548e4e, pineMid: 0x386d40, pineDeep: 0x244d30,
+    orchardHi: 0xf2a5bc, orchardMid: 0xe07e9e, orchardAccent: 0xfff0f5,
+    bgHex: 0x19435c,
+  },
+  autumn: {
+    label: "Mùa Thu",
+    grassA: 0xa59347, grassB: 0x92813d, grassC: 0x7b6c32, grassSpeck: 0xdfb964,
+    savannaA: 0xd4a558, savannaB: 0xbe8d44,
+    forestA: 0x785d33, forestB: 0x5e4526,
+    sandA: 0xe8c98a, sandB: 0xd6b373,
+    roadA: 0x989389, roadB: 0x88837a,
+    yardA: 0xaa8962, yardB: 0x957450,
+    farmSoil: 0x64432a, farmCrop: 0xe4b24c,
+    swampA: 0x5d5738, swampB: 0x49432c,
+    waterFoam: 0xe0efea, waterShallow: 0x5ba095, waterMid: 0x2f7282, waterDeep: 0x1c4a64,
+    oakHi: 0xdc933a, oakMid: 0xb86429, oakDeep: 0x7f3d1d,
+    pineHi: 0x627c44, pineMid: 0x455f34, pineDeep: 0x2d4326,
+    orchardHi: 0xe8b948, orchardMid: 0xc98a2e, orchardAccent: 0xd44b38,
+    bgHex: 0x163547,
+  },
+  winter: {
+    label: "Mùa Đông",
+    grassA: 0xdde7f2, grassB: 0xcad9e8, grassC: 0xb2c5da, grassSpeck: 0xf4f8fc,
+    savannaA: 0xd6d3c8, savannaB: 0xc2beb2,
+    forestA: 0xb9cce0, forestB: 0x9eb4cc,
+    sandA: 0xd8cbb4, sandB: 0xc5b79f,
+    roadA: 0x959ea8, roadB: 0x828c97,
+    yardA: 0xaca090, yardB: 0x968a7b,
+    farmSoil: 0x65554e, farmCrop: 0xc8d2dc,
+    swampA: 0x6e8394, swampB: 0x576b7d,
+    waterFoam: 0xf0f9ff, waterShallow: 0x7ab4c7, waterMid: 0x427b9c, waterDeep: 0x234f73,
+    oakHi: 0xeef5fc, oakMid: 0xc6d8ec, oakDeep: 0x8da6c2,
+    pineHi: 0xdcebf7, pineMid: 0x5d828f, pineDeep: 0x355363,
+    orchardHi: 0xf2f7fc, orchardMid: 0xcddced, orchardAccent: 0xd67474,
+    bgHex: 0x18344c,
+  },
+};
+
+export function hash2i(x, y, seed = 1337) {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041)) >>> 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177) >>> 0;
+  return (n ^ (n >>> 16)) >>> 0;
+}

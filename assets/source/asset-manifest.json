@@ -1,0 +1,932 @@
+{
+  "project": "VuLivingWorld",
+  "style_anchor": "3d-pixel-v27",
+  "naming_spec": "README.md",
+  "assets": [
+    {
+      "code": "crt005",
+      "slug": "ember_dragon",
+      "id": "crt005_ember_dragon",
+      "version": "v1",
+      "folder": "creatures/crt005_ember_dragon_v1",
+      "prefix": "crt005_ember_dragon",
+      "category": "creature",
+      "title": "Rồng Lửa",
+      "group": "Rồng",
+      "subgroup": "Rồng phương Tây",
+      "description": "Cánh màng đỏ thẫm, giáp sườn xếp lớp và sừng màu ngà. Mở hàm và hạ cổ khi phun lửa.",
+      "model": "crt004",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [
+        "Đứng",
+        "Bay",
+        "Phun lửa"
+      ],
+      "prototype": false,
+      "source": "creatures/crt005_ember_dragon_v1/model.js",
+      "files": {
+        "usage_doc": "creatures/crt005_ember_dragon_v1/USAGE.md",
+        "art_brief": "creatures/crt005_ember_dragon_v1/art_brief.md"
+      },
+      "type": "actor"
+    },
+    {
+      "code": "crt006",
+      "slug": "jade_dragon",
+      "id": "crt006_jade_dragon",
+      "version": "v1",
+      "folder": "creatures/crt006_jade_dragon_v1",
+      "prefix": "crt006_jade_dragon",
+      "category": "creature",
+      "title": "Thanh Long",
+      "group": "Rồng",
+      "subgroup": "Rồng phương Đông",
+      "description": "Thân ngọc uốn theo mười hai đốt, bờm vàng và mây cuộn quanh sống lưng.",
+      "model": "crt003",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [
+        "Bay"
+      ],
+      "prototype": false,
+      "source": "creatures/crt006_jade_dragon_v1/model.js",
+      "files": {
+        "usage_doc": "creatures/crt006_jade_dragon_v1/USAGE.md",
+        "art_brief": "creatures/crt006_jade_dragon_v1/art_brief.md"
+      },
+      "type": "actor"
+    },
+    {
+      "code": "chr003",
+      "slug": "dragon_guard",
+      "id": "chr003_dragon_guard",
+      "version": "v1",
+      "folder": "characters/chr003_dragon_guard_v1",
+      "prefix": "chr003_dragon_guard",
+      "category": "character",
+      "title": "Long Tộc",
+      "group": "Nhân vật",
+      "subgroup": "Chiến binh",
+      "description": "Chiến binh có cánh, sừng cong, giáp vai và đuôi nhiều khớp.",
+      "model": "chr002",
+      "variants": {
+        "default": "Hồng ngọc",
+        "emerald_forest": "Lục bảo",
+        "glacier_frost": "Băng lam",
+        "obsidian_gold": "Hắc kim"
+      },
+      "actions": [
+        "Đứng",
+        "Đi bộ",
+        "Bay"
+      ],
+      "prototype": false,
+      "source": "characters/chr003_dragon_guard_v1/model.js",
+      "files": {
+        "usage_doc": "characters/chr003_dragon_guard_v1/USAGE.md",
+        "art_brief": "characters/chr003_dragon_guard_v1/art_brief.md"
+      },
+      "type": "actor"
+    },
+    {
+      "code": "chr004",
+      "slug": "village_scout",
+      "id": "chr004_village_scout",
+      "version": "v1",
+      "folder": "characters/chr004_village_scout_v1",
+      "prefix": "chr004_village_scout",
+      "category": "character",
+      "title": "Dân làng",
+      "group": "Nhân vật",
+      "subgroup": "Cư dân",
+      "description": "Tóc buộc cao, túi da đeo chéo và vạt áo lệch theo từng bước chân.",
+      "model": "chr001",
+      "variants": {
+        "default": "Bản gốc",
+        "linen_gold": "Vải lanh"
+      },
+      "actions": [
+        "Đứng",
+        "Đi bộ",
+        "Làm việc"
+      ],
+      "prototype": false,
+      "source": "characters/chr004_village_scout_v1/model.js",
+      "files": {
+        "usage_doc": "characters/chr004_village_scout_v1/USAGE.md",
+        "art_brief": "characters/chr004_village_scout_v1/art_brief.md"
+      },
+      "previewVariants": [
+        "linen_gold"
+      ],
+      "type": "actor"
+    },
+    {
+      "code": "chr005",
+      "slug": "village_carpenter",
+      "id": "chr005_village_carpenter",
+      "version": "v1",
+      "folder": "characters/chr005_village_carpenter_v1",
+      "prefix": "chr005_village_carpenter",
+      "category": "character",
+      "title": "Thợ mộc",
+      "group": "Nhân vật",
+      "subgroup": "Thợ thủ công",
+      "description": "Mũ vải gấp nếp, tạp dề da, đục gỗ và búa đầu thép.",
+      "model": "chr001",
+      "variants": {
+        "blue_shirt": "Bản gốc",
+        "indigo": "Chàm"
+      },
+      "actions": [
+        "Đứng",
+        "Đi bộ",
+        "Làm việc"
+      ],
+      "prototype": false,
+      "source": "characters/chr005_village_carpenter_v1/model.js",
+      "files": {
+        "usage_doc": "characters/chr005_village_carpenter_v1/USAGE.md",
+        "art_brief": "characters/chr005_village_carpenter_v1/art_brief.md"
+      },
+      "previewVariants": [
+        "indigo"
+      ],
+      "type": "actor"
+    },
+    {
+      "code": "chr006",
+      "slug": "village_harvester",
+      "id": "chr006_village_harvester",
+      "version": "v1",
+      "folder": "characters/chr006_village_harvester_v1",
+      "prefix": "chr006_village_harvester",
+      "category": "character",
+      "title": "Thợ gặt",
+      "group": "Nhân vật",
+      "subgroup": "Nông dân",
+      "description": "Mũ rơm cài hoa, tóc tết hai bên và bó lúa vừa thu hoạch.",
+      "model": "chr001",
+      "variants": {
+        "silver_hair": "Bản gốc"
+      },
+      "actions": [
+        "Đứng",
+        "Đi bộ",
+        "Làm việc"
+      ],
+      "prototype": false,
+      "source": "characters/chr006_village_harvester_v1/model.js",
+      "files": {
+        "usage_doc": "characters/chr006_village_harvester_v1/USAGE.md",
+        "art_brief": "characters/chr006_village_harvester_v1/art_brief.md"
+      },
+      "type": "actor"
+    },
+    {
+      "code": "chr007",
+      "slug": "village_guard",
+      "id": "chr007_village_guard",
+      "version": "v1",
+      "folder": "characters/chr007_village_guard_v1",
+      "prefix": "chr007_village_guard",
+      "category": "character",
+      "title": "Lính gác",
+      "group": "Nhân vật",
+      "subgroup": "Quân lính",
+      "description": "Mũ chóp có chùm lông, giáp ống chân, áo choàng và giáo dài.",
+      "model": "chr001",
+      "variants": {
+        "cyan_dark": "Bản gốc"
+      },
+      "actions": [
+        "Đứng",
+        "Đi bộ",
+        "Làm việc"
+      ],
+      "prototype": false,
+      "source": "characters/chr007_village_guard_v1/model.js",
+      "files": {
+        "usage_doc": "characters/chr007_village_guard_v1/USAGE.md",
+        "art_brief": "characters/chr007_village_guard_v1/art_brief.md"
+      },
+      "type": "actor"
+    },
+    {
+      "code": "prp001",
+      "slug": "old_oak",
+      "id": "prp001_old_oak",
+      "version": "v1",
+      "folder": "props/prp001_old_oak_v1",
+      "prefix": "prp001_old_oak",
+      "category": "prop",
+      "title": "Sồi cổ thụ",
+      "group": "Thiên nhiên",
+      "subgroup": "Cây lá rộng",
+      "description": "Tán lệch nhiều tầng, cành tỏa ngang và rễ nổi bám đất.",
+      "model": "OakTree",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp001_old_oak_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp001_old_oak_v1/USAGE.md",
+        "art_brief": "props/prp001_old_oak_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp002",
+      "slug": "alpine_pine",
+      "id": "prp002_alpine_pine",
+      "version": "v1",
+      "folder": "props/prp002_alpine_pine_v1",
+      "prefix": "prp002_alpine_pine",
+      "category": "prop",
+      "title": "Thông núi",
+      "group": "Thiên nhiên",
+      "subgroup": "Cây lá kim",
+      "description": "Thân cao với các tầng lá thuôn nhọn, chuyển màu theo mùa.",
+      "model": "PineTree",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp002_alpine_pine_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp002_alpine_pine_v1/USAGE.md",
+        "art_brief": "props/prp002_alpine_pine_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp003",
+      "slug": "fruit_tree",
+      "id": "prp003_fruit_tree",
+      "version": "v1",
+      "folder": "props/prp003_fruit_tree_v1",
+      "prefix": "prp003_fruit_tree",
+      "category": "prop",
+      "title": "Cây ăn quả",
+      "group": "Thiên nhiên",
+      "subgroup": "Cây vườn",
+      "description": "Tán thấp điểm những chùm quả nổi bật dưới lá.",
+      "model": "OrchardTree",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp003_fruit_tree_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp003_fruit_tree_v1/USAGE.md",
+        "art_brief": "props/prp003_fruit_tree_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp004",
+      "slug": "wild_bush",
+      "id": "prp004_wild_bush",
+      "version": "v1",
+      "folder": "props/prp004_wild_bush_v1",
+      "prefix": "prp004_wild_bush",
+      "category": "prop",
+      "title": "Bụi rậm",
+      "group": "Thiên nhiên",
+      "subgroup": "Cây bụi",
+      "description": "Cụm lá so le sát mặt đất với các chồi nhỏ ở rìa.",
+      "model": "Bush",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp004_wild_bush_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp004_wild_bush_v1/USAGE.md",
+        "art_brief": "props/prp004_wild_bush_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp005",
+      "slug": "wild_flowers",
+      "id": "prp005_wild_flowers",
+      "version": "v1",
+      "folder": "props/prp005_wild_flowers_v1",
+      "prefix": "prp005_wild_flowers",
+      "category": "prop",
+      "title": "Hoa dại",
+      "group": "Thiên nhiên",
+      "subgroup": "Thảm cỏ",
+      "description": "Cánh hoa đổi sắc theo mùa và nhường chỗ cho cỏ khi vào đông.",
+      "model": "flowers",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp005_wild_flowers_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp005_wild_flowers_v1/USAGE.md",
+        "art_brief": "props/prp005_wild_flowers_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp006",
+      "slug": "wild_grass",
+      "id": "prp006_wild_grass",
+      "version": "v1",
+      "folder": "props/prp006_wild_grass_v1",
+      "prefix": "prp006_wild_grass",
+      "category": "prop",
+      "title": "Cỏ đồng",
+      "group": "Thiên nhiên",
+      "subgroup": "Thảm cỏ",
+      "description": "Các nhánh cỏ nghiêng theo nhiều hướng, cao thấp xen kẽ.",
+      "model": "grass",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp006_wild_grass_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp006_wild_grass_v1/USAGE.md",
+        "art_brief": "props/prp006_wild_grass_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp007",
+      "slug": "moss_rock",
+      "id": "prp007_moss_rock",
+      "version": "v1",
+      "folder": "props/prp007_moss_rock_v1",
+      "prefix": "prp007_moss_rock",
+      "category": "prop",
+      "title": "Đá phủ rêu",
+      "group": "Thiên nhiên",
+      "subgroup": "Đá tự nhiên",
+      "description": "Cụm đá vỡ cạnh với rêu bám trên mặt đá.",
+      "model": "Boulder",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp007_moss_rock_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp007_moss_rock_v1/USAGE.md",
+        "art_brief": "props/prp007_moss_rock_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp013",
+      "slug": "grain_rows",
+      "id": "prp013_grain_rows",
+      "version": "v1",
+      "folder": "props/prp013_grain_rows_v1",
+      "prefix": "prp013_grain_rows",
+      "category": "prop",
+      "title": "Luống lúa",
+      "group": "Thiên nhiên",
+      "subgroup": "Cây lương thực",
+      "description": "Bốn hàng lúa so le, mỗi bụi có ba nhánh trĩu hạt.",
+      "model": "Crop",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu",
+        "winter": "Đông"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp013_grain_rows_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp013_grain_rows_v1/USAGE.md",
+        "art_brief": "props/prp013_grain_rows_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "prp014",
+      "slug": "woodland_ferns",
+      "id": "prp014_woodland_ferns",
+      "version": "v1",
+      "folder": "props/prp014_woodland_ferns_v1",
+      "prefix": "prp014_woodland_ferns",
+      "category": "prop",
+      "title": "Dương xỉ và nấm",
+      "group": "Thiên nhiên",
+      "subgroup": "Thảm rừng",
+      "description": "Tám tàu lá và ba cây nấm ở chân sồi hoặc thông. Mùa đông sa bàn ẩn cụm này.",
+      "model": "Fern",
+      "variants": {
+        "default": "Hạ",
+        "spring": "Xuân",
+        "autumn": "Thu"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp014_woodland_ferns_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp014_woodland_ferns_v1/USAGE.md",
+        "art_brief": "props/prp014_woodland_ferns_v1/art_brief.md"
+      },
+      "type": "plant"
+    },
+    {
+      "code": "bld001",
+      "slug": "port_cottage",
+      "id": "bld001_port_cottage",
+      "version": "v1",
+      "folder": "buildings/bld001_port_cottage_v1",
+      "prefix": "bld001_port_cottage",
+      "category": "building",
+      "title": "Nhà dân",
+      "group": "Công trình",
+      "subgroup": "Nhà ở",
+      "description": "Mái ngói dốc, ô cửa áp mái, tường trát vữa và khung gỗ sẫm.",
+      "model": "Cottage",
+      "variants": {
+        "0": "Ngói đỏ",
+        "1": "Lam xám",
+        "2": "Vàng đất"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld001_port_cottage_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld001_port_cottage_v1/USAGE.md",
+        "art_brief": "buildings/bld001_port_cottage_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld002",
+      "slug": "citadel_hall",
+      "id": "bld002_citadel_hall",
+      "version": "v1",
+      "folder": "buildings/bld002_citadel_hall_v1",
+      "prefix": "bld002_citadel_hall",
+      "category": "building",
+      "title": "Đại sảnh",
+      "group": "Công trình",
+      "subgroup": "Hành chính",
+      "description": "Sảnh trung tâm của khu dân cư với mái cao và kết cấu đá.",
+      "model": "CitadelHall",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld002_citadel_hall_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld002_citadel_hall_v1/USAGE.md",
+        "art_brief": "buildings/bld002_citadel_hall_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld003",
+      "slug": "stone_watchtower",
+      "id": "bld003_stone_watchtower",
+      "version": "v1",
+      "folder": "buildings/bld003_stone_watchtower_v1",
+      "prefix": "bld003_stone_watchtower",
+      "category": "building",
+      "title": "Tháp canh",
+      "group": "Công trình",
+      "subgroup": "Phòng thủ",
+      "description": "Tháp quan sát vươn cao trên tường đá của làng.",
+      "model": "Watchtower",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld003_stone_watchtower_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld003_stone_watchtower_v1/USAGE.md",
+        "art_brief": "buildings/bld003_stone_watchtower_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld004",
+      "slug": "stone_wall",
+      "id": "bld004_stone_wall",
+      "version": "v1",
+      "folder": "buildings/bld004_stone_wall_v1",
+      "prefix": "bld004_stone_wall",
+      "category": "building",
+      "title": "Tường thành",
+      "group": "Công trình",
+      "subgroup": "Phòng thủ",
+      "description": "Đoạn tường ghép theo tuyến phòng thủ quanh làng.",
+      "model": "WallSegment",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld004_stone_wall_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld004_stone_wall_v1/USAGE.md",
+        "art_brief": "buildings/bld004_stone_wall_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld005",
+      "slug": "village_forge",
+      "id": "bld005_village_forge",
+      "version": "v1",
+      "folder": "buildings/bld005_village_forge_v1",
+      "prefix": "bld005_village_forge",
+      "category": "building",
+      "title": "Lò rèn",
+      "group": "Công trình",
+      "subgroup": "Sản xuất",
+      "description": "Xưởng thủ công với ống khói đá và miệng lò rực lửa.",
+      "model": "Forge",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld005_village_forge_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld005_village_forge_v1/USAGE.md",
+        "art_brief": "buildings/bld005_village_forge_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld006",
+      "slug": "grain_mill",
+      "id": "bld006_grain_mill",
+      "version": "v1",
+      "folder": "buildings/bld006_grain_mill_v1",
+      "prefix": "bld006_grain_mill",
+      "category": "building",
+      "title": "Cối xay gió",
+      "group": "Công trình",
+      "subgroup": "Sản xuất",
+      "description": "Cánh buồm vải quay quanh trục gỗ phía trước tháp xay.",
+      "model": "Windmill",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [
+        "Quay cánh"
+      ],
+      "prototype": false,
+      "source": "buildings/bld006_grain_mill_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld006_grain_mill_v1/USAGE.md",
+        "art_brief": "buildings/bld006_grain_mill_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld007",
+      "slug": "market_stall",
+      "id": "bld007_market_stall",
+      "version": "v1",
+      "folder": "buildings/bld007_market_stall_v1",
+      "prefix": "bld007_market_stall",
+      "category": "building",
+      "title": "Quầy hàng",
+      "group": "Công trình",
+      "subgroup": "Thương mại",
+      "description": "Mái bạt sọc che quầy gỗ và các kiện hàng.",
+      "model": "MarketStall",
+      "variants": {
+        "red": "Đỏ",
+        "blue": "Lam"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld007_market_stall_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld007_market_stall_v1/USAGE.md",
+        "art_brief": "buildings/bld007_market_stall_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld008",
+      "slug": "stone_well",
+      "id": "bld008_stone_well",
+      "version": "v1",
+      "folder": "buildings/bld008_stone_well_v1",
+      "prefix": "bld008_stone_well",
+      "category": "building",
+      "title": "Giếng làng",
+      "group": "Công trình",
+      "subgroup": "Sinh hoạt",
+      "description": "Miệng giếng xây đá và khung gỗ nâng nước.",
+      "model": "Well",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld008_stone_well_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld008_stone_well_v1/USAGE.md",
+        "art_brief": "buildings/bld008_stone_well_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld009",
+      "slug": "wooden_pier",
+      "id": "bld009_wooden_pier",
+      "version": "v1",
+      "folder": "buildings/bld009_wooden_pier_v1",
+      "prefix": "bld009_wooden_pier",
+      "category": "building",
+      "title": "Cầu cảng",
+      "group": "Hàng hải",
+      "subgroup": "Bến tàu",
+      "description": "Sàn ván đặt trên hàng cọc gỗ nhô ra mặt nước.",
+      "model": "Pier",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld009_wooden_pier_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld009_wooden_pier_v1/USAGE.md",
+        "art_brief": "buildings/bld009_wooden_pier_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "bld010",
+      "slug": "port_light",
+      "id": "bld010_port_light",
+      "version": "v1",
+      "folder": "buildings/bld010_port_light_v1",
+      "prefix": "bld010_port_light",
+      "category": "building",
+      "title": "Hải đăng",
+      "group": "Hàng hải",
+      "subgroup": "Hàng hải",
+      "description": "Tháp sơn sọc đỏ, buồng đèn có lan can và mái chóp xanh.",
+      "model": "Lighthouse",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "buildings/bld010_port_light_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld010_port_light_v1/USAGE.md",
+        "art_brief": "buildings/bld010_port_light_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "prp008",
+      "slug": "port_ship",
+      "id": "prp008_port_ship",
+      "version": "v1",
+      "folder": "props/prp008_port_ship_v1",
+      "prefix": "prp008_port_ship",
+      "category": "prop",
+      "title": "Thuyền buồm",
+      "group": "Hàng hải",
+      "subgroup": "Tàu thuyền",
+      "description": "Mạn gỗ cong với cột buồm cao, cánh buồm căng gió.",
+      "model": "Ship",
+      "variants": {
+        "blue": "Lam",
+        "red": "Đỏ",
+        "gold": "Vàng",
+        "green": "Lục"
+      },
+      "actions": [
+        "Nhấp nhô"
+      ],
+      "prototype": false,
+      "source": "props/prp008_port_ship_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp008_port_ship_v1/USAGE.md",
+        "art_brief": "props/prp008_port_ship_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "prp009",
+      "slug": "street_lamp",
+      "id": "prp009_street_lamp",
+      "version": "v1",
+      "folder": "props/prp009_street_lamp_v1",
+      "prefix": "prp009_street_lamp",
+      "category": "prop",
+      "title": "Đèn đường",
+      "group": "Đạo cụ",
+      "subgroup": "Chiếu sáng",
+      "description": "Cột đèn bằng gỗ với chụp đèn vàng ấm.",
+      "model": "LanternPost",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": false,
+      "source": "props/prp009_street_lamp_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp009_street_lamp_v1/USAGE.md",
+        "art_brief": "props/prp009_street_lamp_v1/art_brief.md"
+      },
+      "type": "structure"
+    },
+    {
+      "code": "prp010",
+      "slug": "merchant_cart",
+      "id": "prp010_merchant_cart",
+      "version": "v1",
+      "folder": "props/prp010_merchant_cart_v1",
+      "prefix": "prp010_merchant_cart",
+      "category": "prop",
+      "title": "Xe chở hàng",
+      "group": "Đạo cụ",
+      "subgroup": "Vận chuyển",
+      "description": "Xe kéo hai bánh nan gỗ, trục bọc sắt và kiện hàng buộc dây.",
+      "model": "cart",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": true,
+      "source": "props/prp010_merchant_cart_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp010_merchant_cart_v1/USAGE.md",
+        "art_brief": "props/prp010_merchant_cart_v1/art_brief.md"
+      },
+      "type": "prop"
+    },
+    {
+      "code": "itm001",
+      "slug": "brass_chest",
+      "id": "itm001_brass_chest",
+      "version": "v1",
+      "folder": "items/itm001_brass_chest_v1",
+      "prefix": "itm001_brass_chest",
+      "category": "item",
+      "title": "Rương kho báu",
+      "group": "Vật phẩm",
+      "subgroup": "Kho chứa",
+      "description": "Nắp vòm ghép gỗ cong, đai đồng và khóa khảm đá xanh.",
+      "model": "chest",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": true,
+      "source": "items/itm001_brass_chest_v1/model.js",
+      "files": {
+        "usage_doc": "items/itm001_brass_chest_v1/USAGE.md",
+        "art_brief": "items/itm001_brass_chest_v1/art_brief.md"
+      },
+      "type": "prop"
+    },
+    {
+      "code": "itm002",
+      "slug": "tide_blade",
+      "id": "itm002_tide_blade",
+      "version": "v1",
+      "folder": "items/itm002_tide_blade_v1",
+      "prefix": "itm002_tide_blade",
+      "category": "item",
+      "title": "Kiếm thủy triều",
+      "group": "Vật phẩm",
+      "subgroup": "Vũ khí",
+      "description": "Lưỡi thép hai cạnh cắm trên đá, chuôi quấn da và chắn tay hình cánh.",
+      "model": "blade",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": true,
+      "source": "items/itm002_tide_blade_v1/model.js",
+      "files": {
+        "usage_doc": "items/itm002_tide_blade_v1/USAGE.md",
+        "art_brief": "items/itm002_tide_blade_v1/art_brief.md"
+      },
+      "type": "prop"
+    },
+    {
+      "code": "bld011",
+      "slug": "road_shrine",
+      "id": "bld011_road_shrine",
+      "version": "v1",
+      "folder": "buildings/bld011_road_shrine_v1",
+      "prefix": "bld011_road_shrine",
+      "category": "building",
+      "title": "Miếu ven đường",
+      "group": "Công trình",
+      "subgroup": "Tín ngưỡng",
+      "description": "Bệ đá giật cấp, mái ngói xanh hất góc và đôi đèn lồng đỏ.",
+      "model": "shrine",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": true,
+      "source": "buildings/bld011_road_shrine_v1/model.js",
+      "files": {
+        "usage_doc": "buildings/bld011_road_shrine_v1/USAGE.md",
+        "art_brief": "buildings/bld011_road_shrine_v1/art_brief.md"
+      },
+      "type": "prop"
+    },
+    {
+      "code": "prp012",
+      "slug": "azure_crystal",
+      "id": "prp012_azure_crystal",
+      "version": "v1",
+      "folder": "props/prp012_azure_crystal_v1",
+      "prefix": "prp012_azure_crystal",
+      "category": "prop",
+      "title": "Tinh thể lam",
+      "group": "Thiên nhiên",
+      "subgroup": "Khoáng vật",
+      "description": "Các trụ khoáng sáu cạnh mọc xiên từ nền đá đen.",
+      "model": "crystal",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [],
+      "prototype": true,
+      "source": "props/prp012_azure_crystal_v1/model.js",
+      "files": {
+        "usage_doc": "props/prp012_azure_crystal_v1/USAGE.md",
+        "art_brief": "props/prp012_azure_crystal_v1/art_brief.md"
+      },
+      "type": "prop"
+    },
+    {
+      "code": "vfx001",
+      "slug": "camp_fire",
+      "id": "vfx001_camp_fire",
+      "version": "v1",
+      "folder": "vfx/vfx001_camp_fire_v1",
+      "prefix": "vfx001_camp_fire",
+      "category": "vfx",
+      "title": "Lửa trại",
+      "group": "Hiệu ứng",
+      "subgroup": "Lửa và tàn tro",
+      "description": "Ba lớp lửa giữa vòng đá, tàn lửa bay lên và lụi dần.",
+      "model": "bonfire",
+      "variants": {
+        "default": "Gốc"
+      },
+      "actions": [
+        "Cháy"
+      ],
+      "prototype": true,
+      "source": "vfx/vfx001_camp_fire_v1/model.js",
+      "files": {
+        "usage_doc": "vfx/vfx001_camp_fire_v1/USAGE.md",
+        "art_brief": "vfx/vfx001_camp_fire_v1/art_brief.md"
+      },
+      "type": "prop"
+    }
+  ]
+}

@@ -24,3 +24,4 @@ build/
 .godot/
 *.log
 .vlw-*
+/assets/work/
